@@ -27,6 +27,7 @@
 |---|---|---|---|
 | **01** | 사면체(3-simplex)와 $n$-simplex 추론 구조의 비판적 해부 | (1) 예외/확률 간선의 연역 합성 붕괴 및 타이트한 Fréchet–Bayes 하한, (2) 사면체 비가환 홀로노미와 개입 실패, (3) 부분 관측 투영의 외관상 귀추–귀납 자기쌍대성, (4) 모든 $n$-horn $\Lambda^n_k$가 채워지는데 전체 경계 $\partial\Delta^n$에서만 모순이 폭발하는 기약적 $n$-simplex 장벽($n \ge 2$) 증명 및 6인 전체 교차 분석 | [studies/01_tetrahedron_nsimplex/](studies/01_tetrahedron_nsimplex/01_report.md) |
 | **02** | 추론 부품의 결합 분류와 전역 정합성 장벽의 원인 진단 | (1) $\Delta^3$ 위 54개 2-horn 결합 쌍의 4-층위(L0/L1/L2-Conv/L3) 완전 분류 및 공유 출력 3-원소 순환 대칭, (2) $n$-simplex 이차 시너지 정리($\frac{(n-1)(n-2)}{2}$), (3) 오차 전파·AGM 철회 동역학을 통한 L0–L3의 계산적 비동치성 증명, (4) H1 원안 반증 및 4-원인(E1–E4) 동적 진단 프로토콜 H1' 검증 | [studies/02_gluing_and_obstruction_diagnosis/](studies/02_gluing_and_obstruction_diagnosis/01_report.md) |
+| **03** | 추론 부품의 표현력 천장, 고정점 비합류성, 그리고 공간적 좌절 동역학 (H2 검증) | (1) 단조 2-horn 폐포 100% 합류성 및 2-항 XOR 불가 증명 vs. 승격+억제 돌파, (2) 비단조 억제 + 좌절 순환에서의 영구적 순서 의존성, (3) 시간 반복 0회(H2) 3D 복합체 공간 신드롬 디코딩과 최소 폭 상전이($L\ge 3 \Rightarrow 97.5\%$), (4) 중앙 분기 없는 국소 좌절 동역학의 두 병리(채널 선점·E4 과적합 은폐) 발견 및 최대강하+편집예산 통합(99.0%) + 이중 오류 실패 경계 | [studies/03_confluence_emergence_and_spatial_dynamics/](studies/03_confluence_emergence_and_spatial_dynamics/01_report.md) |
 
 ## 재현 방법
 
@@ -35,4 +36,5 @@
 ```bash
 python3 holonomy/studies/01_tetrahedron_nsimplex/experiments/tetrahedron_experiments.py
 python3 holonomy/studies/02_gluing_and_obstruction_diagnosis/experiments/study_02_experiments.py
+python3 holonomy/studies/03_confluence_emergence_and_spatial_dynamics/experiments/study_03_experiments.py
 ```

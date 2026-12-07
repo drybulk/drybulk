@@ -1,0 +1,70 @@
+================================================================================
+MODULE 1: Confluence vs. Non-Confluence & Expressive Ceiling (XOR No-Go/Escape)
+================================================================================
+[1A-1] Study 02 seed {(0,1),(0,3),(2,3)} under 100 random firing orders to fixed point:
+       Distinct fixed points = 1 (size=6 edges) -> 100% CONFLUENT!
+[1A-2] Monotone Ded only         (200 random graphs x 30 orders): non-confluent = 0/200 (0.0%)
+[1A-2] Monotone Ded + Ind        (200 random graphs x 30 orders): non-confluent = 0/200 (0.0%)
+[1A-2] Monotone Ded + Abd        (200 random graphs x 30 orders): non-confluent = 0/200 (0.0%)
+[1A-2] Monotone Ded + Ind + Abd  (200 random graphs x 30 orders): non-confluent = 0/200 (0.0%)
+[1A-3] Inhibitory Signed Deduction:
+       Balanced diamond (100 orders):   distinct fixed points = 1 (100% confluent)
+       Frustrated diamond (100 orders): distinct fixed points = 2 (PERMANENT order dependence!)
+       300 random signed 5-vertex DAGs: balanced non-confluent = 0/181 (0.0%) | open-frustrated non-confluent = 113/119 (95.0%)
+[1B]   Expressive Ceiling (3-variable Boolean functions, total 256):
+       All 2-CNF (arbitrary binary clauses incl. negation): 166/256 expressible | XOR expressible = False
+       Reification (1 lifted meet node h) + Binary Inhibition: XOR verified 4/4 rows = [(0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 0, 1), (1, 1, 1, 0)]
+
+================================================================================
+MODULE 2: H2 Spatial Homological Syndrome Decoding (ZERO temporal repeats)
+================================================================================
+Topological Phase Transition vs. Complex Size M (number of tetrahedra):
+M (Tets) | Verts | Faces | Overall |     E1 |     E2 |     E3 |     E4
+--------------------------------------------------------------------------
+       1 |     4 |     4 |   25.0% | 100.0% |   0.0% |   0.0% |   0.0%
+       2 |     5 |     7 |   33.0% | 100.0% |   0.0% |   0.0% |  32.0%
+       6 |     8 |    18 |   60.0% | 100.0% |  58.0% |   0.0% |  82.0%
+      12 |    12 |    34 |   68.0% | 100.0% |   0.0% | 100.0% |  72.0%
+      24 |    18 |    64 |   65.5% | 100.0% |  28.0% | 100.0% |  34.0%
+      48 |    27 |   120 |   66.5% | 100.0% |   0.0% | 100.0% |  66.0%
+     108 |    48 |   258 |   97.5% | 100.0% | 100.0% | 100.0% |  90.0%
+
+================================================================================
+MODULE 3: Unified Local Frustration Dynamics (Spontaneous Repair + Stress Limits)
+================================================================================
+
+[Mode A: Greedy Flip-First (Pathology 1: Channel Preemption breaks E3)]
+Ground Truth Etiology      | E1_flip |  E2_cut |  E3_mit | E4_shat |   Match | Avg(flp/spl/dec)
+------------------------------------------------------------------------------------------------
+E1_facet_error             |      50 |       0 |       0 |       0 |  100.0% |     1.0/0.0/ 0.0
+E2_context_domain_wall     |       0 |      50 |       0 |       0 |  100.0% |     0.0/0.0/30.3
+E3_vertex_aliasing         |       0 |      46 |       4 |       0 |    8.0% |     3.5/0.2/ 7.7
+E4_global_higher_order     |       0 |      50 |       0 |       0 |    0.0% |    19.6/0.4/60.4
+Overall spontaneous match (greedy_flip): 104/200 (52.0%)
+
+[Mode B: Unbudgeted Steepest Descent (Pathology 2: Over-Editing hides E4)]
+Ground Truth Etiology      | E1_flip |  E2_cut |  E3_mit | E4_shat |   Match | Avg(flp/spl/dec)
+------------------------------------------------------------------------------------------------
+E1_facet_error             |      50 |       0 |       0 |       0 |  100.0% |     1.0/0.0/ 0.0
+E2_context_domain_wall     |       0 |      50 |       0 |       0 |  100.0% |     0.0/0.0/30.3
+E3_vertex_aliasing         |       0 |      14 |      36 |       0 |   72.0% |     0.1/1.2/ 1.0
+E4_global_higher_order     |       0 |      50 |       0 |       0 |    0.0% |    18.2/2.0/58.1
+Overall spontaneous match (steepest): 136/200 (68.0%)
+
+[Mode C: Steepest Descent + Edit Budget Cap (unified -Delta E + budget)]
+Ground Truth Etiology      | E1_flip |  E2_cut |  E3_mit | E4_shat |   Match | Avg(flp/spl/dec)
+------------------------------------------------------------------------------------------------
+E1_facet_error             |      50 |       0 |       0 |       0 |  100.0% |     1.0/0.0/ 0.0
+E2_context_domain_wall     |       0 |      50 |       0 |       0 |  100.0% |     0.0/0.0/30.3
+E3_vertex_aliasing         |       0 |       2 |      48 |       0 |   96.0% |     0.1/1.2/ 1.0
+E4_global_higher_order     |       0 |       0 |       0 |      50 |  100.0% |    18.2/2.0/58.1
+Overall spontaneous match (steepest_budgeted): 198/200 (99.0%)
+
+--- Honest Failure Boundary Stress Tests (Mode B: Steepest Local Descent) ---
+  50 adjacent double-face errors (f1=+1, f2=+1 on 1 tet):
+    E1_flip=0, E2_cut=0, E3_mit=50, E4_shat=0 | order-dependent=0/50
+    (Adjacent 2-face errors lie inside shared vertex's star -> mis-converges to E3 mitosis!)
+  50 canceling double-face errors (f1=+1, f2=+2 on 1 tet -> shared tet silently flat!):
+    E1_flip=0, E2_cut=50, E3_mit=0, E4_shat=0
+    (1-hop local dynamics cannot bridge a silently canceled tet -> falls into E2 decoupling!)
+
