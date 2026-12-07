@@ -1,0 +1,58 @@
+==============================================================================
+EXPERIMENT 1A: Exact Counterexample to High-Confidence Edge Composition
+==============================================================================
+eps=1/10   | P(A|C)=1.0000, P(B|A)=0.9000, P(O|B)=1.0000, P(O|C)=1.0000 => TRUE P(B|C)=0.0000 | rho=P(A)/P(C)=  10.0 | Frechet LB=0.0000
+eps=1/100  | P(A|C)=1.0000, P(B|A)=0.9900, P(O|B)=1.0000, P(O|C)=1.0000 => TRUE P(B|C)=0.0000 | rho=P(A)/P(C)= 100.0 | Frechet LB=0.0000
+eps=1/1000 | P(A|C)=1.0000, P(B|A)=0.9990, P(O|B)=1.0000, P(O|C)=1.0000 => TRUE P(B|C)=0.0000 | rho=P(A)/P(C)=1000.0 | Frechet LB=0.0000
+
+Non-degenerate variant (no deterministic variables):
+  P(A|C)=9/10 (0.900), P(B|A)=9/10 (0.900), P(O|B)=9/10 (0.900), P(O|C)=9/10 (0.900) => TRUE P(B|C)=0
+
+==============================================================================
+EXPERIMENT 1B: Non-Commuting Tetrahedron (Commutativity / Holonomy Defect)
+==============================================================================
+Case 1 (Full mediation, commuting Delta^3): holonomy TV = 0.0000
+Case 2 (Direct override C->O != B->O o A->B o C->A): holonomy TV = 0.8575
+Case 3 (Confounded direct path C->A->B & C->O, no causal B->O, N=20000):
+  Observational P(O=B) = 1.0000 (all 4 edges appear 100% valid!)
+  Interventional P(O=b | do(B=b) flipped) = 0.0000 (abductive-mediation prediction error = 1.0000)
+
+==============================================================================
+EXPERIMENT 2: Projection Duality (Apparent Abduction vs Apparent Induction)
+==============================================================================
+4-layer: hide layer 1 (A hidden, C-B-O face) (N_new=8303):
+  local_ded=  0.0% | abd_only= 96.4% | ind_only=  0.0% | both=  0.0% | isolated=  3.6%
+4-layer: hide layer 2 (B hidden, C-A-O face) (N_new=8409):
+  local_ded=  0.0% | abd_only=  0.0% | ind_only= 96.9% | both=  0.0% | isolated=  3.1%
+5-layer: hide layer 1 (early hidden) (N_new=27357):
+  local_ded= 30.8% | abd_only= 37.6% | ind_only=  0.0% | both=  0.0% | isolated= 31.5%
+5-layer: hide layer 3 (late hidden) (N_new=27402):
+  local_ded= 30.1% | abd_only=  0.0% | ind_only= 37.5% | both=  0.0% | isolated= 32.4%
+5-layer: hide layers 1,2 (deep early hidden) (N_new=10664):
+  local_ded=  0.0% | abd_only= 96.5% | ind_only=  0.0% | both=  0.0% | isolated=  3.5%
+5-layer: hide layers 2,3 (deep late hidden) (N_new=10709):
+  local_ded=  0.0% | abd_only=  0.0% | ind_only= 95.9% | both=  0.0% | isolated=  4.1%
+
+==============================================================================
+EXPERIMENT 3: Defeasible / Exception-Bearing Tetrahedron & 3-Valued Claims
+==============================================================================
+Family: generic_random_C (n_worlds=500, true C->B holds in 482/500)
+  P1_naive_ded   | correct=482 ( 96.4%) | SILENT_ERR= 18 (  3.6%) | open(ask)=  0 (  0.0%)
+  P2_naive_abd   | correct=482 ( 96.4%) | SILENT_ERR= 18 (  3.6%) | open(ask)=  0 (  0.0%)
+  P3_3val_safe   | correct=143 ( 28.6%) | SILENT_ERR=  0 (  0.0%) | open(ask)=357 ( 71.4%)
+Family: mixed_50pct_exception_trap (n_worlds=500, true C->B holds in 242/500)
+  P1_naive_ded   | correct=242 ( 48.4%) | SILENT_ERR=258 ( 51.6%) | open(ask)=  0 (  0.0%)
+  P2_naive_abd   | correct=242 ( 48.4%) | SILENT_ERR=258 ( 51.6%) | open(ask)=  0 (  0.0%)
+  P3_3val_safe   | correct= 78 ( 15.6%) | SILENT_ERR=  0 (  0.0%) | open(ask)=422 ( 84.4%)
+
+==============================================================================
+EXPERIMENT 4: Strictly Irreducible n-Simplex Obstructions
+==============================================================================
+  [4A Logical Z_2] n=2 (Delta^2, 3 vars in Z_2): full boundary dDelta^2 sols = 0 (IMPOSSIBLE) | EVERY horn Lambda^2_k (drop any 1 facet) has EXACTLY 2 sols (3/3 fillable!)
+  [4A Logical Z_3] n=3 (Delta^3, 4 vars in Z_3): full boundary dDelta^3 sols = 0 (IMPOSSIBLE) | EVERY horn Lambda^3_k (drop any 1 facet) has EXACTLY 3 sols (4/4 fillable!)
+  [4A Logical Z_4] n=4 (Delta^4, 5 vars in Z_4): full boundary dDelta^4 sols = 0 (IMPOSSIBLE) | EVERY horn Lambda^4_k (drop any 1 facet) has EXACTLY 4 sols (5/5 fillable!)
+  [4A Logical Z_5] n=5 (Delta^5, 6 vars in Z_5): full boundary dDelta^5 sols = 0 (IMPOSSIBLE) | EVERY horn Lambda^5_k (drop any 1 facet) has EXACTLY 5 sols (6/6 fillable!)
+
+  [4B Prob Binary] n=2 (Delta^2, alpha=1/2): all (n-2)-faces Uniform | full dDelta^2 gap=3 > 2 (NO GLOBAL JOINT) | ALL 3/3 horns Lambda^2_k admit explicit P(x)>=0!
+  [4B Prob Binary] n=4 (Delta^4, alpha=1/4): all (n-2)-faces Uniform | full dDelta^4 gap=5/2 > 2 (NO GLOBAL JOINT) | ALL 5/5 horns Lambda^4_k admit explicit P(x)>=0!
+
