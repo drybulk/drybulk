@@ -26,6 +26,7 @@
 | 번호 | 주제 | 핵심 결론 | 경로 |
 |---|---|---|---|
 | **01** | 사면체(3-simplex)와 $n$-simplex 추론 구조의 비판적 해부 | (1) 예외/확률 간선의 연역 합성 붕괴 및 타이트한 Fréchet–Bayes 하한, (2) 사면체 비가환 홀로노미와 개입 실패, (3) 부분 관측 투영의 외관상 귀추–귀납 자기쌍대성, (4) 모든 $n$-horn $\Lambda^n_k$가 채워지는데 전체 경계 $\partial\Delta^n$에서만 모순이 폭발하는 기약적 $n$-simplex 장벽($n \ge 2$) 증명 및 6인 전체 교차 분석 | [studies/01_tetrahedron_nsimplex/](studies/01_tetrahedron_nsimplex/01_report.md) |
+| **02** | 추론 부품의 결합 분류와 전역 정합성 장벽의 원인 진단 | (1) $\Delta^3$ 위 54개 2-horn 결합 쌍의 4-층위(L0/L1/L2-Conv/L3) 완전 분류 및 공유 출력 3-원소 순환 대칭, (2) $n$-simplex 이차 시너지 정리($\frac{(n-1)(n-2)}{2}$), (3) 오차 전파·AGM 철회 동역학을 통한 L0–L3의 계산적 비동치성 증명, (4) H1 원안 반증 및 4-원인(E1–E4) 동적 진단 프로토콜 H1' 검증 | [studies/02_gluing_and_obstruction_diagnosis/](studies/02_gluing_and_obstruction_diagnosis/01_report.md) |
 
 ## 재현 방법
 
@@ -33,4 +34,5 @@
 
 ```bash
 python3 holonomy/studies/01_tetrahedron_nsimplex/experiments/tetrahedron_experiments.py
+python3 holonomy/studies/02_gluing_and_obstruction_diagnosis/experiments/study_02_experiments.py
 ```

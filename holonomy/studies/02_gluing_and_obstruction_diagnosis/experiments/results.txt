@@ -1,0 +1,91 @@
+================================================================================
+MODULE 1: Exact Classification of 2-Horn Primitive Gluing on Delta^3 (54 pairs)
+================================================================================
+Complete Gluing Classification Table across all 54 distinct-face pairs on Delta^3:
+Type Pair        | Total | L0(None) | L1(Struct) | L2(1-Cas) | L2(Conv) | L3(Syn)
+--------------------------------------------------------------------------------
+Abd + Abd        |     6 |        3 |          2 |         0 |        0 |       1
+Abd + Ded        |    12 |        6 |          4 |         2 |        0 |       0
+Abd + Ind        |    12 |        6 |          1 |         4 |        1 |       0
+Ded + Ded        |     6 |        3 |          3 |         0 |        0 |       0
+Ded + Ind        |    12 |        6 |          4 |         2 |        0 |       0
+Ind + Ind        |     6 |        3 |          2 |         0 |        0 |       1
+--------------------------------------------------------------------------------
+ALL PAIRS        |    54 |       27 |         16 |         8 |        1 |       2
+
+--- Exact Shared-Output Structural Gluing (c1 == c2) & Duals ---
+
+[L1_structural_only] (count=16):
+  Ded(0, 1, 2)([(0, 1), (1, 2)] |- (0, 2))  +  Abd(0, 2, 3)([(0, 3), (2, 3)] |- (0, 2)) | shared_out=True | S1=[(1, 3)], S2c=[], S3=[] | completes=[((0, 1, 3), (1, 3), 'Ind'), ((1, 2, 3), (1, 3), 'Ded')]
+  Ind(0, 1, 2)([(0, 1), (0, 2)] |- (1, 2))  +  Abd(1, 2, 3)([(1, 3), (2, 3)] |- (1, 2)) | shared_out=True | S1=[(0, 3)], S2c=[], S3=[] | completes=[((0, 1, 3), (0, 3), 'Ded'), ((0, 2, 3), (0, 3), 'Ded')]
+  Ind(0, 1, 3)([(0, 1), (0, 3)] |- (1, 3))  +  Ded(1, 2, 3)([(1, 2), (2, 3)] |- (1, 3)) | shared_out=True | S1=[(0, 2)], S2c=[], S3=[] | completes=[((0, 1, 2), (0, 2), 'Ded'), ((0, 2, 3), (0, 2), 'Abd')]
+
+[L2_convergent] (count=1):
+  Abd(0, 1, 2)([(0, 2), (1, 2)] |- (0, 1))  +  Ind(1, 2, 3)([(1, 2), (1, 3)] |- (2, 3)) | shared_out=False | S1=[], S2c=[(0, 3)], S3=[] | completes=[((0, 1, 3), (0, 3), 'Ded'), ((0, 2, 3), (0, 3), 'Ded')]
+
+[L3_true_synergy] (count=2):
+  Ind(0, 1, 2)([(0, 1), (0, 2)] |- (1, 2))  +  Ind(0, 2, 3)([(0, 2), (0, 3)] |- (2, 3)) | shared_out=False | S1=[], S2c=[], S3=[(1, 3)] | completes=[((0, 1, 3), (1, 3), 'Ind'), ((1, 2, 3), (1, 3), 'Ded')]
+  Abd(0, 1, 3)([(0, 3), (1, 3)] |- (0, 1))  +  Abd(1, 2, 3)([(1, 3), (2, 3)] |- (1, 2)) | shared_out=False | S1=[], S2c=[], S3=[(0, 2)] | completes=[((0, 1, 2), (0, 2), 'Ded'), ((0, 2, 3), (0, 2), 'Abd')]
+
+--- Sequential Pipeline Gluing (h1 output feeds h2 premise: c1 in P2) ---
+  Abd -> Abd: 2 directed pipelines, 0 unlock further deduction after c2
+  Abd -> Ded: 3 directed pipelines, 0 unlock further deduction after c2
+  Abd -> Ind: 3 directed pipelines, 1 unlock further deduction after c2
+  Ded -> Abd: 3 directed pipelines, 1 unlock further deduction after c2
+  Ded -> Ded: 2 directed pipelines, 0 unlock further deduction after c2
+  Ded -> Ind: 3 directed pipelines, 1 unlock further deduction after c2
+  Ind -> Abd: 3 directed pipelines, 1 unlock further deduction after c2
+  Ind -> Ded: 3 directed pipelines, 0 unlock further deduction after c2
+  Ind -> Ind: 2 directed pipelines, 0 unlock further deduction after c2
+  Explicit 4 pipelines unlocking further deduction after c2:
+    E_init=[(0, 1), (0, 3), (1, 2)] | Ded(0, 1, 2)(|- (0, 2)) -> Ind(0, 2, 3)(|- (2, 3)) => further ded: [(1, 3)]
+    E_init=[(0, 1), (0, 3), (2, 3)] | Abd(0, 2, 3)(|- (0, 2)) -> Ind(0, 1, 2)(|- (1, 2)) => further ded: [(1, 3)]
+    E_init=[(0, 1), (0, 3), (2, 3)] | Ind(0, 1, 3)(|- (1, 3)) -> Abd(1, 2, 3)(|- (1, 2)) => further ded: [(0, 2)]
+    E_init=[(0, 3), (1, 2), (2, 3)] | Ded(1, 2, 3)(|- (1, 3)) -> Abd(0, 1, 3)(|- (0, 1)) => further ded: [(0, 2)]
+
+--- n-Simplex Quadratic Synergy Theorem Verification (n = 2..6) ---
+  n=2 (Delta^2): 1 non-deductive primitives -> 0 emergent Abd-synergy chords & 0 emergent Ind-synergy chords (exact formula (n-1)(n-2)/2 = 0; longest chord requires ALL 1 outputs)
+  n=3 (Delta^3): 2 non-deductive primitives -> 1 emergent Abd-synergy chords & 1 emergent Ind-synergy chords (exact formula (n-1)(n-2)/2 = 1; longest chord requires ALL 2 outputs)
+  n=4 (Delta^4): 3 non-deductive primitives -> 3 emergent Abd-synergy chords & 3 emergent Ind-synergy chords (exact formula (n-1)(n-2)/2 = 3; longest chord requires ALL 3 outputs)
+  n=5 (Delta^5): 4 non-deductive primitives -> 6 emergent Abd-synergy chords & 6 emergent Ind-synergy chords (exact formula (n-1)(n-2)/2 = 6; longest chord requires ALL 4 outputs)
+  n=6 (Delta^6): 5 non-deductive primitives -> 10 emergent Abd-synergy chords & 10 emergent Ind-synergy chords (exact formula (n-1)(n-2)/2 = 10; longest chord requires ALL 5 outputs)
+
+================================================================================
+MODULE 2: Computational & Epistemic Non-Equivalence (Error Propagation & Retraction)
+================================================================================
+Parameters: N=50000, premise error eps_p=0.02, non-deductive error eps_op=0.25
+
+Gluing Motif                     | Base Err | Err|op1 fail | Err|c1 fail | AGM Surv
+------------------------------------------------------------------------------------
+L1 Structural (Ind+Ded -> 02)    |    3.92% |        1.94% |       9.03% |   100.0%
+L2-Conv Single Path (Abd -> 03)  |   29.47% |       25.73% |     (path2) |   100.0%
+L2-Conv Consensus (Abd & Ind)    |    3.79% |  Open(43.3%) |   (guarded) |   100.0%
+L3 True Synergy (Abd+Abd -> 02)  |   47.25% |      100.00% |     100.00% |     0.0%
+  Note on L1: Err|op1 fail = 2.0% (= eps_p of e12 alone; ZERO propagation from Ind operator).
+  Err|c1 fail = 8.7% rises solely via shared premise e01 (Bayesian correlation, not output chaining).
+
+================================================================================
+MODULE 3: Obstruction Detection vs. 4-Way Etiology Diagnosis (E1/E2/E3/E4)
+================================================================================
+Total worlds tested per setting: 400 (100 per etiology class)
+Static boundary obstruction identical across all worlds: 400/400 (100.0% unidentifiable statically)
+Naive H1 (always invent latent variable): correct = 100/400 (25.0%), spurious latent invention = 300/400 (75.0%)
+
+H1' Dynamic Diagnostic Protocol (repeats m=8, theoretical E3 miss rate 2^-(m-1) = 0.781%):
+  Overall accuracy: 399/400 (99.8%)
+  True \ Pred                | E1_facet | E2_conte | E3_unit_ | E4_irred
+  ----------------------------------------------------------------------
+  E1_facet_error             |      100 |        0 |        0 |        0
+  E2_context_switch          |        0 |      100 |        0 |        0
+  E3_unit_aliasing           |        0 |        0 |       99 |        1
+  E4_irreducible_contextual  |        0 |        0 |        0 |      100
+
+H1' Dynamic Diagnostic Protocol (repeats m=12, theoretical E3 miss rate 2^-(m-1) = 0.049%):
+  Overall accuracy: 400/400 (100.0%)
+  True \ Pred                | E1_facet | E2_conte | E3_unit_ | E4_irred
+  ----------------------------------------------------------------------
+  E1_facet_error             |      100 |        0 |        0 |        0
+  E2_context_switch          |        0 |      100 |        0 |        0
+  E3_unit_aliasing           |        0 |        0 |      100 |        0
+  E4_irreducible_contextual  |        0 |        0 |        0 |      100
+
