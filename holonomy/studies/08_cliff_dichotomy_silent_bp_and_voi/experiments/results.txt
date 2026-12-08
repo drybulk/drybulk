@@ -1,0 +1,58 @@
+========================================================================================
+MODULE 1: Two-Tier Information Cliff Dichotomy (Learner-Relative vs. Group-Invariant)
+========================================================================================
+[1A] Type I — Objective-Relative Cliff: Y = A*B*C*D (A..F ~ N(0,1), 2 distractors E,F):
+     Mean-Only (OLS) learner best pair (MUL(D,E)):     test R^2 = -0.0191 (BLOCKED!)
+     Raw single-var log-energy R^2 on log(Y^2):  A=0.230, B=0.210, E(noise)=0.000
+     Distribution-Aware learner (ZERO curriculum, ZERO intervention!):
+       Level 1 auto-lifted via log(e^2): U1=MUL(C,D) (log-R^2=0.514, I_bin=0.395b), U2=MUL(A,B) (log-R^2=0.455)
+       Level 2 auto-composed MUL(U1,U2): signed Y test R^2 =  1.0000 (DISSOLVED WITHOUT CURRICULUM!)
+
+[1B] Type II — Group-Invariant Cliff: Y = (A+B+C+D) mod 1 on T^1 (A..F ~ Uniform[0,1)):
+     Distribution-Aware 8-bin Shannon MI (noise floor ~0.009b, MDL ~0.025b):
+       Max 1-var MI = 0.0105b | Max 2-var MI (ADD(A,C)) = 0.0136b | 3-var (A+B+C)%1 MI = 0.0075b (ALL BLOCKED!)
+     Breaking Type II via d=2 intervention do(A=0,B=0): I_bin((C+D)%1; Y | do) = 3.0000b (SHATTERED!)
+     Passive evaluation via ((A+B)%1 + (C+D)%1) % 1: circular R^2 =  1.0000
+
+========================================================================================
+MODULE 2: Correction of Study 07 2C — Silent BP Misconvergence & Internal Cutset Audit
+========================================================================================
+[2A] Verifying User's Audit at 500 iters (Silent Misconvergence — NOT eternal oscillation!):
+     Frustrated Z_2 cycle (bias P(a=1)=0.55):
+       Undamped BP (500it): converged=True (iters=500, max_diff=6.42e-11) -> P_BP(a)=0.5031 vs P_exact(a)=0.5500
+       Damped   BP (500it): converged=True (iters=145, max_diff=8.47e-13) -> P_BP(a)=0.5031 vs P_exact(a)=0.5500
+       [Internal Cutset-Bethe Audit, ZERO external labels!]:
+         Delta_self = |P_BP - P_cutset| = 0.0469 (SILENT ERROR EXPOSED!) -> Repaired P_cutset(a)=0.5500 (err=2.50e-13)
+     Frustrated Z_2 cycle (bias P(a=1)=0.80):
+       Undamped BP (500it): converged=True (iters=500, max_diff=2.60e-12) -> P_BP(a)=0.5229 vs P_exact(a)=0.8000
+       Damped   BP (500it): converged=True (iters=151, max_diff=9.37e-13) -> P_BP(a)=0.5229 vs P_exact(a)=0.8000
+       [Internal Cutset-Bethe Audit, ZERO external labels!]:
+         Delta_self = |P_BP - P_cutset| = 0.2771 (SILENT ERROR EXPOSED!) -> Repaired P_cutset(a)=0.8000 (err=5.07e-13)
+
+[2B] Control Check on Exact W3 Graph:
+     P_BP(x5)=0.000067, P_cutset(x5)=0.000067, Delta_self=6.76e-12 (CONSISTENT -> no intervention needed!)
+
+========================================================================================
+MODULE 3: Autonomous LOFO Redundancy Self-Audit on W4 (ZERO Hand-Built Graphs!)
+========================================================================================
+Auto-constructed W4 soft laws (9): ['L0_x0_x1', 'L0_x2_x3', 'L0_x4_x5', 'L0_x6_x7', 'L0_x8_x9', 'L1_m1_to_r3', 'L2_m2_to_eM1', 'L1_echo_eM1_to_e_x6_x7', 'L1_echo_eM1_to_e_x8_x9']
+Initial internal validation NLL (before LOFO audit) = 0.3539
+  -> LOFO Audit autonomously pruned 'L1_echo_eM1_to_e_x8_x9' (internal val NLL -> 0.3159)
+  -> LOFO Audit autonomously pruned 'L1_echo_eM1_to_e_x6_x7' (internal val NLL -> 0.2875)
+  -> LOFO Audit autonomously pruned 'L1_m1_to_r3' (internal val NLL -> 0.2873)
+  -> LOFO Audit autonomously pruned 'L0_x4_x5' (internal val NLL -> 0.2873)
+  -> LOFO Audit autonomously pruned 'L0_x0_x1' (internal val NLL -> 0.2873)
+  -> LOFO Audit autonomously pruned 'L0_x2_x3' (internal val NLL -> 0.2873)
+
+Held-out W4 Test Comparison (Before vs. After Autonomous LOFO Audit):
+  Before Audit (raw self-supervised): x5=100.0% | x9_ident=100.0% | x9_ambig acc= 70.7% vs conf= 89.6% (bias=+18.9%p, ECE=18.9%)
+  After  Audit (autonomously pruned): x5=100.0% | x9_ident=100.0% | x9_ambig acc= 70.7% vs conf= 71.0% (bias= +0.2%p, ECE= 1.7%)
+
+========================================================================================
+MODULE 4: Unified Cost-Normalized VOI Policy (Internal Search vs. External Intervention)
+========================================================================================
+  1. Easy XOR (Naive)            | acc=100.0% | INT=1 d1=0 d2=0 | cost=  1.0 | trace=INT(hit:XOR(x0,x1))
+  2. W_cliff (Experienced, 2 RES) | acc=100.0% | INT=1 d1=0 d2=0 | cost=  1.0 | trace=INT(hit:XOR(XOR(x0,x1),XOR(x2,x3)))
+  3. W_cliff (Naive, 6 vars)     | acc=100.0% | INT=5 d1=2 d2=3 | cost= 43.0 | trace=INT(0) -> DO1(x4:0) -> INT(0) -> DO_2(x0,x5:0) -> DO1(x1:0) -> DO_2(x2,x3->XOR(x0,x1)) -> INT(0) ...
+  4. Pure Noise (Naive, halt test) | acc= 51.0% | INT=3 d1=3 d2=4 | cost= 55.0 | trace=INT(0) -> DO1(x3:0) -> INT(0) -> DO_2(x3,x4:0) -> DO1(x0:0) -> DO_2(x0,x3:0) -> DO_2(x3,x5:0) ...
+
