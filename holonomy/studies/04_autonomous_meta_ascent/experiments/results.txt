@@ -1,0 +1,55 @@
+==================================================================================
+MODULE 1: Model-Matched XOR Expressibility (Correction of Study 03 Critique #4)
+==================================================================================
+[1A] Pure 2-CNF + auxiliary lifted variables (exists h_1..h_k):
+     Resolution width closure verified (max resolvent width = 2 <= 2).
+     Majority-closure refutation: s1=(0, 1, 1), s2=(1, 0, 1), s3=(1, 1, 0) in XOR, yet maj=(1, 1, 1) NOT in XOR.
+     50,000 random 4-var 2-CNFs projected over h: XOR matches = 0/50000 (IMPOSSIBLE).
+[1B] Pure Threshold Model (model-matched comparison):
+     1-layer threshold (no lifted node, wa,wb in [-5..5], th in [-10..10]): XOR matches = 0 (IMPOSSIBLE).
+     Same threshold model + 1 lifted 3-ary meet node h=I[a+b>=2] + inhibition: XOR 4/4 EXACT = True.
+     => Correction: Lifting binary 2-CNF edges CANNOT escape 2-CNF; escaping to XOR requires
+        lifting a 3-ary conjunctive meet (2-simplex) into a new 0-node + non-monotonic inhibition.
+
+==================================================================================
+MODULE 2: Corrected 3-Torus T^3 Dynamics (Online Budget+Rollback, True Vertex Split,
+          and E4a Dense Noise [z]=0 vs. E4b Cohomological Obstruction [z]!=0 in H^3)
+==================================================================================
+Closed Oriented 3-Torus T^3 (6x4x3): 72 verts, 864 faces, 432 tets (all faces deg=2, opp signs).
+
+Ground Truth         | H3!=0 |   E1 |   E2 |   E3 |  E4a |  E4b |  Match | Details
+------------------------------------------------------------------------------------------------
+E1_single_face       |     0 |   40 |    0 |    0 |    0 |    0 | 100.0% | rollback=0/40, avg_new_verts=+0.00, rem=100.0%
+E2_domain_wall       |     0 |    0 |   40 |    0 |    0 |    0 | 100.0% | rollback=0/40, avg_new_verts=+0.00, rem=92.6%
+E3_vertex_aliasing   |     0 |    0 |    0 |   40 |    0 |    0 | 100.0% | rollback=0/40, avg_new_verts=+1.00, rem=100.0%
+E4a_dense_noise      |     0 |    0 |    0 |    0 |   40 |    0 | 100.0% | rollback=40/40, avg_new_verts=+0.00, rem=100.0%
+E4b_cohomological    |    40 |    0 |    0 |    0 |    0 |   40 | 100.0% | rollback=0/40, avg_new_verts=+0.00, rem=100.0%
+
+Overall 5-way online separation accuracy: 200/200 (100.0%)
+
+==================================================================================
+MODULE 3: Self-Bootstrapping Iterated Meta-Level Ascent (L0 -> L1 -> L2 -> L3)
+==================================================================================
+[W1] 2-level XOR (Y = x0 ^ x1, 4 noise distractors):
+     Level 0: H_res=0.9999 bits | test_acc= 49.8% | lifted=[]
+     Level 1: H_res=0.0000 bits | test_acc=100.0% | lifted=['L1_XOR(x0,x1)']
+
+[W2] 3-level hierarchy Y = ((x0^x1)&(x2^x3)) | ((x4^x5)&(x6^x7)) [max raw MI=0.0009 bits]:
+     Level 0: H_res=0.9857 bits | test_acc= 55.1% | lifted=[]
+     Level 1: H_res=0.8548 bits | test_acc= 67.3% | lifted=['L1_XOR(x0,x1)', 'L1_XOR(x2,x3)', 'L1_XOR(x6,x7)', 'L1_XOR(x4,x5)']
+     Level 2: H_res=0.5839 bits | test_acc= 78.3% | lifted=['L2_AND(L1_XOR(x0,x1),L1_XOR(x2,x3))', 'L2_AND(L1_XOR(x6,x7),L1_XOR(x4,x5))']
+     Level 3: H_res=0.0000 bits | test_acc=100.0% | lifted=['L3_OR(L2_AND(L1_XOR(x0,x1),L1_XOR(x2,x3)),L2_AND(L1_XOR(x6,x7),L1_XOR(x4,x5)))']
+
+[W3] Meta-Inference on Inducted Rule Violations (viol(R3) = viol(R1) ^ viol(R2)):
+     Stage A (L0 Induction): auto-discovered edges = [('x0', 'x1', 0.748), ('x2', 'x3', 0.758), ('x4', 'x5', 0.632)]
+     Stage B (Edge Reification): auto-lifted violation nodes = ['viol(x0->x1)', 'viol(x2->x3)']
+     Level-0 baseline accuracy predicting x5 via R3 (x4->x5):  62.6%
+     Meta-Step 0: H_res(viol_R3)=0.7977 bits | deduced x5 acc= 74.4% | lifted=[]
+     Meta-Step 1: H_res(viol_R3)=0.0000 bits | deduced x5 acc=100.0% | lifted=['L1_XOR(viol(x0->x1),viol(x2->x3))']
+
+[W_cliff] Information Cliff Barrier (Y = x0 ^ x1 ^ x2 ^ x3, all 2-var projections = 0 bits):
+     Level 0: H_res=0.9982 bits | test_acc= 50.6% | lifted=[]
+
+[W_noise] Pure Random Coin Control (8 raw vars, independent Y):
+     Level 0: H_res=0.9994 bits | test_acc= 50.7% | lifted=[]
+
