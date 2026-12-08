@@ -1,0 +1,50 @@
+========================================================================================
+MODULE 1: Autonomous 1-Bit Recurrent State Discovery Amid Distractors (ZERO hints!)
+========================================================================================
+[1A] Sparse Hidden Parity (4 inputs: a + 3 distractors, readout p=0.25, max test gap=19):
+     Auto-discovered unit = Toggle(a,init=0) (MI=0.9996b) -> held-out test acc = 100.0%
+[1B] Resettable Latch (4 inputs: u, v + 2 distractors, ZERO sync / open-loop):
+     Auto-discovered unit = Latch(set=u,rst=v) (MI=0.9975b) -> 2,000-step open-loop acc = 100.0%
+
+========================================================================================
+MODULE 2: Hierarchical Recurrent Emergence (100% UNOBSERVED Intermediate States!)
+========================================================================================
+[2A] Multi-Timescale Mod-4 Counter (fast LSB 100% UNOBSERVED! 2 distractors d1, d2):
+     L0 Temporal Residual e_t = Y_t ^ Y_{t-1} (H=0.7294b, static MI(a;e)=0.3216b)
+     L1 invented fast bit: Toggle(a,init=1), carry=G(z1_prev,a) (MI=0.7294b, excess=+0.4078b, 5 passed MDL)
+     L2 Slow Recurrent Unit = Toggle(carry,init=0) (MI=1.0000b) -> 1,000-step OPEN-LOOP test acc = 100.0%
+     Emergent Timescales (flip rate/tick): fast z1 = 0.409, slow z2 = 0.205 (ratio = 2.00x slower!)
+
+[2B] Unbounded-Gap Order-Sensitive Lock (A-before-B vs. B-before-A, 2 distractors D1, D2):
+     L1 auto-discovered latches: ['Latch(set=A,rst=R)', 'Latch(set=B,rst=R)']
+     Static Gate(L1_0, L1_1):    overall acc =  87.4% | on B-before-A trap (n=126): acc =   0.0% (FAILS ORDER!)
+     L2 auto-discovered latch:   Latch(set=G(Latch(set=A,rst=R)_prev,B),rst=R)
+     L2 Open-Loop Test:          overall acc = 100.0% | on B-before-A trap (n=126): acc = 100.0% (EXACT ORDER!)
+
+========================================================================================
+MODULE 3: Fixed-Lag Windowing (L=1, 2, 4, 8) vs. Autonomous Internal Recurrent Dynamics
+========================================================================================
+Method / Horizon           | Sparse Parity | Mod-4 (open) | A-before-B | State / Table Size
+----------------------------------------------------------------------------------------
+Fixed-Lag Window (L= 1)   |         68.1% |        50.4% |      69.0% | keys=(6, 2, 8)
+Fixed-Lag Window (L= 2)   |         75.8% |        52.0% |      71.0% | keys=(28, 4, 44)
+Fixed-Lag Window (L= 4)   |         76.9% |        54.0% |      75.0% | keys=(329, 16, 384)
+Fixed-Lag Window (L= 8)   |         45.2% |        52.7% |      76.2% | keys=(1152, 256, 2338)
+Internal Recurrent (1-2b)  |        100.0% |       100.0% |     100.0% | O(1) state (1b, 2b, 2b)
+
+========================================================================================
+MODULE 4: Honest Algebraic Failure Boundary — Coprime-Cycle Temporal Cliff (Z_3 vs. Z_4)
+========================================================================================
+[4A] Greedy 1-Bit Recurrent Discovery on Mod-3 Counter (Z_3, gcd(2,3)=1 -> CRT Cliff!):
+     1-bit units passing MDL on Y_t:                    0 (BLOCKED)
+     1-bit pre-pulse z_{t-1} passing MDL on e_t:        0 (BLOCKED)
+     Identical L1 carry-gate excess MI over static v_t: 0 (BLOCKED) (max excess=+0.00063b, static MI(a;e)=0.4697b)
+     1-bit units passing MDL on ambiguous (c in 0,1):   0 (BLOCKED)
+     Direct check of Toggle(a): MI(Toggle(a); Y3)=0.00118b, MI on c in {0,1}=0.00000b, acc= 50.0% (chance!)
+
+[4B] Coupled 2-Bit Zhegalkin Automaton (simultaneous mutual cross-feedback over {^, &}):
+     z0' = z0 ^ (a & (1^z1)),  z1' = z1 ^ (a & (z0^z1)) -> 1,500-step open-loop acc = 100.0% (on c in {0,1}: 100.0%)
+     => Proved Krohn-Rhodes / Solvable 2-Group Horizon:
+        Mod-4 (Z_4, lower-triangular 2-group) is solvable by greedy 1-bit layer-by-layer ascent,
+        whereas Mod-3 (Z_3, coprime prime cycle) is a TRUE TEMPORAL INFORMATION CLIFF requiring coupled multi-bit discovery!
+
