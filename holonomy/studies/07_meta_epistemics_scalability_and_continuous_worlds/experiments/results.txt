@@ -1,0 +1,58 @@
+========================================================================================
+MODULE 1: Meta-Epistemic Inference Over Multi-Path Cycles (Cycles != Double-Counting!)
+========================================================================================
+[1A] Four Multi-Path Cycle Topologies — Naive Loopy Multiplication vs. Meta-Epistemic Calibration:
+  1. Independent Witnesses | INDEPENDENT WITNESS  | I(e1;e2)=0.001 CMI=0.143 | Agree acc=89.3% (N-conf 89.7% vs M-conf 90.3%) | All: Naive 73.9% (ECE  0.7%) -> Meta 73.9% (ECE  1.1%)
+  2. Redundant Echo        | REDUNDANT ECHO       | I(e1;e2)=0.812 CMI=0.000 | Agree acc=74.8% (N-conf 89.9% vs M-conf 74.9%) | All: Naive 74.8% (ECE 15.1%) -> Meta 74.8% (ECE  0.1%)
+  3. Correlated Cycle      | CORRELATED CYCLE     | I(e1;e2)=0.165 CMI=0.052 | Agree acc=80.9% (N-conf 90.2% vs M-conf 81.0%) | All: Naive 74.5% (ECE  8.0%) -> Meta 74.5% (ECE  0.6%)
+  4. Regime Conflict       | CONFLICT (ctx-gated) | I(e1;e2)=0.048 CMI=0.197 | Agree acc=93.8% (N-conf 87.7% vs M-conf 94.7%) | All: Naive 72.1% (ECE  4.4%) -> Meta 94.6% (ECE  0.2%)
+
+[1B] Fixing Study 06's W4 Loopy Overconfidence (+5.8%p) via Meta-Redundancy Gating:
+  Study 06 Loopy (with echo eM1->e5) | x5 ded=100.0% | x9 ident=100.0% | x9 ambig acc= 70.3% vs conf= 88.4% (bias=+18.2%p, ECE=18.2%)
+  Study 07 Meta-Gated (echo pruned)  | x5 ded=100.0% | x9 ident=100.0% | x9 ambig acc= 70.3% vs conf= 70.0% (bias= -0.3%p, ECE= 2.8%)
+
+========================================================================================
+MODULE 2: Scalable Local Belief Propagation (60 Unobserved Vars = 2^60 States!) & Limits
+========================================================================================
+[2A] BP vs. Exact Enumeration on W3 (forward x5 + meta-abduction x3): max |P_BP - P_exact| = 2.20e-06
+[2B] Large-Scale Local BP (120-var graph, 60 simultaneous unobserved vars = 2^60 ~ 1.15e18 states!):
+     Mixed Forward+Abductive raw recovery = 360/360 (100.0%) | 12-hop global chain b_11 = 30/30 (100.0%) | avg iters=57.2 | 78.54 ms/query
+
+[2C] Holonomy Failure Boundary — Irreducible Frustrated Z_2 Cycle (a=b, b=c, c!=a):
+     Symmetric frustrated loop (damped BP):  P(a)=0.500, P(b)=0.500, P(c)=0.500 (collapses to uninformative 0.500!)
+     Weakly biased loop (undamped BP, 40it): max_msg_diff=0.0101 (OSCILLATES / FAILS TO CONVERGE!)
+     vs. Exact marginal on biased loop:      P_exact(a)=0.550, P_undamp_BP(a)=0.494 (err=0.056)
+
+========================================================================================
+MODULE 3: Fully Autonomous Stream Learning (Silent World Shift + Guided Active Clamping)
+========================================================================================
+[3A] Silent Unlabeled Continuous Stream (true World 1 -> World 2 shift at t=3000, ZERO signal):
+     Warmup auto-discovered laws & persistent RES = ['RES(x0,x1)', 'RES(x2,x3)']
+     False alarms in t=[1500, 3000): 0 | Autonomous shift detected at t=3100 (z=6.5, lag=100 samples)
+     Post-shift recycled discovery for x7 cliff: XOR(RES(x0,x1),RES(x2,x3)) (H=0.0000) -> held-out test acc = 100.0%
+
+[3B] Autonomous Active Intervention Search (hidden 4-var cliff among 6 vars, 20 random perms):
+     Stage d=0 & d=1 verified stalled (0/20 lifts) -> auto-escalated to guided d=2:
+     Solved passive 4-var cliff = 20/20 (100.0%) | d=2 interventions: mean=3.85, min=2, max=9 (vs 15 brute-force pairs)
+
+========================================================================================
+MODULE 4: Continuous Real-Valued Worlds (R) — Residual Meta-Inference & Bilinear Cliff
+========================================================================================
+[4A] Continuous W3 (x5 = x4 + r1*r2, where r1=x1-1.2*x0, r2=x3+0.8*x2):
+     Baseline 5-var Linear OLS (x0..x4 -> x5):              test R^2 =  0.4914
+     Continuous Residual Reification + MUL(r1,r2) -> r3:    test R^2 =  0.9990
+
+[4B] Continuous Information Cliff (Y = x0 * x1 * x2 * x3, x_i ~ N(0,1)):
+     Naive continuous learner (best deg-1/deg-2 = MUL(x1,x5)): test R^2 = -0.0165 (BLOCKED!)
+     Experienced continuous learner (MUL(MUL(x0,x1), MUL(x2,x3))): test R^2 =  1.0000 (SHATTERED!)
+
+[4C] Continuous vs. Binary Divergence — Regression Slope Error Compounding in Continuous W3 (20 trials):
+     N_train |  Mean |dw| | Linear R^2 | Meta-Residual R^2 | Residual Variance Leak
+     --------------------------------------------------------------------------
+          30 |     0.1309 |     0.3792 |            0.9351 |  6.49% unexplained
+          60 |     0.1083 |     0.4262 |            0.9580 |  4.20% unexplained
+         120 |     0.0762 |     0.4500 |            0.9773 |  2.27% unexplained
+         300 |     0.0508 |     0.4860 |            0.9911 |  0.89% unexplained
+        1000 |     0.0258 |     0.4984 |            0.9972 |  0.28% unexplained
+        3000 |     0.0146 |     0.5042 |            0.9992 |  0.08% unexplained
+
