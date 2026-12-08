@@ -1,0 +1,61 @@
+======================================================================================
+MODULE 1: Single Lifelong HolonLearner (100% Self-Supervised, ZERO Manual Injection)
+          Cross-World Residual Recycling + Emergent Heterogeneous Dimensionality
+======================================================================================
+[World 1] Experienced HolonLearner (self-supervised across all 12 sensors):
+          Auto-created atoms = ['RES(x0,x1)', 'RES(x2,x3)', 'XOR(x5,x6)', 'XOR(x4,x6)', 'XOR(x4,x5)']
+          Active laws        = {'x0': ('x1', 0.8047), 'x2': ('x3', 0.8042), 'x4': ('XOR(x5,x6)', 0.0), 'x5': ('XOR(x4,x6)', 0.0), 'x6': ('XOR(x4,x5)', 0.0)}
+
+[World 2] SAME Experienced HolonLearner (World 1 rules DEAD; x7 = x0^x1^x2^x3 cliff!):
+          Persistent + new atoms = ['RES(x0,x1)', 'RES(x2,x3)', 'XOR(x5,x6)', 'XOR(x4,x6)', 'XOR(x4,x5)', 'RES(x8,x9)', 'XOR(RES(x2,x3),x7)', 'XOR(RES(x0,x1),x7)', 'XOR(XOR(RES(x2,x3),x7),x1)', 'XOR(XOR(RES(x2,x3),x7),x0)', 'XOR(XOR(RES(x0,x1),x7),x3)', 'XOR(XOR(RES(x0,x1),x7),x2)', 'XOR(RES(x0,x1),RES(x2,x3))']
+          Active laws            = {'x4': ('XOR(x5,x6)', 0.0), 'x5': ('XOR(x4,x6)', 0.0), 'x6': ('XOR(x4,x5)', 0.0), 'x8': ('x9', 0.6113), 'RES(x0,x1)': ('XOR(RES(x2,x3),x7)', 0.0), 'RES(x2,x3)': ('XOR(RES(x0,x1),x7)', 0.0), 'x0': ('XOR(XOR(RES(x2,x3),x7),x1)', 0.0), 'x1': ('XOR(XOR(RES(x2,x3),x7),x0)', 0.0), 'x2': ('XOR(XOR(RES(x0,x1),x7),x3)', 0.0), 'x3': ('XOR(XOR(RES(x0,x1),x7),x2)', 0.0), 'x7': ('XOR(RES(x0,x1),RES(x2,x3))', 0.0)}
+
+Region (Single Learner, NO rep_var!) |   Naive Dim / Acc |    Exp Dim / Acc | Exp Emergent Simplex
+--------------------------------------------------------------------------------------------------------
+Region_Noise (x10,x11)               | dim=0 ( 50.3%) | dim=0 ( 50.3%) | ['x11']
+Region_Edge  (x8,x9)                 | dim=1 ( 84.7%) | dim=1 ( 84.7%) | ['x8', 'x9']
+Region_XOR   (x4,x5,x6)              | dim=2 (100.0%) | dim=2 (100.0%) | ['x4', 'x5', 'x6']
+Region_Cliff (x0..x3, x7)            | dim=0 ( 50.7%) | dim=4 (100.0%) | ['x0', 'x1', 'x2', 'x3', 'x7']
+
+======================================================================================
+MODULE 2: ONE Unified `infer(obs)` — Deduction, Meta-Abduction, W4 Meta-Meta & Ambiguity
+======================================================================================
+[2A] W3 (Self-supervised induction -> ONE `infer(obs)` for Deduction + Meta-Abduction):
+     Learned atoms = ['RES(x0,x1)', 'RES(x2,x3)', 'RES(x4,x5)', 'XOR(RES(x2,x3),RES(x4,x5))', 'XOR(RES(x0,x1),RES(x4,x5))', 'XOR(RES(x0,x1),RES(x2,x3))', 'XOR(XOR(RES(x2,x3),RES(x4,x5)),x1)', 'XOR(XOR(RES(x2,x3),RES(x4,x5)),x0)', 'XOR(XOR(RES(x0,x1),RES(x4,x5)),x3)', 'XOR(XOR(RES(x0,x1),RES(x4,x5)),x2)', 'XOR(XOR(RES(x0,x1),RES(x2,x3)),x5)', 'XOR(XOR(RES(x0,x1),RES(x2,x3)),x4)']
+     Active laws   = {'x0': ('XOR(XOR(RES(x2,x3),RES(x4,x5)),x1)', 0.0), 'x2': ('XOR(XOR(RES(x0,x1),RES(x4,x5)),x3)', 0.0), 'x4': ('XOR(XOR(RES(x0,x1),RES(x2,x3)),x5)', 0.0), 'RES(x0,x1)': ('XOR(RES(x2,x3),RES(x4,x5))', 0.0), 'RES(x2,x3)': ('XOR(RES(x0,x1),RES(x4,x5))', 0.0), 'RES(x4,x5)': ('XOR(RES(x0,x1),RES(x2,x3))', 0.0), 'x1': ('XOR(XOR(RES(x2,x3),RES(x4,x5)),x0)', 0.0), 'x3': ('XOR(XOR(RES(x0,x1),RES(x4,x5)),x2)', 0.0), 'x5': ('XOR(XOR(RES(x0,x1),RES(x2,x3)),x4)', 0.0)}
+     infer(mask x5) -> Forward Meta-Deduction x5 acc         = 100.0%
+     infer(mask x3) -> Meta-Abduction RES(x2,x3) acc         = 100.0%
+     infer(mask x3) -> Recovered unobserved raw x3 acc       = 100.0%
+
+[2B] W4 (3-Level Meta-Meta-Inference — Higher-Level Residual Persisted as 1st-Class Atom!):
+     Persisted higher-level residual atom = ['RES(XOR(RES(x2,x3),RES(x4,x5)),RES(x0,x1))']
+     Active laws count = 13 | meta-laws = {'RES(x0,x1)': ('XOR(AND(RES(x6,x7),RES(x8,x9)),XOR(RES(x2,x3),RES(x4,x5)))', 0.0), 'RES(x2,x3)': ('XOR(AND(RES(x6,x7),RES(x8,x9)),XOR(RES(x0,x1),RES(x4,x5)))', 0.0), 'RES(x4,x5)': ('XOR(AND(RES(x6,x7),RES(x8,x9)),XOR(RES(x0,x1),RES(x2,x3)))', 0.0), 'RES(x6,x7)': ('RES(XOR(RES(x2,x3),RES(x4,x5)),RES(x0,x1))', 0.712), 'RES(x8,x9)': ('RES(XOR(RES(x2,x3),RES(x4,x5)),RES(x0,x1))', 0.726), 'RES(XOR(RES(x2,x3),RES(x4,x5)),RES(x0,x1))': ('AND(RES(x6,x7),RES(x8,x9))', 0.0)}
+     infer(mask x5) -> 3-Level Meta-Meta Deduction x5 acc    = 100.0%
+     infer(mask x9) [e4=1 & M1 failed, n=51] -> Meta-Meta-Abduction x9 acc = 100.0%
+     infer(mask x9) [e4=0, ambiguous,  n=422] -> Bayes fallback acc =  69.9% (mean conf=75.7%)
+
+[2C] Asymmetric Noisy AND (x2 = (x0 & x1) ^ noise(10%)) via SAME `infer(obs)`:
+     Active law = {'x2': ('AND(x0,x1)', 0.507)}
+     infer(mask x2) Forward Deduction acc                    =  90.0%
+     infer(mask x0) when x1=1 (APPLICABLE):     acc= 91.9%, mean posterior conf= 89.4%
+     infer(mask x0) when x1=0 (NOT APPLICABLE): posterior P(x0=1)= 50.0% (exact max uncertainty!)
+
+======================================================================================
+MODULE 3: Structural-Cost-Aware Growth & Forgetting (Shared Foundation Conservation)
+======================================================================================
+Gate Budget B |  Foundations Kept (after W3) | W4 Cliff x7 Acc | Final Derived Atoms (<= B)
+--------------------------------------------------------------------------------------------------------
+            2 |                           [] |           50.2% | ['XOR(x8,x9)', 'AND(x8,x9)']
+            4 |               ['RES(x0,x1)'] |           50.2% | ['RES(x0,x1)', 'AND(RES(x0,x1),x5)', 'XOR(x8,x9)', 'AND(x8,x9)']
+            6 | ['RES(x0,x1)', 'RES(x2,x3)'] |          100.0% | ['RES(x0,x1)', 'RES(x2,x3)', 'AND(RES(x0,x1),x5)', 'XOR(x8,x9)', 'AND(x8,x9)', 'XOR(RES(x0,x1),RES(x2,x3))']
+           10 | ['RES(x0,x1)', 'RES(x2,x3)'] |          100.0% | ['RES(x0,x1)', 'RES(x2,x3)', 'AND(RES(x0,x1),x5)', 'AND(RES(x2,x3),x7)', 'XOR(x8,x9)', 'AND(x8,x9)', 'XOR(RES(x0,x1),RES(x2,x3))']
+           16 | ['RES(x0,x1)', 'RES(x2,x3)'] |          100.0% | ['RES(x0,x1)', 'RES(x2,x3)', 'AND(RES(x0,x1),x5)', 'AND(RES(x2,x3),x7)', 'XOR(x8,x9)', 'AND(x8,x9)', 'XOR(RES(x0,x1),RES(x2,x3))']
+
+======================================================================================
+MODULE 4: Active Intervention Order Lower Bound (d >= k - r) on 4-Var Parity Cliff
+======================================================================================
+[d = 0] Passive observation only:                           passive Y acc =  49.9% | atoms = []
+[d = 1] All 4 single-var interventions do(x_i=0) -> passive: passive Y acc =  49.9% | atoms = []
+[d = 2] Two 2-var interventions do(x0=0,x1=0),(x2=0,x3=0):  passive Y acc = 100.0% | atoms = ['XOR(x2,x3)', 'XOR(x0,x1)', 'XOR(XOR(x0,x1),XOR(x2,x3))']
+        => Verified Theorem: for k-var parity cliff (k=4) & arity r=2, intervention order d >= k-r = 2 is NECESSARY & SUFFICIENT!
+

@@ -30,6 +30,7 @@
 | **03** | 추론 부품의 표현력 천장, 고정점 비합류성, 그리고 공간적 좌절 동역학 (H2 검증) | (1) 단조 2-horn 폐포 100% 합류성 및 2-항 XOR 불가 증명 vs. 승격+억제 돌파, (2) 비단조 억제 + 좌절 순환에서의 영구적 순서 의존성, (3) 시간 반복 0회(H2) 3D 복합체 공간 신드롬 디코딩과 최소 폭 상전이($L\ge 3 \Rightarrow 97.5\%$), (4) 중앙 분기 없는 국소 좌절 동역학의 두 병리(채널 선점·E4 과적합 은폐) 발견 및 최대강하+편집예산 통합(99.0%) + 이중 오류 실패 경계 | [studies/03_confluence_emergence_and_spatial_dynamics/](studies/03_confluence_emergence_and_spatial_dynamics/01_report.md) |
 | **04** | Study 03 비평 4건 교정과 자발적·반복적 층위 상승(Self-Bootstrapping Meta-Level Ascent) | (1) 2-CNF 보조변수 투영 불능 정리 및 동일 문턱 모델 내 2-simplex 승격+억제 교정, (2) 닫힌 유향 3-토러스 $\mathbb{T}^3$ 위의 진짜 온라인 예산 롤백·실제 위상적 꼭짓점 분열(`72→73`)·$H^3(\mathbb{T}^3;\mathbb{Z}_3)$ 불변량으로 E4a(광범위 잡음) vs. E4b(기약 장벽) 5-원인 200/200 분리, (3) 엄격한 단일-노드 연역 원칙 아래 3단계 연속 자발적 층위 상승(W2: L0→L1→L2→L3, 55.1%→100%)·규칙 위반 메타-추론(W3: 62.6%→100%)·정보 절벽 경계(W_cliff) 및 선택적 무게중심 세분($\operatorname{Sd}$) 평가 | [studies/04_autonomous_meta_ascent/](studies/04_autonomous_meta_ascent/01_report.md) |
 | **05** | 경험 이력 의존적 학습 가능성, 통합 평면 잔차-객체화 엔진, 그리고 창발적 차원성 | (1) 유한 용량($K=4$)에서의 경험 이력별 정보 절벽 돌파(`50.1% / 100% / 100% / 56.2%` 모서리 누설 자체 반증), 가소성–이력 상전이(망각 vs. 인지적 고착 `76.4%` vs. 감쇠 상각-MDL `100%`) 및 무제한 저장의 MDL 희석(`80%→55%`), (2) 차원·층위 없는 단일 평면 엔진(`UnifiedFlatEngine`)으로 W2(3층)·W3(Stage B 제거 + 다층 귀추 100%)·W4(3층 메타-메타 예외 `62.7%→91.4%→100%`)·적용 조건 자동 발견(`49.8% vs 88.6%`) 통합, (3) 단체 미코딩 비균질 창발 차원(`0/1/2/4/0→4`) 및 희소성 차원 붕괴 연쇄 | [studies/05_experience_plasticity_and_unified_ascent/](studies/05_experience_plasticity_and_unified_ascent/01_report.md) |
+| **06** | 단일 평생 인자-원자 학습기(`HolonLearner`), 횡-세계 잔차 재활용, 통합 추론, 그리고 개입 차수 하한 정리 | (1) 단일 평생 `HolonLearner`(100% 자기지도, 수동 주입·`rep_var` 없음)가 World 1 규칙 실패 잔차(`RES`)를 재활용해 규칙 소멸 후 World 2 정보 절벽을 돌파(`dim 0→4`, `100%`)하며 동시에 `dim 0/1/2/4` 비균질 성장, (2) 단일 `infer(obs)`로 연역·메타귀추(100%)·W4 3층 예외(상위 잔차 1급 영속 보존)·적용 조건 보정(`91.9%/89.4%` vs `50.0%`) 통합, (3) 게이트 예산 상전이($B\le 4$ 기아 vs $B\ge 6$ 공유 기반 보존), (4) 개입 차수 하한 정리($d\ge k-r$) 증명·검증 + 자기지도 거울 게이트 중복·순환 과신(+5.8%p) 발견 | [studies/06_unified_lifelong_holon/](studies/06_unified_lifelong_holon/01_report.md) |
 
 ## 재현 방법
 
@@ -41,4 +42,5 @@ python3 holonomy/studies/02_gluing_and_obstruction_diagnosis/experiments/study_0
 python3 holonomy/studies/03_confluence_emergence_and_spatial_dynamics/experiments/study_03_experiments.py
 python3 holonomy/studies/04_autonomous_meta_ascent/experiments/study_04_experiments.py
 python3 holonomy/studies/05_experience_plasticity_and_unified_ascent/experiments/study_05_experiments.py
+python3 holonomy/studies/06_unified_lifelong_holon/experiments/study_06_experiments.py
 ```
