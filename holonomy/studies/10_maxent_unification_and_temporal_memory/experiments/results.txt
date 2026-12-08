@@ -1,0 +1,48 @@
+========================================================================================
+MODULE 1: MaxEnt Moment-Discrepancy Unification (Delta D_KL over Zhegalkin Ring {^, &})
+========================================================================================
+[1A] Anti-Hallucination on Independent Fair Coins (A, B):
+     Raw entropy H(A&B) = 0.7832 bits (< 1 -> Study 09 raw-H trap!), yet Model-Surprise Delta D_KL = 0.000127 bits
+     MaxEnt units added = [] (ZERO false laws!)
+
+[1B] Collapsing Study 09 Axiom 5a (NO echo deduper, NO LOFO — pure MaxEnt on {^, &}!):
+     Independent Witnesses  | Agree acc= 90.8% vs conf= 89.9% (bias=-0.9%p, ECE= 2.1%) | thetas={'D(Y,p2)': 1.11, 'D(Y,p1)': 1.079}
+     Redundant Echo         | Agree acc= 72.9% vs conf= 74.6% (bias=+1.7%p, ECE= 1.7%) | thetas={'D(p1,p2)': 7.134, 'D(Y,p1)': 1.079}
+     Correlated Cycle       | Agree acc= 81.8% vs conf= 81.5% (bias=-0.2%p, ECE= 0.5%) | thetas={'D(p1,p2)': 1.217, 'D(Y,p2)': 0.743, 'D(Y,p1)': 0.74}
+
+[1C] Dissolving Study 09's Binary Saddle Point (Context Conflict across 10/10 random seeds):
+     10-seed Context Conflict: min_acc= 94.1%, mean_acc= 95.1%, mean_ECE= 0.6% (10/10 solved, ZERO saddle traps!)
+     Example auto-admitted units = ['D(Y,p2)', 'D(Y,p1)', 'D(D(Y,p1),c)', 'D(D(Y,p2),c)']
+
+[1D] Regression Check on SAME MaxEnt Kernel:
+     W3: deduce x5 = 100.0% | meta-abduce x3 = 100.0%
+     Cross-World W1->W2: theta(D(x0,x1),D(x2,x3)) W1=(1.08, 1.03) -> W2=(-0.09, -0.0) (auto-dormant!) -> W2 cliff = 100.0%
+
+========================================================================================
+MODULE 2: Honest Residual Boundary — Exact MaxEnt vs. Local BP on Frustrated Holonomy
+========================================================================================
+  True frustrated Z_2 holonomy cycle (true theta_a=1.386):
+    Exact MaxEnt marginal P_exact(a=1) = 0.8000 | Local BP at true theta: P_BP(a=1) = 0.5229 (Bethe error = -0.2771)
+  If MaxEnt is trained using Local BP expectations (pushing P_BP -> 0.80):
+    BP-trained theta_a explodes to 6.403 (vs true 1.386!), giving P_BP(a)=0.8000,
+    BUT true underlying distribution warps to P_exact(a)=0.9983 (massive parameter distortion!)
+  => Distinction: Representational/learning calibration collapses into MaxEnt on (Delta, Gate),
+     but COMPUTATIONAL exactness of E_{P_theta}[u] on frustrated loops remains an irreducible Bethe gap!
+
+========================================================================================
+MODULE 3: Temporal World Probe — Markov T1 vs. Unbounded-Horizon POMDP T3
+          (Proving Slow Structural Memory != Fast Dynamic Recurrent State Memory)
+========================================================================================
+[3A] T1 Observable Markov Toggle (x_t = x_{t-1} ^ a_{t-1}, ZERO temporal module added):
+     Auto-admitted units = ['D(D(a_prev,x_now),x_prev)'] -> held-out acc = 100.0%
+
+[3B] T3 Unbounded-Horizon Hidden-State POMDP (s_t = s_{t-1} ^ a_t, readout p=0.25, max gap=29):
+     Gap Bucket   |    n | Lag-1 MaxEnt | Lag-3 Bayes (cap) | Delta + 1-bit Feedback
+     ------------------------------------------------------------------------------
+     gap = 1      |  343 |       100.0% |             96.5% |                 100.0%
+     gap = 2..3   |  487 |        48.0% |            100.0% |                 100.0%
+     gap = 4..6   |  352 |        48.3% |             46.6% |                 100.0%
+     gap >= 7     |  275 |        46.9% |             46.9% |                 100.0%
+     => Proved Memory Dichotomy: Slow Structural Memory (dormant recipes S across worlds) CANNOT
+        substitute for Fast Dynamic State Memory (recurrent self-feedback z_t = Delta(z_{t-1}, a_t))!
+
