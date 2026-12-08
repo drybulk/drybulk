@@ -1,0 +1,35 @@
+========================================================================================
+MODULE 1: Generative Breadth of Minimal Kernel K_min = (S, Delta, Gate, H)
+          (ONE object type, TWO ops {^, &}, ZERO OR/RES/LAW/Reset/Abduction gadgets!)
+========================================================================================
+[1.1] W2 (NO OR gate!): best_law=D(G(D(G(D(x0,x1),D(x2,x3)),G(D(x4,x5),D(x6,x7))),G(D(x0,x1),D(x2,x3))),D(G(D(x4,x5),D(x6,x7)),Y)) (H=0.0000) -> test acc = 100.0%
+[1.2] W3 (ONE Boltzmann E(x)): active_laws=4, echo_dedup=25 | deduce x5=100.0% | meta-abduce x3=100.0%
+[1.3] W4 (3-Level Exceptions): deduce x5=100.0% | meta-meta-abduce x9 (n=60)=100.0%
+[1.4] Context Conflict: auto-law=D(G(G(D(c,p2),p2),p1),D(D(c,p2),Y)) (H=0.613) -> test acc =  81.5% (vs 72% single path!)
+[1.5] Asymmetric Applicability: law=D(G(x0,x1),x2) | fwd x2= 89.0% | bwd x0 (x1=1)= 87.7% | bwd P(x0=1|x1=0)= 50.0%
+[1.6] Cross-World Recycling (NO reset code!): D(x0,x1),D(x2,x3) lambda W1=(1.11, 1.09) -> W2=(0.0, 0.0) (auto-dormant!) -> W2 x7 cliff = 100.0%
+[1.7] Delta Self-Diagnostics: W3 exact echoes auto-deduped=25 | Frustrated Z_2 loop Delta-sign sum = 0^0^1 = 1 (tautological contradiction!)
+
+========================================================================================
+MODULE 2: Systematic Ablation Audit — Proving the 5 Irreducible Axioms
+========================================================================================
+Kernel Configuration           |     W3 |     W2 |  Confl | W1->W2 | NaiveCliff | Irreducible Axiom Exposed
+------------------------------------------------------------------------------------------------------------
+Full K_min (Delta+Gate+Dorm)   | 100.0% | 100.0% |  94.2% | 100.0% |      44.2% | Baseline (4/5 solved; NaiveCliff needs Axiom 4)
+Abl A: Delta-only (no Gate)    | 100.0% |  71.2% |  69.0% | 100.0% |      44.2% | AXIOM 2: Nonlinear Gate (&) irreducible!
+Abl B: Gate-only (no Delta)    |  51.4% |  44.8% |  51.0% |  44.2% |      44.2% | AXIOM 1: Discrepancy (^) irreducible!
+Abl C: No Dormant (drop l=0)   | 100.0% | 100.0% |  94.2% |  44.2% |      44.2% | AXIOM 3: Dormant Existence / Amortization irreducible!
+
+[Abl E — AXIOM 5: Joint Global Calibration Irreducible from Pairwise Delta]:
+     On Partially Correlated Cycle (shared 18% error), Delta-echo dedup keeps BOTH distinct laws
+     (H(Delta(e1,e2)) > 0), yet independent Boltzmann sum lambda_1*u1 + lambda_2*u2 still overcounts:
+     Agree acc =  83.4% vs Boltzmann conf =  91.3% (bias =  +7.8%p, ECE =  7.5%)
+
+========================================================================================
+MODULE 3: Algebraic Ring Isomorphism — Binary (F_2, Delta=^, Gate=&) <-> Continuous (R, -, *)
+========================================================================================
+  Binary Ring     (F_2, ^, &):  Select(c; p1, p2) = p1 ^ (c & (p1 ^ p2))
+  Continuous Ring (R,   -, *):  Select(c; p1, p2) = p1 + c * (p2 - p1)
+  Continuous Conflict MSE: single path p1 = 1.1443 -> ring formula p1 + c*(p2-p1) = 0.0104 (exact Bayes noise floor 0.0100!)
+  => Both binary and continuous meta-inference live over the SAME minimal 2-op ring structure (Difference, Product).
+
