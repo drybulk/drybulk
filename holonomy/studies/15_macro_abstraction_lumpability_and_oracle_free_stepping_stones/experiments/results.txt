@@ -1,0 +1,45 @@
+============================================================================================
+MODULE 1: Higher-Order Composition of Autonomous Macro-Units (64 Micro -> 2 / 4 Macro States)
+============================================================================================
+[1A] Epoch 1: Auto-discovered L1 macro-units P_A=(0, 1, 2) (MI=0.3541b), P_B=(3, 4, 5) (MI=0.3276b)
+[1B] Epoch 2A — 6-Variable Parity Cliff Z_xor = P_A ^ P_B (held-out N=1500):
+     Raw micro 3-body search (20 triples): max MI=0.00087b | passed=0/20 (BLOCKED!)
+     Macro 2-body search over (P_A, P_B):  MI(u_A^u_B; e_Z)=0.30564b -> invents L2 P_AB!
+     Exact 64-state Micro Filter (4096 ops): acc= 79.9% | LL=  -710.1 nats
+     L2 2-state Macro Filter    (   4 ops):  acc= 79.9% | LL=  -710.1 nats (32x states, 1024x ops, 0.0% loss!)
+[1C] Epoch 2B — Nonlinear Macro Composition Z_and = P_A & P_B (held-out N=1500):
+     Exact 64-state Micro Filter (4096 ops): acc= 81.6% | LL=  -662.3 nats
+     L2 4-state Macro Filter    (  16 ops):  acc= 81.6% | LL=  -662.3 nats (16x states, 256x ops, 0.0% loss!)
+     Macro-level entanglement I(P_A; P_B | Z_and): mean=0.0464b, peak=0.8089b!
+
+============================================================================================
+MODULE 2: Compression Failure — Partial Re-Differentiation & Markov Lumpability Boundary
+============================================================================================
+[2A] Partial Re-Differentiation (Compressed P_A -> New Question W = Q0^Q1, auto sub-scope=(0, 1), MI=0.3310b):
+     Frozen 2-state P_A          ( 4 ops): Y_A= 85.3% | W_12= 51.3% (BLIND!) | joint LL= -1632.7
+     Partial Re-Diff 4-st(M12,Q2)(16 ops): Y_A= 87.0% | W_12= 89.9%          | joint LL= -1046.0 (2x smaller, 0.0% loss!)
+     Exact 8-state Micro         (64 ops): Y_A= 87.0% | W_12= 89.9%          | joint LL= -1046.0
+
+[2B] Markov Lumpability Boundary on Nonlinear MAJ(Q0, Q1, Q2) (violates lumpability under individual u_i!):
+     2-state Lumped MAJ      ( 4 ops): acc= 57.2% | NLL/step=0.6205 (1-bit flip smears 50/50!)
+     4-state Lumped Hamming  (16 ops): acc= 69.3% | NLL/step=0.5778 (H=1,2 still non-lumpable!)
+     8-state Full Micro      (64 ops): acc= 82.9% | NLL/step=0.4270 (EXACT BAYES CEILING!)
+     F_bounded = NLL/step + alpha * ops Pareto selection:
+       alpha=0.0150: 2-state=0.6805, 4-state=0.8178, 8-state=1.3870 -> selects 2-state!
+       alpha=0.0033: 2-state=0.6337, 4-state=0.6306, 8-state=0.6382 -> selects 4-state!
+       alpha=0.0005: 2-state=0.6225, 4-state=0.5858, 8-state=0.4590 -> selects 8-state!
+
+============================================================================================
+MODULE 3: Study 14 Self-Correction — Strictly Bounded (ZERO Unbounded Oracle!) Stepping Stones
+============================================================================================
+[3A] Oracle-Free Strictly Bounded Search on Dead-End Graph (d_max=2, ZERO unbounded distance!):
+     Naive instantaneous |B_2(X0)|:      steps=[((0, 2), '+1', 'frontier'), ((0, 3), '+1', 'frontier')] -> X6=50.0% (stalls on +1/-1 eviction!)
+     Novelty-Reach |B_2 \ Visited|:      steps=[((0, 2), '+1', 'frontier'), ((0, 3), '+1', 'frontier'), ((0, 4), '+1', 'frontier'), ((0, 5), '+1', 'GOAL IN B2!'), ((0, 6), '+0', 'GOAL IN B2!')]
+     -> Dead-end (0->90->91) rejected (+0 novelty!) | X6 unlocked=True (dist=1, acc=100.0%, ZERO oracle!)
+
+[3B] Honest Combinatorial Ceiling — Oracle-Free Bounded Search (d_max=2, path length L=6):
+     Asymmetric Binary Tree (b_fwd=2, b_rev=1, 63 decoys):  Fwd-only=49 chunks | Bidirectional= 2 chunks (meet=6)
+     Symmetric Decoy Maze   (b_fwd=2, b_rev=2, depth L=6):  Fwd-only=62 chunks | Bidirectional= 6 chunks (meet=11)
+     => ZERO-oracle bounded chunking succeeds cleanly via novelty-reach & bidirectional meeting,
+        with honest worst-case search cost O(b^(L/2)) on symmetric decoy mazes (no free lunch!).
+
