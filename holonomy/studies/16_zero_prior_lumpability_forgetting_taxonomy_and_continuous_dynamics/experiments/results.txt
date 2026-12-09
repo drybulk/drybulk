@@ -1,0 +1,41 @@
+============================================================================================
+MODULE 1: Zero-Prior Empirical Discovery of Lumpable Cognitive Units (NO XOR/Hamming Hints!)
+============================================================================================
+[1A] 3-bit Parity (directed flips u0..u2):   growth=[2] -> K=2 | lumps=[[0, 3, 5, 6], [1, 2, 4, 7]] (EXACT PARITY!)
+[1B] 3-bit MAJ    (directed flips u0..u2):   growth=[2, 8] -> K=8 | non-lumpable -> full 8 micro-states!
+[1C] 3-bit MAJ    (anonymous random flip a): growth=[2, 4] -> K=4 | lumps=[[0], [1, 2, 4], [3, 5, 6], [7]]
+     Matches exact Hamming Weight {0,1,2,3}? True (DISCOVERED WITH ZERO PRIOR CONCEPT!)
+[1D] Hierarchical 64-State Lifecycle (same zero-prior lumpability operator across all 3 epochs!):
+     Epoch 1 (Y_A, Y_B):        64 micro -> K=4 macro states (sizes=[16, 16, 16, 16])
+     Epoch 2 (Z = Y_A ^ Y_B):    4 macro -> K=2 L2 macro states (autonomous MERGE!)
+     Epoch 3 (Y_A, W=Q0^Q1):    re-splits -> K=4 states (M_12, Q_2 unpacked; Q3..Q5 stay compressed!)
+
+============================================================================================
+MODULE 2: Re-Differentiation != Recovering Lost Info — Three-Way Taxonomy of Forgetting
+============================================================================================
+[2A] Nullspace Micro-States (Epoch 1: Parity Y_A -> Epoch 2: W=Q0^Q1, 400 episodes, clean W acc):
+     Full 8-state Micro retained:      t+0=47.0%, t+1=92.0%, t+2=90.2%, t+5=96.2%, t+10=97.8%
+     Compressed + Re-Diff (4-state):   t+0=47.0%, t+1=92.0%, t+2=91.0%, t+5=96.2%, t+10=97.8%
+     -> Zero-shot gap at t+0 = +0.0%p (SAFE TO FORGET micro-state! Dormant recipe cuts N=20 search: 190 -> 3 pairs = 63.3x!)
+
+[2B] Non-Nullspace Micro-States (Epoch 1: MAJ -> Epoch 2: W=Q0, 400 episodes, clean Q0 acc):
+     Full 8-state Micro retained:      t+0=95.0%, t+1=95.8%, t+2=97.0%, t+5=96.8%, t+10=96.2%
+     Compressed 2-state + Re-Diff:     t+0=71.8%, t+1=89.0%, t+2=93.0%, t+5=96.5%, t+10=96.2%
+     -> Zero-shot gap at t+0 = +23.2%p (IRREVERSIBLE past info loss! Re-syncs from new W obs by t+5..10!)
+
+============================================================================================
+MODULE 3: Continuous Dynamics (R^d) — Koopman Invariant Subspace vs. 2D SO(2) Oscillator
+============================================================================================
+[3A] 4D Linear System with 1D Left Koopman Eigenmode (true lam=0.850, b=-0.492, Q=0.062, R=0.160):
+     Auto-estimated 1D macro params (from scalar y_t only): lam_hat=0.860, b_hat=-0.511, Q_hat=0.055, R_hat=0.160
+     Exact 4D Oracle Kalman Filter (16 cov entries):        held-out MSE = 0.26495
+     Exact 1D Lumpable Macro       ( 1 cov entry, 16x↓):    held-out MSE = 0.26495 (gap=-0.0000%, EXACT!)
+     Learned 1D Macro (from y_t)   ( 1 cov entry, 16x↓):    held-out MSE = 0.26735 (gap=+0.91%) | resid (r1=+0.035, r2=+0.000) -> LUMPABLE!
+
+[3B] 2D Damped SO(2) Oscillator (theta=2pi/3 — Continuous Mod-3! true phi=(-0.940, -0.884)):
+     1D Lumpable Kalman Filter (AR1):       MSE = 0.3718 | resid autocorr (r1=-0.236, r2=-0.354) -> NON-LUMPABLE!
+     Auto Re-Differentiated 2D Companion:   phi_hat=(-0.923, -0.877), R_hat=0.090 (true=0.090)
+       * Re-Diff 2D Kalman (from y_t only): MSE = 0.1955 | resid autocorr (r1=+0.078, r2=-0.048)
+       * Exact 2D Oracle Kalman (ceiling):  MSE = 0.1938 (re-diff gap=+0.91%!)
+     => Continuous Koopman Invariant Subspaces (3A) & SO(2) Oscillator Lifting (3B) are the exact continuous duals of discrete Markov Lumpability!
+
