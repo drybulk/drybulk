@@ -1,0 +1,40 @@
+==============================================================================================
+MODULE 1: Autonomous Self-Bootstrapping Recursive Lifting (L0 -> L1 -> L2, ZERO Scaffolding!)
+==============================================================================================
+[1A] Autonomous Agency Discovery (I(do(m); X) from 400 motor probes, ZERO pre-labels):
+     MI(do(m); X): X0(C)=0.000b, X1(A1)=0.998b, X2(W)=0.000b, X3(N)=0.001b, X4(A2)=1.000b
+     -> Discovered Agent vars = ['X1(A1)', 'X4(A2)'] | World vars = ['X0(C)', 'X2(W)', 'X3(N)']
+
+[1B] Recursive Self-Lifting (L0 -> L1 -> L2, |W|=8, |A2|=4 -> raw policy space 65,536 -> ONLY 3 objects!):
+     * L0->L1 in C=0 (W hidden):   lifted=False (const= 56.1% vs cond= 56.1% -> stays L0!)
+     * L0->L1 in C=1 (W observed): lifted=True  (const= 26.9% vs cond=100.0% -> reifies +1 object R_1!)
+       Reified R_1 (W -> A2):      {0: 0, 1: 1, 2: 2, 3: 3, 4: 0, 5: 1, 6: 2, 7: 3}
+     * Pure-Noise Distractor N (8 values, 20 seeds): spurious lifts = 0/20 (SE-calibrated MDL guard)
+     * L1->L2 Meta-Lift (SAME operator on C -> L1_Obj): lifted=True  (best L1= 73.7% -> L2= 85.9%)
+       Reified Level-2 Meta-Relation R_2 (C -> L1_Obj): {0: 'Safe', 1: 'Gamble_R1'}
+       Fresh 2,000-episode held-out win rate of R_2:     87.0% (Bayes optimal = 87.5%)
+
+==============================================================================================
+MODULE 2: Oscillatory Passive Wax (SO(2), 16 Real States) Shatters Study 19's Vandermonde Wall!
+==============================================================================================
+     16 Real Exp Wax (Study 19)   | cond=1.62e+15 | d= 0:100.0% | d= 1: 95.3% | d= 2: 74.9% | d= 4: 69.9% | d= 8: 63.4% | d=12: 61.9% | d=15: 60.1%
+     8 SO(2) Osc Wax (rho=0.78)   | cond=4.16e+01 | d= 0:100.0% | d= 1:100.0% | d= 2:100.0% | d= 4:100.0% | d= 8:100.0% | d=12: 99.6% | d=15: 89.2%
+     8 SO(2) Osc Wax (rho=0.85)   | cond=1.14e+01 | d= 0:100.0% | d= 1:100.0% | d= 2:100.0% | d= 4:100.0% | d= 8:100.0% | d=12:100.0% | d=15:100.0%
+     8 SO(2) Osc Wax (rho=0.90)   | cond=4.86e+00 | d= 0:100.0% | d= 1:100.0% | d= 2:100.0% | d= 4:100.0% | d= 8:100.0% | d=12:100.0% | d=15:100.0%
+     8 SO(2) Osc Wax (rho=0.95)   | cond=2.16e+00 | d= 0:100.0% | d= 1:100.0% | d= 2:100.0% | d= 4:100.0% | d= 8:100.0% | d=12:100.0% | d=15:100.0%
+     8 SO(2) Osc Wax (rho=0.98)   | cond=1.35e+00 | d= 0: 80.9% | d= 1: 80.8% | d= 2: 80.8% | d= 4: 80.7% | d= 8: 80.9% | d=12: 80.5% | d=15: 80.7%
+
+     [Wall #2 Check] 16-State Additive SO(2) Oscillatory Wax on Cumulative Parity:  47.5% (STILL ~50% — requires bilinear A(u_t)!)
+
+==============================================================================================
+MODULE 3: Single Bilinear Equation z_t = A(u_t) z_{t-1} + B x_t (Z_2, Z_3, S_3 + Phase Drift)
+==============================================================================================
+[3A] Single Bilinear Equation z_t = A(u_t) z_{t-1} + B x_t Unifies Nonlinear Automata (1000 open-loop steps):
+     * Input-gated SO(2) (theta=pi)    -> Toggle Z_2:      100.0%
+     * Input-gated SO(2) (theta=2pi/3) -> Mod-3  Z_3:      100.0%
+     * Input-gated O(2)  (D_3 mats)    -> Non-Abelian S_3: 100.0%
+
+[3B] Honest Phase-Drift Boundary on Noisy Mod-3 (continuous phase noise sig_theta=0.08 rad, n=300):
+     * Pure Bilinear SO(2) (no attractor):  t= 10:100.0% | t= 50: 94.3% | t=150: 75.7% | t=500: 46.7% (diffusive collapse!)
+     * Bilinear SO(2) + 3-Fold Attractor:   t= 10:100.0% | t= 50:100.0% | t=150:100.0% | t=500:100.0% (indefinite phase lock!)
+
