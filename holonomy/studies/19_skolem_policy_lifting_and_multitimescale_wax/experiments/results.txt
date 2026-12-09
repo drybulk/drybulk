@@ -1,0 +1,50 @@
+==============================================================================================
+MODULE 1: Skolemized Policy Lifting (Revising Study 18 Module 2!) & Pure Bayes Replicator
+==============================================================================================
+[1A-2A (Unobserved W, Safe=0.75 vs Gamble=0.50)] (|Pi_2|=2 lifted conditional relations):
+     * Pure Sum-Product over W + Joint MAP readout: picks (Safe, pi=(0, 0)) | win =  74.2%
+     * Pure Iterated Bayes (ZERO max!) P(Gamble):   k=1:40.0%, k=5:11.6%, k=10: 1.7%, k=15: 0.2%, k=25: 0.0%
+       -> Rollout win rate: k=1 (volume-diluted)= 63.6%  -->  k=25 (replicator)= 76.1%
+[1A-2B (Observed W,   Safe=0.60 vs Gamble=1.00)] (|Pi_2|=256 lifted conditional relations):
+     * Pure Sum-Product over W + Joint MAP readout: picks (Gamble, pi=(0, 1, 2, 3)) | win = 100.0%
+     * Pure Iterated Bayes (ZERO max!) P(Gamble):   k=1:29.4%, k=5:22.1%, k=10:52.8%, k=15:90.6%, k=25:99.9%
+       -> Rollout win rate: k=1 (volume-diluted)= 56.1%  -->  k=25 (replicator)= 99.5%
+[1B] Cross-World Average (2A + 2B):
+     * Level-0 Symmetric Sum-Product (Study 18): 67.2% | Level-0 Max-Product: 75.1%
+     * Level-1 Skolemized Sum-Product + MAP:      87.1% (REFUTES L0-only necessity of nested max!)
+     * Level-1 Pure Iterated Bayes (ZERO max!):   87.8% (CONVERGES TO OPTIMAL CONTROL WITH ZERO max!)
+
+[1C] Remaining Cost — Exponential Skolemization Explosion vs. Lumpable Macro-Policy Compression:
+     * Raw micro-policies (|W|=8, |A|=4):   |Pi| = 65,536  | Replicator steps to P(Gamble)>=95%: k = 27
+     * Lumpable macro-policies (K=2 lumps): |Pi| = 16 (4,096x smaller!) | Replicator steps: k = 12 (2.2x faster!)
+
+==============================================================================================
+MODULE 2: Multi-Timescale Passive Wax (ONE 1-Line Equation -> Structure + Memory + Time!)
+==============================================================================================
+[2A] ONE Passive Wax Equation (w_k = g_k*w_k + (1-g_k)*x) Simultaneously Drives Structure & Short-Term Memory:
+     * Slow layer (gamma=0.995): World law P(C->D)=0.90 MAE = 0.0201 | Unanticipated B recall =  51.5%
+     * Fast layer (gamma=0.720): World law P(C->D)=0.90 MAE = 0.0939 | Unanticipated B recall =  88.2%
+
+[2B] Clock-Free Amplitude-Invariant Elapsed Time (A ~ U[0.5, 2.0], sig_noise=0.002, 500 trials/lag):
+     True Delta |  Mean Est |  SD(Est) | Weber Ratio (SD/Delta)
+     -----------+-----------+----------+-----------------------
+              1 |      1.00 |     0.00 |                  0.000
+              2 |      2.00 |     0.00 |                  0.000
+              4 |      4.00 |     0.08 |                  0.021
+              8 |      8.02 |     0.31 |                  0.039
+             16 |     16.08 |     1.39 |                  0.087
+             32 |     32.61 |     5.76 |                  0.180
+     Two-Event Clock-Free Temporal Ordering (random lags 1..25, random amps, n=1000):  96.4%
+
+==============================================================================================
+MODULE 3: Two Irreducible Mathematical Walls of Pure Linear Multi-Timescale Passive Wax
+==============================================================================================
+[3A] Wall #1 — Exponential Inverse-Laplace Ill-Conditioning (8x16 kernel, repeated i.i.d. bits, sig_read=0.02):
+     Singular values [s1,s2,s4,s6,s8]: [9.78e-01, 2.86e-01, 2.16e-02, 3.17e-04, 1.35e-07]  |  Condition number s1/s8 = 7.26e+06!
+     Optimal Wiener linear decoding:   d= 0: 100.0% | d= 1:  78.7% | d= 2:  74.0% | d= 3:  69.2% | d= 5:  64.6% | d= 8:  63.6% | d=12:  57.4%
+     -> Recent lags (d=0,1) decoded cleanly, but deep repeated tokens collapse exponentially toward 50%!
+
+[3B] Wall #2 — Nonlinear State Recurrence (1-bit Cumulative Parity / Toggle, held-out n=1000):
+     * Optimal Linear Decoder over ALL M=8 passive wax timescales:  50.3% (0.000 bits — IMPOSSIBLE!)
+     * 1-Bit Nonlinear Recurrent State (s_t = s_{t-1} ^ u_t):      100.0% (EXACT!)
+
