@@ -1,0 +1,64 @@
+==============================================================================================
+MODULE 1: Action-Ontology Co-Evolution — Closure Theorem & Symmetry-Breaking Cascade (4->6->8)
+==============================================================================================
+[1A] Theorem 17.1 (Action-Composition Closure under Strong Lumpability):
+     Algebraic closure residual max_k ||T_anon^k V - V T_bar^k||_inf (k=1..4) = 1.11e-16
+     Base A0={noop, anon}:                  growth=[2, 4] -> K=4 | lumps=[[0], [1, 2, 4], [3, 5, 6], [7]]
+     Composed A0* (up to anon^4):           growth=[2, 4] -> K=4 | lumps=[[0], [1, 2, 4], [3, 5, 6], [7]] (LOCKED AT K=4!)
+
+[1B] Full Action-Ontology Co-Evolution Cascade (1-bit MAJ sensor FIXED throughout!):
+     Epoch 1 A0={noop,anon}:       K=4 (S_3 Hamming) | lumps=[[0], [1, 2, 4], [3, 5, 6], [7]]
+       -> Goal 1 (reach H=3, q=7 -> unlock u0): K=4= 50.3% vs naive K=2 MAJ= 12.3%
+       -> Attempt Goal 2 (reach q=1) BEFORE u0: K=4= 28.7% (blurred in {1,2,4}, max ~33%!)
+     Epoch 2 A1={noop,anon,u0}:    K=6 (S_2: Q0,H12) | growth=[2, 6] | lumps=[[0], [1], [2, 4], [3, 5], [6], [7]]
+       -> Goal 2 (reach q=1 -> unlock u1):      K=6= 54.7% (Q0 newly perceivable!)
+       -> Attempt Goal 3 (reach q=2) BEFORE u1: K=6= 46.3% (blurred in {2,4}, max ~50%!)
+     Epoch 3 A2={noop,anon,u0,u1}: K=8 ({e}: 8 micro) | growth=[2, 8] | lumps=[[0], [1], [2], [3], [4], [5], [6], [7]]
+       -> Goal 3 (reach q=2):                   K=8= 58.3% (all 3 bits individually resolved!)
+     Epoch 4 (tools retired -> A0):  K=4 (autonomous coarsening 8->4!) | lumps=[[0], [1, 2, 4], [3, 5, 6], [7]]
+
+==============================================================================================
+MODULE 2: World-Inference Graph vs. Episodic Memory & Aristotelian Recollection (De Memoria)
+==============================================================================================
+[2A] Reversible World Graph Retrodiction (L=10, 8-state, ZERO episodic tape): Deterministic (slip=0.00) -> q_0 acc = 100.0% (chance=12.5%)
+[2A] Reversible World Graph Retrodiction (L=10, 8-state, ZERO episodic tape): Low-Noise (slip=0.02) -> q_0 acc =  78.6% (chance=12.5%)
+     Aristotle §9 Storage Ratio (L=10): Ordered chain = 1 anchor (10% tape, 100% recall) vs Random seq = 10 anchors (100% tape)
+
+[2B] Irreversible Reset + Antipheron Habit-Dominance Fallacy (T=2500 steps):
+     Pure Type-Level World Graph (M1, 0% tape):
+       * Habitual events (C->D, n=2050):    100.0%
+       * Rare exceptions (C->F, n=213):      0.0%  (100% Antipheron confabulation!)
+       * Pre-reset state (4-state, n=237):  30.0%  (stationary prior only; I(S_pre;S_post)=0.000 bits!)
+
+[2C] Unified World + Time-Motion Graph (M3 — Aristotle §12, Surprise-Gated Binding):
+     Episodic storage used: 643/2501 bindings (25.7% of raw tape -> 74.3% savings!)
+       * Habitual events (C->D):               100.0%  (reconstructed via world graph G!)
+       * Rare exceptions (C->F):               100.0%  (Antipheron fallacy eliminated!)
+       * Pre-reset state (4-state):            100.0%  (pre-erasure anchor preserved!)
+
+[2D] Aristotelian Associative Recollection (AR-SP §10/§13 — Unified Semantic + Time-Bound Graph Search):
+     Cue='milk' -> Target='coriscus' (via autumn/tau_17): milk -> white -> air -> moist -> autumn -> tau_17 -> coriscus (6 hops)
+     Cue='milk' -> Target='socrates' (via winter/tau_42): milk -> white -> snow -> winter -> tau_42 -> socrates (5 hops)
+
+==============================================================================================
+MODULE 3: Continuous Dynamics (R^d) — Actuator Symmetry Breaking & Retrodiction Horizon Law
+==============================================================================================
+[3A] Continuous Action-Ontology Symmetry Breaking (FIXED 1D sensor y_t = (w1+w2)^T x_t + eps):
+     Epoch 1 (Actuator b1=v1 only, true lam1=0.850 -> learned lam1_hat=0.843):
+       * Exact 4D Oracle Kalman:        MSE = 0.06721
+       * Exact 1D Koopman Macro:        MSE = 0.06720 (gap=-0.004%)
+       * Learned 1D Lumpable Macro:     MSE = 0.06982 (gap=+3.89%) | resid (r1=-0.088, r2=-0.042) -> 1D LUMPABLE!
+     Epoch 2 (Unlock Actuator b2=v2, true lam2=-0.550 -> learned lam2_hat=-0.555):
+       * Stuck 1D Macro (same 1D state): MSE = 2.41858 (COLLAPSE! gap=+3556.6%) | resid (r1=+0.276, r2=+0.415) -> SPLIT!
+       * Exact 2D Koopman Macro:         MSE = 0.06614 (gap=+0.0000%, EXACT!)
+       * Auto-Lifted 2D Macro Kalman:    MSE = 0.07112 (gap=+7.53%) | resid (r1=-0.046, r2=-0.099) -> 2D RECOVERED!
+       * Exact 4D Oracle Kalman:         MSE = 0.06614
+
+[3B] Continuous Retrodiction Horizon Law: R^2_retro(Delta) = [Var(z)/(Var(z)+R)] * lam^(2*Delta)
+     lam=0.95: d= 0: 0.976(th=0.976) | d= 2: 0.801(th=0.795) | d= 5: 0.581(th=0.584) | d=10: 0.346(th=0.350) | d=15: 0.198(th=0.210)
+     lam=0.80: d= 0: 0.921(th=0.917) | d= 2: 0.384(th=0.376) | d= 5: 0.090(th=0.099) | d=10: 0.009(th=0.011) | d=15: -0.000(th=0.001)
+     lam=0.50: d= 0: 0.838(th=0.842) | d= 2: 0.038(th=0.053) | d= 5: -0.000(th=0.001) | d=10: -0.000(th=0.000) | d=15: 0.000(th=0.000)
+     Rare-Shock Retention at Delta=15 (lam=0.80, 270 rare shocks, anchor budget=7.8% of steps):
+       * Pure World-Model Retrodiction (0% anchors):  R^2 = +0.0021 (99% erased!)
+       * Unified Surprise-Gated Anchor ( 7.8% tape): R^2 = +0.9660 (preserved past horizon!)
+
