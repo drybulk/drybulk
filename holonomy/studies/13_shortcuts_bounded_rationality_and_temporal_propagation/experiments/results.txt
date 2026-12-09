@@ -1,0 +1,58 @@
+============================================================================================
+MODULE 1: Zero-Info Structural Growth — Resource-Rational Shortcuts & Horizon Unlocking
+============================================================================================
+[1A] 6-Hop Noisy Chain (p_edge=0.94, exact P(X6=X0)=73.2%, emp=73.4%):
+     Study 10 pure epistemic Delta-KL(X0=>X6):  0.00000 bits -> NEVER forms without compute cost!
+     Resource-Rational Break-Even N* = ceil(beta/(alpha*(L-1))) = 10 queries (alpha=0.02, beta=1.0):
+       N_q= 5: cost(no_sc)= 0.60 vs cost(sc)= 1.10 -> NO shortcut      (RT=6.0)
+       N_q=10: cost(no_sc)= 1.20 vs cost(sc)= 1.20 -> BREAK-EVEN TIE   (N = N*)
+       N_q=11: cost(no_sc)= 1.32 vs cost(sc)= 1.22 -> COMPILE shortcut (RT=1.0)
+       N_q=20: cost(no_sc)= 2.40 vs cost(sc)= 1.40 -> COMPILE shortcut (RT=1.0)
+       N_q=50: cost(no_sc)= 6.00 vs cost(sc)= 2.00 -> COMPILE shortcut (RT=1.0)
+     Echo Calibration Audit (true acc=73.4%):
+       * Slow chain alone:         RT=6.0 | conf= 73.2% | bias= -0.1%p
+       * Naive Boltzmann + echo:   RT=1.0 | conf= 88.2% | bias=+14.9%p (OVERCONFIDENT!)
+       * Compiled-Cache Routing:   RT=1.0 | conf= 73.2% | bias= -0.1%p (EXACT + 6x FASTER!)
+
+[1B] Bounded-Horizon Epistemic Unlocking (8-hop chain X0->...->X8, hard inference bound d_max=2):
+     Round 0 (|edges|= 8): max reach from X0 = X2 | X8 acc =  50.0% (UNREACHABLE)
+     Round 1 (|edges|=12): max reach from X0 = X4 | X8 acc =  50.0% (UNREACHABLE)
+     Round 2 (|edges|=14): max reach from X0 = X8 | X8 acc = 100.0% (2 hops)
+     Round 3 (|edges|=15): max reach from X0 = X8 | X8 acc = 100.0% (1 hops)
+     => Zero-info local chunking expands bounded-horizon reach exponentially: 2 -> 4 -> 8 (50.0% -> 100.0%)!
+
+============================================================================================
+MODULE 2: Dual-Process Exception Control (Syllogon 12.3) & Non-Transitive Ladder (Alias 16)
+============================================================================================
+[2A] 3-Hop Chain A->B->C->D with Intermediate Exception E (p=15%, active exceptions n=106):
+     Pure Slow Chain:                   overall=100.0% | exc=100.0% | mean RT=3.00
+     Blind Fast Shortcut (A=>D):        overall= 92.9% | exc=  0.0% | mean RT=1.00 (HABIT SLIP!)
+     Syllogon Parallel (readout t=1):   overall= 92.9% | exc=  0.0% | mean RT=1.00 (premature error)
+     Syllogon Parallel (readout t=3):   overall=100.0% | exc=100.0% | mean RT=3.00 (slow override)
+     Surprise-Gated + Guard G(1-E,A):   overall=100.0% | exc=100.0% | mean RT=1.00 (FAST + EXACT!)
+     World Shift (B->C retracted):      unlinked slips=5 vs. provenance-linked slips=0 (0-slip instant retraction!)
+
+[2B] Alias 16 Non-Transitive 4-Layer Ladder (N=20,000 samples/world):
+     World A (Unlimited):   adj=(75.3%,75.4%,74.9%) | tri=(63.1%,62.6%) | L0=>L3=56.39% (MI=0.01181b) -> Audit: INSTALL
+     World B (Up-to-Once):  adj=(75.2%,75.3%,75.1%) | tri=(62.4%,62.9%) | L0=>L3=50.03% (MI=0.00000b) -> Audit: REJECT
+     => Blind triangle-chained shortcut installs falsely on World B (50.0% noise), whereas Delta-KL audit blocks it cleanly!
+
+============================================================================================
+MODULE 3: Temporal Shortcuts — H=1 Iterative State-Label Backpropagation (A->B->C->D->E)
+============================================================================================
+[3]  5-Step Lock A->B->C->D->E (true K*=6, auto active=['A', 'B', 'C', 'D', 'E', 'R'], |valid histories|=443, test Y=1 n=207):
+     (a) Naive H=1 output-only:             probes=   6 | final K=3 | open-loop= 96.5% | unlock prec= 66.1% (FP=106, STALLS!)
+     (b) Direct H=4 lookahead (Study 12):   probes=1554 | final K=3 | open-loop= 96.5% | unlock prec= 66.1% (FP=106, `BCDE` in 86/443)
+     (c) Iterative H=1 Backprop (Shortcut): probes=  24 (4 rounds, growth=[2, 3, 4, 5, 6]) -> K=6 | open-loop=100.0% | unlock prec=100.0% (FP=  0!)
+     => Linear O(D*|Sigma|)=24 probes vs. exponential O(|Sigma|^D)=1554 probes (64.8x smaller probe space!)
+
+============================================================================================
+MODULE 4: Independent Transitions (Z_3 x Toggle) vs. Jointly Entangled Beliefs & Silent-Y Gaps
+============================================================================================
+[4]  Hybrid World: Mod-3 (Z_3) x Independent Toggle | Independent T = T1 (x) T2 (16 vs 120 monolithic params = 7.5x compact!)
+     Joint Readout Y_t = I[q1==2] ^ q2 (obs noise=8%, slip=4%):
+     Posterior Belief Entanglement I(Q1; Q2 | Y_{1:t}): mean = 0.0820b, peak = 0.9921b (> 0 despite 100% independent T!)
+     Factored Mean-Field Filter b1(q1)*b2(q2):  acc =  82.6% | LL =  -1633.5 nats | after constant-Y evolution (n=198):  78.3%
+     Exact Joint Entangled Filter b(q1, q2):    acc =  86.5% | LL =  -1396.0 nats | after constant-Y evolution (n=198):  82.8%
+     => Entanglement Advantage: +3.9%p overall (+237.5 nats), +4.5%p after constant-Y hidden evolution!
+
