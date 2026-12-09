@@ -1,0 +1,40 @@
+==============================================================================================
+MODULE 1: Unscheduled Flat-Pool Self-Lifting (ZERO Researcher Ordering — Emergent L0->L1->L2!)
+==============================================================================================
+     Round 1 flat tournament: (W_obs->A2): +17.5%p | (C->A1):  +0.0%p | (N->A1):  +0.0%p | (N->A2):  +0.4%p | (C->A2):  +0.0%p
+     Round 1 WINNER: (W_obs -> A2) lifted! ( 50.0% ->  67.5%) -> inserted into flat pool!
+     Round 2 flat tournament: (C->A1): +13.2%p | (N->A1):  +0.0%p | (C->A2):  +0.3%p | (W_obs->A2):  +0.4%p | (N->A2):  -3.9%p
+     Round 2 WINNER: (C -> A1) lifted! ( 72.1% ->  85.4%) -> inserted into flat pool!
+     Round 3 flat tournament: (N->A1):  -1.7%p | (C->A1):  -3.1%p | (W_obs->A2):  -3.7%p | (C->A2):  -5.8%p | (N->A2):  -7.7%p
+     Round 3 -> NO candidate clears SE-MDL threshold -> AUTONOMOUS FIXED-POINT HALT!
+     => Emergent autonomous lift order: ['W_obs->A2', 'C->A1']
+     => Final 2,000-episode held-out win rate:  88.0% (Bayes optimal = 87.5%)
+
+==============================================================================================
+MODULE 2: Spontaneous Emergence of SO(2) Oscillations from Unstructured Real Matrix A in R^{8x8}
+==============================================================================================
+[2A] Fixed-Power (E=8, sig_read=0.06, Wiener floor=0.0036) Past-8-Token Memory:
+     * Symmetric Real (A = A^T, trapped on R):          MSE=0.4121 | antisym=0.000 | ||A^8 b||/||b||=0.058 | complex=0/8
+         Lag acc [d=0..7]: d=0:100.0% | d=1:100.0% | d=2: 99.9% | d=3: 92.6% | d=4: 76.8% | d=5: 73.1% | d=6: 72.2% | d=7: 70.6%
+     * Hand-Designed Normal SO(2) Control (rho=0.80):   MSE=0.0371 (tail aliasing > floor!)
+     * Unconstrained Real A (diag init, 0->6 complex):  MSE=0.0036 (HITS FLOOR!) | antisym=0.707 | ||A^8 b||/||b||=0.0000 | complex=6/8
+         Learned spectrum (8th roots of unity): [0.20∠+0°, 0.20∠+180°, 0.20∠-136°, 0.20∠-90°, 0.20∠-45°, 0.20∠+45°, 0.20∠+90°, 0.20∠+136°]
+         Lag acc [d=0..7]: d=0:100.0% | d=1:100.0% | d=2:100.0% | d=3:100.0% | d=4:100.0% | d=5:100.0% | d=6:100.0% | d=7:100.0%
+     * Random Gaussian Init Replication (3 seeds):      MSEs=[0.0036, 0.0036, 0.0038] | antisym=[0.707, 0.707, 0.707] | ||A^8 b||/||b||=[0.0, 0.0001, 0.0002]
+
+==============================================================================================
+MODULE 3: Spontaneous BPTT Group Discovery (Z_3 & Non-Abelian S_3) — R^2 Trap vs. R^3 Connected SO(3)
+==============================================================================================
+[3A] Mod-3 (Z_3) from Unstructured Real Matrices on 1-Bit Obs (T_train=20 -> T=100 & T=1,000, 5 seeds):
+     * Minimal R^2 (GL^+ init):      T=100 accs=[46.0, 57.0, 41.0, 85.0, 63.0] | T=1k accs=[50.6, 56.9, 66.3, 52.8, 67.5]
+     * Lifted  R^3 (GL^+ init):      T=100 accs=[57.0, 100.0, 77.0, 83.0, 100.0] (power-iteration real-eig collapse!)
+     * Lifted  R^3 (isotropic init): T=100 accs=[88.0, 92.0, 80.0, 100.0, 95.0] | T=1k accs=[56.6, 45.0, 54.2, 43.5, 56.7]
+       -> 5/5 isotropic seeds find ~120 deg: angles=[119.12, 118.83, 118.92, 120.5, 119.38] deg, yet drift ballistically by T=1,000!
+
+[3B] Non-Abelian S_3 from Unstructured Real Matrices on 1-Bit Obs (T_train=20 -> T=1,000, 5 seeds):
+     * Minimal R^2 (2x2, GL^+ init — topologically disconnected!): 1/5 | T=1k accs=[66.0, 82.5, 60.7, 100.0, 68.9]
+     * Minimal R^2 (2x2, isotropic init — 25% right det signs):    2/5 | T=1k accs=[100.0, 67.1, 15.0, 100.0, 68.1]
+     * Lifted  R^3 (3x3, GL^+ init — CONNECTED SO(3) embedding!):  4/5 | T=1k accs=[73.0, 100.0, 100.0, 100.0, 100.0]
+       Best R^3 learned A_R angle = +-119.99 deg (true 120.00 deg!), commutator ||A_R A_F - A_F A_R||_F = 2.140
+       (Non-abelian F R F = R^-1 reverses phase drift -> 4/5 stay 100.0% locked through T=1,000!)
+
