@@ -1,0 +1,52 @@
+============================================================================================
+MODULE 1: Self-Supervised Online Shortcut Mastery (ZERO Future Oracle, Regime Shift)
+============================================================================================
+[1]  12 Chains (L in 2..7), Tight Cache C=4, Zipfian + Regime Shift at t=1500:
+     Policy                                 | Phase 1 RT | Phase 2 RT | P2 Steady (last 1k)
+     --------------------------------------------------------------------------------------
+     No Shortcuts (raw chain)               |       5.32 |       5.36 |                5.38
+     Static Cache (frozen after Phase 1)    |       1.67 |       5.07 |                5.09
+     Online Compute-Heat Compiler (OURS)    |       1.72 |       1.75 |                1.64
+     Clairvoyant Offline Oracle (ceiling)   |       1.67 |       1.60 |                1.62
+     Final online cache = [4, 5, 6, 7] vs. Phase-2 Oracle = [4, 5, 6, 7] (total compilations=28)
+     => Without ANY future oracle or (alpha, beta), internal compute-heat tracking tracks the clairvoyant ceiling!
+
+============================================================================================
+MODULE 2: Myopia of Pure Latency-Saving vs. Frontier Stepping-Stone Chunking (d_max=2, C=3)
+============================================================================================
+[2]  Bounded Learner (d_max=2, Cache C=3): Dead-Ends U1..U3 (L=2) vs. Unreachable Deep X0->X6 (L=6):
+     (a) Myopic Latency-Only:           cache=[(100, 102), (200, 202), (300, 302)] | X0->X6 acc= 50.0% (DEAD-END TRAP!) | U_k RT=1.00
+     (b) Myopic 1-Step Epistemic:       max 1-chunk gain= 0.0%p | X0->X6 acc= 50.0% (STEPPING-STONE CLIFF!)
+     (c) Frontier-Residual Chunking:    steps=[((0, 2), 'slots=1', 'dist=5', 'stepping-stone'), ((0, 3), 'slots=1', 'dist=4', 'stepping-stone'), ((0, 4), 'slots=1', 'dist=3', 'stepping-stone'), ((0, 5), 'slots=1', 'dist=2', 'UNLOCKED!'), ((0, 6), 'slots=1', 'dist=1', 'UNLOCKED!')]
+         -> final cache=[(0, 6), (100, 102), (200, 202)] | X0->X6 acc=100.0% (RT=1.0) | U_k RT=1.33!
+     (d) Curriculum-Scaffolded Mastery: Phase-1 sub-chunks -> Phase-2 cache=[(0, 4), (4, 6)] | X0->X6 acc=100.0% (RT=2.0)!
+     => Pure current RT-saving is myopic; frontier residuals & sub-skill curricula cross stepping-stone cliffs!
+
+============================================================================================
+MODULE 3: Borromean 3-Way Belief Entanglement (Pairwise MI = 0!) & Dynamic Fusion/Fission
+============================================================================================
+[3]  4 Independent Toggles (Q1..Q4, T=T1xT2xT3xT4, slip=3%, obs noise=8%):
+     Phase 1 (Borromean Y1 = Q1^Q2^Q3, separate Y2 = Q4):
+       * Exact Pairwise Belief MI max I(Q_i; Q_j | Y_{1:t}): 0.000000 bits (IDENTICALLY ZERO!)
+       * Exact 3-Way Total Correlation TC(Q1,Q2,Q3 | Y):     mean=0.8614b, peak=1.0000b!
+       * Factored Mean-Field Filter (8 states):              acc= 51.3% | LL= -1317.0 nats (COLLAPSES!)
+       * Pairwise-MI Adaptive Filter (merged=False):         acc= 51.3% (REFUTED! Never merges!)
+       * Obs-Hyperedge Adaptive Filter (fused@t=18, 10 st): acc= 85.7% | LL=  -735.7 nats (MATCHES BAYES!)
+       * Exact Monolithic Joint Filter (16 states):          acc= 85.7% | LL=  -735.7 nats
+     Phase 2 (Observations Decouple at t=2000 -> separate Y_i = Q_i):
+       * 3-Way TC drops to 0.000000b -> Auto-FISSION at t=2025 (10 -> 8 states: 2+2+2+2)!
+       * Phase 2 accuracy: Adaptive= 89.9% vs. Exact= 89.9% (0.0% loss after fission!)
+
+============================================================================================
+MODULE 4: Bounded Variational Free Energy Audit — Unified Discovery + Macro-Shortcut vs. Barrier
+============================================================================================
+[4]  Unknown Scope Discovery + Borromean Fusion + Macro-State Shortcut under Single F_bounded:
+     Irreducible Symmetry Saddle on Innovation e_t = Y_t ^ Y_{t-1} (balanced pulses p=0.5):
+       * 1-body MI(u_i; e_t):         max = 0.00156b | MDL passed = 0/4 (BLOCKED!)
+       * 2-body MI(u_i^u_j; e_t):     max = 0.00061b | MDL passed = 0/6 (BLOCKED!)
+       * 3-body MI(u_i^u_j^u_k; e_t): max = 0.33942b | MDL passed = 1/4 -> scope = (0, 1, 2) (0-indexed {Q1,Q2,Q3}; Q4 distractor rejected!)
+     Unified Free-Energy Belief Compression on Discovered Scope (0, 1, 2) (held-out N=1500):
+       * 8-state Borromean Cluster b(q1,q2,q3):  states=8, ops=64 | acc= 85.5% | LL=  -595.6 nats
+       * 2-state Macro-Shortcut P=Q1^Q2^Q3:      states=2, ops= 4 | acc= 85.5% | LL=  -595.6 nats (4x states, 16x ops, 0.0% loss!)
+     => All 5 mechanisms unify as terms of F_bounded, while high-order symmetry saddles & stepping-stone cliffs remain irreducible!
+
