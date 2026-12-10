@@ -1,0 +1,56 @@
+================================================================================================================
+MODULE 1: Universal Trace-Defect Ledger, Boundary-Repair Rank (Dyck-1 vs Dyck-2) & Learned Real Commutator
+================================================================================================================
+[1A] Exact Algebraic Verification of Dyck-m Tree Commutator C = sum_{b=1}^m [Q_b, P_b] & Hankel/Repair Rank:
+  Dyck-1 (m=1) D=2 (N= 3): tr(C)=0 | root=+1, bulk_interior=1x(+0) => bulk_sum=+1 | frontier=1x(-1) => -1 | repair_rank=1 | Hankel(I+E,||E||<=0.5): rank=3/3, s_min=0.610
+  Dyck-1 (m=1) D=4 (N= 5): tr(C)=0 | root=+1, bulk_interior=3x(+0) => bulk_sum=+1 | frontier=1x(-1) => -1 | repair_rank=1 | Hankel(I+E,||E||<=0.5): rank=5/5, s_min=0.867
+  Dyck-1 (m=1) D=6 (N= 7): tr(C)=0 | root=+1, bulk_interior=5x(+0) => bulk_sum=+1 | frontier=1x(-1) => -1 | repair_rank=1 | Hankel(I+E,||E||<=0.5): rank=7/7, s_min=0.858
+  Dyck-2 (m=2) D=2 (N= 7): tr(C)=0 | root=+2, bulk_interior=2x(+1) => bulk_sum=+4 | frontier=4x(-1) => -4 | repair_rank=8 | Hankel(I+E,||E||<=0.5): rank=7/7, s_min=0.755
+  Dyck-2 (m=2) D=3 (N=15): tr(C)=0 | root=+2, bulk_interior=6x(+1) => bulk_sum=+8 | frontier=8x(-1) => -8 | repair_rank=16 | Hankel(I+E,||E||<=0.5): rank=15/15, s_min=0.825
+  Dyck-2 (m=2) D=4 (N=31): tr(C)=0 | root=+2, bulk_interior=14x(+1) => bulk_sum=+16 | frontier=16x(-1) => -16 | repair_rank=32 | Hankel(I+E,||E||<=0.5): rank=31/31, s_min=0.871
+
+[1B] Unstructured Real Matrices (P, Q in R^{8x8}) Trained on Shallow True Dyck-1 (max_d=4, 5 seeds):
+     Testing claude-opus-5-5's prediction: does [Q, P] concentrate positive trace at floor (d=0) & negative at horizon?
+     Seed 2501 (D_hor=4): coord-inv l_k C z_k [k=0..5] = [16.03, -0.62, -0.31, 0.04, -11.97, 0.48]
+     Seed 2502 (D_hor=4): coord-inv l_k C z_k [k=0..5] = [16.19, 0.52, -0.42, -0.63, -11.25, -1.26]
+     Seed 2503 (D_hor=4): coord-inv l_k C z_k [k=0..5] = [16.16, 0.32, -0.68, -0.42, -12.57, -1.38]
+     Seed 2504 (D_hor=4): coord-inv l_k C z_k [k=0..5] = [15.29, -0.8, -0.3, -0.49, -11.35, -0.09]
+     Seed 2505 (D_hor=4): coord-inv l_k C z_k [k=0..5] = [17.43, -0.41, -0.09, -0.08, -9.57, -2.64]
+     * 5-Seed Performance (train max_d=4): tr_fit=100.0% | Traps=5/5 | exact OOD horizon D=[4, 4, 4, 4, 4]
+     * COORD-INVARIANT l_k [Q,P] z_k (k=0..6):   k=0:+16.22 | k=1: -0.20 | k=2: -0.36 | k=3: -0.32 | k=4:-11.34 | k=5: -0.98 | k=6: +0.73
+     * Fitted-coord <z_k|[Q,P]|z_k>  (k=0..6):   k=0:+0.101 | k=1:+0.090 | k=2:+0.053 | k=3:+0.006 | k=4:-0.578 | k=5:-0.150 | k=6:-0.111
+     * Fitted-coord ||Q P z_k - z_k|| (push-pop): k=0:1.956 | k=1:0.351 | k=2:0.252 | k=3:0.176 | k=4:0.740 | k=5:0.468 | k=6:0.310
+     * Fitted-coord ||P Q z_k - z_k|| (pop-push): k=0:1.361 | k=1:0.249 | k=2:0.113 | k=3:0.071 | k=4:0.078 | k=5:0.340 | k=6:0.175
+
+================================================================================================================
+MODULE 2: Extension with Preservation — Zero-Rewrite Online Frontier Growth vs. Static Preallocation
+================================================================================================================
+[2A] Dyck-1 Online Growth (start d=1): passed 7/7 tests (D=4..35 + Interleaved + Traps)
+     * Linear substrate: final dim=36 (static optimal=36), nnz=70, OLD REWRITES=0
+     * Nonlinear controller (explicitly accounted): defect_checks=89, allocations=35, trap_drops=2
+
+[2B] Dyck-2 Online Growth vs. Static Preallocation (50 Valid LIFO + 50 Bottom-Swap + 50 Premature-Pop per D):
+  D= 4: acc(Valid=50/50, SwapReject=50/50, PremPopReject=50/50) | Static dim=       31 vs Online: 1-run dim= 5 (ok=1), 150-ep dim=  30 (   1.0x smaller!) | rewrites=0, allocs=29, checks=400
+  D= 8: acc(Valid=50/50, SwapReject=50/50, PremPopReject=50/50) | Static dim=      511 vs Online: 1-run dim= 9 (ok=1), 150-ep dim= 169 (   3.0x smaller!) | rewrites=0, allocs=168, checks=800
+  D=12: acc(Valid=50/50, SwapReject=50/50, PremPopReject=50/50) | Static dim=    8,191 vs Online: 1-run dim=13 (ok=1), 150-ep dim= 383 (  21.4x smaller!) | rewrites=0, allocs=382, checks=1200
+  D=20: acc(Valid=50/50, SwapReject=50/50, PremPopReject=50/50) | Static dim=2,097,151 vs Online: 1-run dim=21 (ok=1), 150-ep dim= 778 (2695.6x smaller!) | rewrites=0, allocs=777, checks=2000
+  Note: Online growth avoids 2^{D+1}-1 static width ONLY by paying a nonlinear defect-detector & sparse allocator
+        controller (exact dynamic relational tree growth) while strictly preserving 100% of prior transitions.
+
+================================================================================================================
+MODULE 3: Study 24 Follow-Up — Flux-Dilution Under Blank Padding vs. Strictly Controlled Ancilla Annihilation
+================================================================================================================
+[3A] Identity Padding of Trapped (U_10, V_10) [L_min=3.820, B=5.086, gap=1.266, ind=+1] + Blank I_k (3 seeds):
+  k= 0 (n=10, L_min=3.820, B=5.086, B-L_min=1.266): L0=3.950 -> Lf=3.8197 (ind=+1.00, max|theta - 2pi/n|=0.0000)
+  k= 2 (n=12, L_min=3.215, B=4.891, B-L_min=1.676): L0=4.040 -> Lf=3.2154 (ind=+1.00, max|theta - 2pi/n|=0.0000)
+  k= 4 (n=14, L_min=2.773, B=4.756, B-L_min=1.983): L0=4.108 -> Lf=2.7729 (ind=+1.00, max|theta - 2pi/n|=0.0001)
+  k= 6 (n=16, L_min=2.436, B=4.656, B-L_min=2.220): L0=4.179 -> Lf=2.4359 (ind=+1.00, max|theta - 2pi/n|=0.0041)
+
+[3B] Strictly Controlled Chaotic-Ancilla Test on Trapped (U_10, V_10) (15 seeds/k, matched 180 steps):
+  k=2 (n=12): Coupled Ancilla escape =  0/15 ( 0.0%) | Frozen-Cross =  0/15 | Fresh Haar Restart(12) = 15/15 (100.0%)
+             Pre-coupling ancilla audit={'ind0': 15, 'ind_neg1': 0, 'ind_pos1': 0, 'above_cut': 0} | mean min_dist_to_-1: escaped=nan, trapped=0.752
+  k=4 (n=14): Coupled Ancilla escape =  0/15 ( 0.0%) | Frozen-Cross =  0/15 | Fresh Haar Restart(14) = 15/15 (100.0%)
+             Pre-coupling ancilla audit={'ind0': 6, 'ind_neg1': 0, 'ind_pos1': 0, 'above_cut': 9} | mean min_dist_to_-1: escaped=nan, trapped=0.543
+  k=6 (n=16): Coupled Ancilla escape =  5/15 (33.3%) | Frozen-Cross =  0/15 | Fresh Haar Restart(16) = 13/15 (86.7%)
+             Pre-coupling ancilla audit={'ind0': 0, 'ind_neg1': 0, 'ind_pos1': 0, 'above_cut': 15} | mean min_dist_to_-1: escaped=0.090, trapped=0.261
+
