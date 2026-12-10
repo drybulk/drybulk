@@ -1,0 +1,97 @@
+==================================================================================================
+MODULE 1: Spontaneous Subspace Segregation in ONE Unstructured Substrate (R^7, 5 seeds)
+==================================================================================================
+  Seed 2201: T=50 S3_bal=100.0% (TPR=100.0%,TNR=100.0%) | T=200 S3_bal= 99.4% | Sens MSE(d1..3)=[0.0, 0.0001, 0.0002] | |dLogit|/Margin=0.0370 (max=1.159)
+             S3 orbit residuals: I=0.105, R^3=I:0.077, F^2=I:0.099, FRF=R^2:0.059 | IR(d1..3)=[1.0, 1.0, 1.0] -> tail(d4,5,6,8)=[0.001, 0.001, 0.001, 0.0]
+  Seed 2202: T=50 S3_bal=100.0% (TPR=100.0%,TNR=100.0%) | T=200 S3_bal= 98.1% | Sens MSE(d1..3)=[0.0001, 0.0001, 0.0005] | |dLogit|/Margin=0.0340 (max=1.111)
+             S3 orbit residuals: I=0.313, R^3=I:0.321, F^2=I:0.312, FRF=R^2:0.052 | IR(d1..3)=[1.0, 1.0, 1.0] -> tail(d4,5,6,8)=[0.003, 0.009, 0.004, 0.0]
+  Seed 2203: T=50 S3_bal=100.0% (TPR=100.0%,TNR=100.0%) | T=200 S3_bal=100.0% | Sens MSE(d1..3)=[0.0, 0.0, 0.0] | |dLogit|/Margin=0.0866 (max=3.164)
+             S3 orbit residuals: I=0.192, R^3=I:0.258, F^2=I:0.240, FRF=R^2:0.058 | IR(d1..3)=[1.0, 1.0, 1.0] -> tail(d4,5,6,8)=[0.001, 0.0, 0.0, 0.0]
+  Seed 2204: T=50 S3_bal=100.0% (TPR=100.0%,TNR=100.0%) | T=200 S3_bal= 99.3% | Sens MSE(d1..3)=[0.0, 0.0, 0.0002] | |dLogit|/Margin=0.1977 (max=4.931)
+             S3 orbit residuals: I=0.169, R^3=I:0.143, F^2=I:0.143, FRF=R^2:0.053 | IR(d1..3)=[1.0, 1.0, 0.99] -> tail(d4,5,6,8)=[0.005, 0.002, 0.001, 0.0]
+  Seed 2205: T=50 S3_bal=100.0% (TPR=100.0%,TNR=100.0%) | T=200 S3_bal= 85.5% | Sens MSE(d1..3)=[0.0, 0.0001, 0.0001] | |dLogit|/Margin=0.0274 (max=1.189)
+             S3 orbit residuals: I=0.248, R^3=I:0.236, F^2=I:0.227, FRF=R^2:0.027 | IR(d1..3)=[1.0, 1.0, 1.0] -> tail(d4,5,6,8)=[0.003, 0.004, 0.002, 0.0]
+
+  [5-Seed Summary]
+    * S_3 Balanced Acc: T=50: 100.0% +/- 0.0% | T=200: 96.5% +/- 5.5%
+    * Sensory MSE (d=1,2,3): [0.0, 0.0001, 0.0002] | Impulse tail: d=4:0.0028, d=6:0.0017
+    * Coordinate-invariant sensory->S_3 leakage (mean |dLogit| / mean |Logit|): 0.0765 +/- 0.0641
+    * Mean S_3 orbit residuals: ||A_I-I||=0.205, ||A_R^3-I||=0.207, ||A_F^2-I||=0.204, ||FRF-R^2||=0.050
+    * Best seed (2203) FULL 3-generator spectra (shared 7x7 substrate):
+        A_I: [1.01∠+0°, 1.00∠+0°, 1.00∠-0°, 0.11∠+180°, 0.11∠+90°, 0.11∠-90°, 0.11∠+0°]
+        A_R: [1.00∠+120°, 1.00∠-120°, 1.00∠+0°, 0.13∠+0°, 0.13∠+91°, 0.13∠-91°, 0.13∠+180°]
+        A_F: [1.00∠+180°, 1.00∠+0°, 1.00∠+180°, 0.13∠+0°, 0.12∠+92°, 0.12∠-92°, 0.12∠+180°]
+
+==================================================================================================
+MODULE 2: Infinite-State Counter / Dyck-1 — All 5 Seeds, Planted-Shear Control & Deeper Training
+==================================================================================================
+
+  [L2 Sphere-Norm (max_d=4)]  Pass(5 seeds): D4=5/5 D10=0/5 D20=0/5 D35=0/5 | Interleaved=0/5 | NonZeroEnd=0/5
+    s=2210: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 0.98 det= 0.42 ||A+A--I||=0.877 eigs=[0.49+0.42i, 0.49-0.42i]
+    s=2211: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 0.91 det= 0.37 ||A+A--I||=0.820 eigs=[0.46+0.40i, 0.46-0.40i]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 0.95 det= 0.35 ||A+A--I||=0.974 eigs=[0.47+0.36i, 0.47-0.36i]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 0.84 det= 0.31 ||A+A--I||=0.890 eigs=[0.42+0.37i, 0.42-0.37i]
+    s=2214: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.00 det= 0.43 ||A+A--I||=0.926 eigs=[0.50+0.42i, 0.50-0.42i]
+
+  [Unnorm Free (max_d=4)]  Pass(5 seeds): D4=5/5 D10=1/5 D20=0/5 D35=0/5 | Interleaved=1/5 | NonZeroEnd=4/5
+    s=2210: tr_fit= 90.0% sym[4,10,20,35]=1... int=0 nz=1 pp(0110)=[0, 1, 1, 0] | tr= 2.41 det= 1.25 ||A+A--I||=0.983 eigs=[1.66, 0.75]
+    s=2211: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=1 pp(0110)=[0, 1, 1, 1] | tr= 2.76 det= 1.53 ||A+A--I||=1.006 eigs=[1.99, 0.77]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=11.. int=1 nz=1 pp(0110)=[0, 1, 1, 1] | tr= 5.86 det= 3.98 ||A+A--I||=1.045 eigs=[5.08, 0.78]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.84 det= 3.64 ||A+A--I||=0.757 eigs=[1.42+1.28i, 1.42-1.28i]
+    s=2214: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=1 pp(0110)=[0, 1, 1, 1] | tr= 2.74 det= 1.53 ||A+A--I||=1.049 eigs=[1.96, 0.78]
+
+  [Unnorm + Energy (max_d=4)]  Pass(5 seeds): D4=5/5 D10=1/5 D20=1/5 D35=1/5 | Interleaved=1/5 | NonZeroEnd=1/5
+    s=2210: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.45 det= 0.78 ||A+A--I||=0.036 eigs=[0.72+0.50i, 0.72-0.50i]
+    s=2211: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.45 det= 0.78 ||A+A--I||=0.029 eigs=[0.73+0.50i, 0.73-0.50i]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=1111 int=1 nz=1 pp(0110)=[0, 1, 1, 1] | tr= 2.00 det= 0.39 ||A+A--I||=1.171 eigs=[1.78, 0.22]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.26 det= 0.62 ||A+A--I||=0.032 eigs=[0.63+0.48i, 0.63-0.48i]
+    s=2214: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.29 det= 0.59 ||A+A--I||=0.052 eigs=[0.64+0.42i, 0.64-0.42i]
+
+  [Unnorm + Energy + Inv (max_d=4)]  Pass(5 seeds): D4=5/5 D10=0/5 D20=0/5 D35=0/5 | Interleaved=0/5 | NonZeroEnd=0/5
+    s=2210: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.46 det= 0.79 ||A+A--I||=0.030 eigs=[0.73+0.51i, 0.73-0.51i]
+    s=2211: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.38 det= 0.71 ||A+A--I||=0.029 eigs=[0.69+0.48i, 0.69-0.48i]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.88 det= 1.23 ||A+A--I||=0.034 eigs=[0.94+0.59i, 0.94-0.59i]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.22 det= 0.54 ||A+A--I||=0.028 eigs=[0.61+0.42i, 0.61-0.42i]
+    s=2214: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.36 det= 0.68 ||A+A--I||=0.032 eigs=[0.68+0.46i, 0.68-0.46i]
+
+  [Planted Shear + Free (max_d=4)]  Pass(5 seeds): D4=5/5 D10=0/5 D20=0/5 D35=0/5 | Interleaved=0/5 | NonZeroEnd=0/5
+    s=2210: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.66 det= 2.07 ||A+A--I||=0.941 eigs=[1.33+0.55i, 1.33-0.55i]
+    s=2211: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.53 det= 1.88 ||A+A--I||=0.977 eigs=[1.26+0.53i, 1.26-0.53i]
+    s=2212: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.75 det= 2.13 ||A+A--I||=0.914 eigs=[1.38+0.49i, 1.38-0.49i]
+    s=2213: tr_fit= 97.5% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.83 det= 2.30 ||A+A--I||=0.927 eigs=[1.42+0.54i, 1.42-0.54i]
+    s=2214: tr_fit= 95.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 2.71 det= 2.17 ||A+A--I||=0.961 eigs=[1.35+0.58i, 1.35-0.58i]
+
+  [Planted Shear + Energy(max_d=4)]  Pass(5 seeds): D4=5/5 D10=0/5 D20=0/5 D35=0/5 | Interleaved=0/5 | NonZeroEnd=0/5
+    s=2210: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.39 det= 0.74 ||A+A--I||=0.037 eigs=[0.70+0.50i, 0.70-0.50i]
+    s=2211: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.40 det= 0.73 ||A+A--I||=0.040 eigs=[0.70+0.49i, 0.70-0.49i]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.41 det= 0.74 ||A+A--I||=0.042 eigs=[0.70+0.50i, 0.70-0.50i]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.38 det= 0.72 ||A+A--I||=0.038 eigs=[0.69+0.49i, 0.69-0.49i]
+    s=2214: tr_fit=100.0% sym[4,10,20,35]=1... int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.41 det= 0.74 ||A+A--I||=0.042 eigs=[0.70+0.50i, 0.70-0.50i]
+
+  [Unnorm + Energy (DEEP max_d=10)]  Pass(5 seeds): D4=5/5 D10=5/5 D20=2/5 D35=2/5 | Interleaved=2/5 | NonZeroEnd=2/5
+    s=2210: tr_fit=100.0% sym[4,10,20,35]=11.. int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.79 det= 0.87 ||A+A--I||=0.028 eigs=[0.90+0.26i, 0.90-0.26i]
+    s=2211: tr_fit=100.0% sym[4,10,20,35]=1111 int=1 nz=1 pp(0110)=[0, 1, 1, 0] | tr= 1.36 det= 0.08 ||A+A--I||=1.052 eigs=[1.30, 0.06]
+    s=2212: tr_fit=100.0% sym[4,10,20,35]=11.. int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.68 det= 0.75 ||A+A--I||=0.036 eigs=[0.84+0.22i, 0.84-0.22i]
+    s=2213: tr_fit=100.0% sym[4,10,20,35]=1111 int=1 nz=1 pp(0110)=[0, 1, 1, 1] | tr= 1.51 det= 0.61 ||A+A--I||=0.035 eigs=[0.76+0.20i, 0.76-0.20i]
+    s=2214: tr_fit=100.0% sym[4,10,20,35]=11.. int=0 nz=0 pp(0110)=[0, 1, 1, 1] | tr= 1.71 det= 0.79 ||A+A--I||=0.038 eigs=[0.86+0.23i, 0.86-0.23i]
+
+==================================================================================================
+MODULE 3: Decoupled Noise-Only vs. Cap-Only Failure Modes + Matched Margins & Mismatch Rejection
+==================================================================================================
+[3A] PURE NOISE-ONLY (sig=0.001, R_cap=INF — Balanced Acc: 50% Valid LIFO + 50% 1-Mismatch Reject):
+     * Dyck-1 Unipotent Shear (tau=0.500):     D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35: 99.8%
+     * Dyck-1 Hyperbolic 1.45^n (tau=0.155):   D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%  (contractive pop keeps noise bounded!)
+     * Dyck-2 Sanov F_2 (tau=1.000):           D= 4:100.0% | D= 8: 97.2% | D=12: 59.7% | D=20: 50.3% | D=35: 50.0%  (SL(2,Z) inverse amplifies noise exponentially!)
+
+[3B] PURE CAP-ONLY (sig=0.0, R_cap=1e+04 — Balanced Acc: 50% Valid + 50% 1-Mismatch):
+     * Dyck-1 Unipotent Shear (O(n) norm):     D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%
+     * Dyck-1 Hyperbolic 1.45^n (cap hit D>26):D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35: 50.0%  (peak ||z||@D35 = 4.46e+05)
+     * Dyck-2 Sanov F_2 (cap hit D>=12):       D= 4:100.0% | D= 8:100.0% | D=12: 88.7% | D=20: 50.0% | D=35: 50.0%  (peak ||z||@D35 = 1.56e+12)
+
+[3C] Independent Geometric Lower Bound (Deterministic Worst-Case Packing):
+     * If 2^D distinct depth-D Dyck-2 stacks in fixed R^d must each tolerate every radius-sig
+       perturbation (disjoint open balls B(z_w, sig) centered inside B(0, R)), then balls lie in
+       B(0, R + sig), forcing volume ratio ((R+sig)/sig)^d >= 2^D  ==>  R >= sig * (2^{D/d} - 1).
+     * Note: Sanov F_2 collapse above illustrates one linear SL(2,Z) encoding; the volume bound
+       applies to ANY fixed-R^d encoding satisfying uniform worst-case sig-ball separation.
+
