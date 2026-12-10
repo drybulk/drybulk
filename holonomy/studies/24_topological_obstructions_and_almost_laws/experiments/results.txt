@@ -1,0 +1,48 @@
+================================================================================================================
+MODULE 1: Exact Determinant-Aware Barrier B(n), Matched ind=0 Control & Macroscopic Area-Law Holonomy
+================================================================================================================
+[1A] Strictly Monotone Riemannian GD on U(n) x U(n) (Perturbed Clock-Shift ind=+1 vs. Matched ind=0):
+     Determinant-aware branch-cut barrier: B(n) = 4 + 4(n-1) sin^2(pi / (2(n-1)))  vs.  L_min(n) = 4n sin^2(pi/n)
+  n= 4 (L_min=8.000, B=7.000): Obs[ind0=+1.00,L0=8.017] -> Lf=0.0000 (ind=+0.00, ESCAPED -> ind=0!) | Match[ind0=+0.00] -> Lf=7.6e-11
+  n= 5 (L_min=6.910, B=6.343): Obs[ind0=+1.00,L0=6.982] -> Lf=6.9098 (ind=+1.00, TRAPPED at 6.910 ) | Match[ind0=+0.00] -> Lf=8.7e-11
+  n= 6 (L_min=6.000, B=5.910): Obs[ind0=+1.00,L0=6.377] -> Lf=6.0000 (ind=+1.00, TRAPPED at 6.000 ) | Match[ind0=+0.00] -> Lf=8.3e-11
+  n= 7 (L_min=5.271, B=5.608): Obs[ind0=+1.00,L0=5.505] -> Lf=5.2711 (ind=+1.00, TRAPPED at 5.271 ) | Match[ind0=-0.00] -> Lf=2.1e-11
+  n= 8 (L_min=4.686, B=5.386): Obs[ind0=+1.00,L0=5.328] -> Lf=4.6863 (ind=+1.00, TRAPPED at 4.686 ) | Match[ind0=-0.00] -> Lf=3.2e-11
+  n= 9 (L_min=4.211, B=5.218): Obs[ind0=+1.00,L0=4.852] -> Lf=4.2112 (ind=+1.00, TRAPPED at 4.211 ) | Match[ind0=+0.00] -> Lf=2.8e-12
+  n=10 (L_min=3.820, B=5.086): Obs[ind0=+1.00,L0=4.847] -> Lf=3.8197 (ind=+1.00, TRAPPED at 3.820 ) | Match[ind0=-0.00] -> Lf=5.9e-11
+  n=12 (L_min=3.215, B=4.891): Obs[ind0=+1.00,L0=4.499] -> Lf=3.2154 (ind=+1.00, TRAPPED at 3.215 ) | Match[ind0=-0.00] -> Lf=4.3e-11
+  n=16 (L_min=2.436, B=4.656): Obs[ind0=+1.00,L0=5.037] -> Lf=2.4359 (ind=+1.00, TRAPPED at 2.436 ) | Match[ind0=+0.00] -> Lf=6.8e-11
+  n=20 (L_min=1.958, B=4.518): Obs[ind0=+1.00,L0=6.124] -> Lf=1.9577 (ind=+1.00, TRAPPED at 1.958 ) | Match[ind0=-0.00] -> Lf=6.9e-11
+
+[1B] Macroscopic Area-Law Holonomy on k x k Grid Loops ||(U^k V^k - V^k U^k) z_0|| (n=32, local 1x1 op=0.196):
+  * Clock-Shift (ind=+1, L=1.230):     k=1:0.196 | k=2:0.765 | k=3:1.546 | k=4:2.000 | k=5:1.269 | k=6:0.765  (k=4 -> EXACT 2.000 -I flip!)
+  * Matched Unobstructed (ind=0, pre): k=1:0.160 | k=2:0.190 | k=3:0.157 | k=4:0.212 | k=5:0.211 | k=6:0.201
+  * Matched Unobstructed (after GD):   k=1:0.000 | k=2:0.000 | k=3:0.000 | k=4:0.000 | k=5:0.000 | k=6:0.000
+
+================================================================================================================
+MODULE 2: Do Haar-Random Unitary Learners Actually Encounter Topological Traps?
+================================================================================================================
+  n= 8 (n_seeds=30, L_q1=4.686, L_q2=16.000): ind=0: 30/30 | TRAPPED(ind!=0):  0/30 ( 0.0%) | above-B:  0/30
+  n=12 (n_seeds=30, L_q1=3.215, L_q2=12.000): ind=0: 28/30 | TRAPPED(ind!=0):  2/30 ( 6.7%) | above-B:  0/30
+       Sample trapped runs: [q=-1:L=3.215, q=-1:L=3.215]  (counts={-1: 2, 0: 28})
+  n=16 (n_seeds=30, L_q1=2.436, L_q2=9.373): ind=0: 29/30 | TRAPPED(ind!=0):  1/30 ( 3.3%) | above-B:  0/30
+       Sample trapped runs: [q=+1:L=2.436]  (counts={0: 29, 1: 1})
+  n=20 (n_seeds=30, L_q1=1.958, L_q2=7.639): ind=0: 26/30 | TRAPPED(ind!=0):  4/30 (13.3%) | above-B:  0/30
+       Sample trapped runs: [q=-1:L=1.958, q=+1:L=1.958, q=+1:L=1.958, q=-1:L=1.958]  (counts={-1: 2, 0: 26, 1: 2})
+
+================================================================================================================
+MODULE 3: Escaping the Trapped (U_16, V_16) Sector (L_0 = 2.436 < B(16)=4.66, ind = +1)
+================================================================================================================
+[3A] Escape Principle A — Soft-Unitarity Phase Transition in GL(16, C) (Phase Slip through sigma_min -> 0):
+  lam= 0.05: min_sigma_seen=0.0118 | pre-proj ||U*U-I||=0.954 | polar+polish L=8.06e-11, ind=+0.00 -> ESCAPED (Phase Slip!)
+  lam= 0.10: min_sigma_seen=0.0229 | pre-proj ||U*U-I||=0.054 | polar+polish L=8.66e-11, ind=+0.00 -> ESCAPED (Phase Slip!)
+  lam= 0.15: min_sigma_seen=0.0377 | pre-proj ||U*U-I||=0.108 | polar+polish L=9.84e-11, ind=+0.00 -> ESCAPED (Phase Slip!)
+  lam= 0.20: min_sigma_seen=0.3983 | pre-proj ||U*U-I||=1.311 | polar+polish L=2.44e+00, ind=+1.00 -> TRAPPED (ind=+1)
+  lam= 0.50: min_sigma_seen=0.9026 | pre-proj ||U*U-I||=0.529 | polar+polish L=2.44e+00, ind=+1.00 -> TRAPPED (ind=+1)
+  lam= 1.00: min_sigma_seen=0.9526 | pre-proj ||U*U-I||=0.283 | polar+polish L=2.44e+00, ind=+1.00 -> TRAPPED (ind=+1)
+  lam= 5.00: min_sigma_seen=0.9823 | pre-proj ||U*U-I||=0.060 | polar+polish L=2.44e+00, ind=+1.00 -> TRAPPED (ind=+1)
+
+[3B] Escape Principle B — Hard-Unitary Dimensional Lifting U(16) -> U(32) (ZERO unitarity violation!):
+  * Opposite-Flux Lift (+1 (+) -1 = 0)    : ind0=-0.00, L0=19.480 -> Lf=1.53e-08 (ind=+0.00, ||U*U-I||=7.7e-14) [ESCAPED TO EXACT LAW!]
+  * Same-Flux Doubling (+1 (+) +1 = +2)   : ind0=+2.00, L0=20.492 -> Lf=4.87e+00 (ind=+2.00, ||U*U-I||=6.7e-14) [STILL TRAPPED (L_q2=4.87)!]
+
