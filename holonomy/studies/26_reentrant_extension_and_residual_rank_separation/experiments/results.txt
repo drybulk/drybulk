@@ -1,0 +1,53 @@
+==================================================================================================================
+MODULE 1: Residual-Rank (2D+3) vs. One-Way Reuse Cost (D+2) vs. Two-Sided Cost (1) — Exact Verification
+==================================================================================================================
+[1A] Bounded Dyck-1 (f_D -> f_{D+1}): Full Residual Rank, Killed-Core Submatrix, Irreducibility & Exact Oracles:
+  D=2->3: full rank(H_g)= 7 (2D+3= 7) | killed-core lb= 4 (D+2= 4) | dim Alg= 16/ 16 | OW(dr=4) err/drift=0e+00/0e+00 | TS(dr=1) err/drift=0e+00/0e+00
+  D=4->5: full rank(H_g)=11 (2D+3=11) | killed-core lb= 6 (D+2= 6) | dim Alg= 36/ 36 | OW(dr=6) err/drift=0e+00/0e+00 | TS(dr=1) err/drift=0e+00/0e+00
+  D=6->7: full rank(H_g)=15 (2D+3=15) | killed-core lb= 8 (D+2= 8) | dim Alg= 64/ 64 | OW(dr=8) err/drift=0e+00/0e+00 | TS(dr=1) err/drift=0e+00/0e+00
+  D=8->9: full rank(H_g)=19 (2D+3=19) | killed-core lb=10 (D+2=10) | dim Alg=100/100 | OW(dr=10) err/drift=0e+00/0e+00 | TS(dr=1) err/drift=0e+00/0e+00
+
+[1B] Control #1 — Acyclic Delay Line (D=4 -> D=5, ONE-WAY B=0, Delta_r=1): old_4tap_drift=0.0e+00, new_tap5_err=0.0e+00
+[1C] Control #2 — Independent Reversible Factor (Z_3 -> Z_3 x Z_2, additive y=1[s_3=0]+s_2, ONE-WAY B_u=0, Delta_r=1): max_err=0.0e+00
+
+==================================================================================================================
+MODULE 2A: Learning WHERE to Reconnect on Canonical Frozen f_4 Core (d=5 -> f_5, ZERO Priors, 5 Seeds)
+==================================================================================================================
+  [One-Way B=0 (Delta_r=1, IMPOSSIBLE)     ] proj/pad_dr=0.0000/0.0000 | f4=100.0% | sym=0/5 | int=  0.0% | ovf=100.0% | Traps=0/5 | raw_err=1.0000
+  [One-Way B=0 (Delta_r=6, learned)        ] proj/pad_dr=0.0000/0.0144 | f4=100.0% | sym=4/5 | int= 80.0% | ovf=100.0% | Traps=4/5 | raw_err=2.0954
+  [Oracle One-Way Diff-State (Delta_r=6)   ] proj/pad_dr=0.0000/0.0000 | f4=100.0% | sym=1/1 | int=100.0% | ovf=100.0% | Traps=1/1 | raw_err=0.0000
+  [Two-Sided Free (Delta_r=1, pres_reg=0)  ] proj/pad_dr=0.8691/1.0435 | f4=100.0% | sym=5/5 | int=100.0% | ovf=100.0% | Traps=5/5 | raw_err=0.0823
+  [Two-Sided Preserved (Delta_r=1, reg=2.0)] proj/pad_dr=0.0000/0.0000 | f4=100.0% | sym=5/5 | int=100.0% | ovf=100.0% | Traps=5/5 | raw_err=0.0005
+  [Oracle Two-Sided Re-Entrant (Delta_r=1) ] proj/pad_dr=0.0000/0.0000 | f4=100.0% | sym=1/1 | int=100.0% | ovf=100.0% | Traps=1/1 | raw_err=0.0000
+
+  [Learned Reconnection Geometry — Best Two-Sided Preserved Seed (Canonical Basis e_0..e_4)]:
+    * C_push (reads e_0..e_4 -> e_5): [0.0, 0.0, 0.0, 0.0, -0.9044]
+    * C_pop  (reads e_0..e_4 -> e_5): [0.1945, 0.0, 0.0, 0.0, 0.0]
+    * B_push (writes e_5 -> e_0..e_4): [-0.0, 0.0, -0.0, 0.0, 0.0]
+    * B_pop  (writes e_5 -> e_0..e_4): [-0.0, -0.0, -0.0, 0.0, -1.1056]
+    * D_push=-0.0000, D_pop=-0.0000, v=+0.0000 | C_push[4]*B_pop[4]=0.99984 | max_raw_err=0.0005
+
+==================================================================================================================
+MODULE 2B: Coordinate-Free Test — Frozen f_4 Conjugated by Random O(5) & GL(5, kappa=4) (5 Seeds Each)
+==================================================================================================================
+  [Random Orthogonal Q in O(5) (kappa=1.0)  ] proj/pad_dr=0.0000/0.0000 | f4=100.0% | sym=5/5 | int=100.0% | ovf=100.0% | Traps=5/5 | raw_err=0.0005
+      -> Mapped-back invariant (C_p S)[4]*(S^-1 B_q)[4] = 0.9998 +- 0.0001 (ideal 1.0000) | max off-frontier ratio = 0.0000
+  [Random Invertible S in GL(5) (kappa=4.0) ] proj/pad_dr=0.0005/0.0005 | f4=100.0% | sym=5/5 | int=100.0% | ovf=100.0% | Traps=5/5 | raw_err=0.0017
+      -> Mapped-back invariant (C_p S)[4]*(S^-1 B_q)[4] = 0.9998 +- 0.0000 (ideal 1.0000) | max off-frontier ratio = 0.0007
+
+==================================================================================================================
+MODULE 3: 5 Independent UNSELECTED End-to-End 4-Stage Chains (D = 2 -> 3 -> 4 -> 5 -> 6, ZERO Cherry-Picking)
+==================================================================================================================
+  Chain 1: D3:PASS(dr=0.000/0.000,err=0.000) | D4:PASS(dr=0.000/0.002,err=0.007) | D5:PASS(dr=0.004/0.005,err=0.009) | D6:PASS(dr=0.004/0.005,err=0.032)
+  Chain 2: D3:PASS(dr=0.000/0.000,err=0.000) | D4:PASS(dr=0.000/0.001,err=0.002) | D5:PASS(dr=0.002/0.002,err=0.004) | D6:PASS(dr=0.002/0.002,err=0.012)
+  Chain 3: D3:PASS(dr=0.000/0.000,err=0.000) | D4:PASS(dr=0.000/0.001,err=0.001) | D5:PASS(dr=0.002/0.002,err=0.008) | D6:PASS(dr=0.001/0.001,err=0.014)
+  Chain 4: D3:PASS(dr=0.000/0.000,err=0.000) | D4:PASS(dr=0.000/0.001,err=0.003) | D5:PASS(dr=0.001/0.001,err=0.003) | D6:PASS(dr=0.001/0.001,err=0.008)
+  Chain 5: D3:PASS(dr=0.000/0.000,err=0.000) | D4:PASS(dr=0.000/0.000,err=0.001) | D5:PASS(dr=0.001/0.001,err=0.005) | D6:PASS(dr=0.001/0.001,err=0.004)
+
+  [Per-Stage Aggregate Across All 5 Independent Unselected Chains (Linear dim vs. Jordan-Holder Triangular LB)]:
+    Stage D=2->3 (dim=4 vs Unconditional Triangular LB= 7): pass=5/5 | mean proj/pad_drift=0.0000/0.0000 | mean max_raw_err=0.0001
+    Stage D=3->4 (dim=5 vs Unconditional Triangular LB=12): pass=5/5 | mean proj/pad_drift=0.0000/0.0010 | mean max_raw_err=0.0027
+    Stage D=4->5 (dim=6 vs Unconditional Triangular LB=18): pass=5/5 | mean proj/pad_drift=0.0021/0.0023 | mean max_raw_err=0.0059
+    Stage D=5->6 (dim=7 vs Unconditional Triangular LB=25): pass=5/5 | mean proj/pad_drift=0.0020/0.0023 | mean max_raw_err=0.0139
+  => COMPLETE 4-STAGE END-TO-END PASS RATE (ZERO SEED SELECTION): 5/5 chains (final dim=7 vs. Jordan-Holder Triangular Lower Bound=25)!
+
