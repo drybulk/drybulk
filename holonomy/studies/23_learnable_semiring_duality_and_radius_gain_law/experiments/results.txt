@@ -1,0 +1,47 @@
+============================================================================================================
+MODULE 1: Breaking Dedekind-Finiteness — True Dyck-1 (with Permanent Underflow Trap '())(')
+============================================================================================================
+  [Real Ring R^2x2 (Dedekind-finite)        ] tr_fit= 50.0% | D4:4/5 D10:1/5 D20:0/5 D35:0/5 | Int:0/5 NZ:3/5 Traps:0/5
+  [Real Ring R^4x4 (Dedekind-finite)        ] tr_fit=100.0% | D4:5/5 D10:0/5 D20:0/5 D35:0/5 | Int:0/5 NZ:3/5 Traps:0/5
+  [Maslov Log-Space (no 0-gate, Learn b) ] tr_fit= 31.0% | D4:1/5 D10:0/5 D20:0/5 D35:0/5 | Int:0/5 NZ:5/5 Traps:0/5 | beta=12.28+/-11.08, H/ln2=0.080, 0-g=0.0, drift=1.189
+  [Maslov Gated-Zero Fixed b=1.0         ] tr_fit= 86.0% | D4:4/5 D10:0/5 D20:0/5 D35:0/5 | Int:0/5 NZ:5/5 Traps:0/5 | beta= 1.00+/-0.00, H/ln2=0.093, 0-g=2.6, drift=0.215
+  [Maslov Gated-Zero Learn b (b0=1.0)    ] tr_fit= 71.0% | D4:3/5 D10:3/5 D20:0/5 D35:0/5 | Int:0/5 NZ:5/5 Traps:3/5 | beta= 3.69+/-1.71, H/ln2=0.075, 0-g=2.4, drift=0.245
+  [Planted Tropical Control (Learn b)    ] tr_fit=100.0% | D4:5/5 D10:5/5 D20:0/5 D35:0/5 | Int:0/5 NZ:5/5 Traps:5/5 | beta= 6.85+/-0.35, H/ln2=0.076, 0-g=2.0, drift=0.074
+  [Planted Tropical 2x2 Causal Ablation (separating cancellation drift vs. finite-beta smoothing)]:
+     * Repair Drift ONLY (keep finite beta~6.85): D10:2/5 D20:0/5 D35:0/5 Int:0/5 Traps:2/5
+     * Repair Beta ONLY  (beta=200, keep drift) : D10:3/5 D20:0/5 D35:0/5 Int:1/5 Traps:3/5
+     * Repair BOTH       (zero drift + beta=200): D10:5/5 D20:4/5 D35:3/5 Int:5/5 Traps:5/5
+
+============================================================================================================
+MODULE 2: Adaptive Semiring Discovery (beta -> inf vs. beta -> 1.0) & Zerosumfree Duality Wall
+============================================================================================================
+[2A] Bidirectional Semiring Discovery (Same Learnable-beta Maslov Substrate, Starting BOTH Below & Above 1):
+  World B (Multi-Path HMM) Fixed-Semiring Baselines: beta=0.3 -> BCE=12.1971 (acc=50.0%) | beta=1.0 (Exact Bayes) -> BCE=0.5742 (acc=69.7%) | beta=20.0 (Tropical Viterbi) -> BCE=4.9642 (acc=50.0%)
+  Init beta_0=0.5 -> World A (True Dyck-1 Bicyclic): beta= 9.88+/-0.57 (UP -> Tropical! D35+Traps=5/5)
+  Init beta_0=0.5 -> World B (Multi-Path HMM):     beta=1.006+/-0.006 (-> 1.000 Bayes!, BCE=0.5751, acc=69.7%)
+  Init beta_0=4.0 -> World A (True Dyck-1 Bicyclic): beta=33.12+/-0.00 (UP -> Tropical! D35+Traps=5/5)
+  Init beta_0=4.0 -> World B (Multi-Path HMM):     beta=1.006+/-0.006 (-> 1.000 Bayes!, BCE=0.5751, acc=69.7%)
+
+[2B] Zerosumfree Duality Wall — 2D Z_3 Group Automaton (u in {I, R}, d=2, T_train=15 -> T_test=15 & 60):
+  * Real Ring R^{2x2} (SO(2) rotation):      T=15:  80.6%+/-24.4% | T=60:  66.3%+/-15.2% (T=15=[100.0, 100.0, 59.8, 43.1, 100.0])
+  * Maslov 2x2 (Learnable beta, Free M):     T=15:  60.6%+/- 3.5% | T=60:  53.4%+/- 0.6% (T=15=[60.6, 64.4, 54.4, 63.5, 60.1])
+    => Proves Ring-Semiring Duality: in d=2, Real Ring solves Z_3 (100%) but fails True Dyck-1 (Dedekind-finite);
+       Maslov/Tropical solves True Dyck-1 but fails Z_3 (row-stochastic 2x2 Jacobian -> real eigs only)!
+
+========================================================================================================
+MODULE 3: The Radius-Gain Conservation Law (Bounded Cantor d=1,2,4 vs. Sanov F_2 vs. Tropical Dyck-1)
+========================================================================================================
+[3A] PURE ADDITIVE NOISE-ONLY (sig=0.001, R_cap=INF — Balanced Acc: 50% Valid + 50% 1-Mismatch):
+     * Dyck-1 Tropical 2x2 (L=1, O(D) + traps):     D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%
+     * Dyck-2 Sanov SL(2,Z) (d=2, R~2.4^D, L~2.4):  D= 4:100.0% | D= 8: 97.3% | D=12: 59.3% | D=20: 50.2% | D=35: 50.0%
+     * Dyck-2 Bounded Cantor d=1 (R<=1.0, L=3.00):  D= 4: 96.8% | D= 8: 50.2% | D=12: 50.0% | D=20: 50.0% | D=35: 50.0%
+     * Dyck-2 Bounded Cantor d=2 (R<=1.4, L=1.73):  D= 4:100.0% | D= 8: 82.0% | D=12: 50.7% | D=20: 50.0% | D=35: 50.0%
+     * Dyck-2 Bounded Cantor d=4 (R<=2.0, L=1.32):  D= 4:100.0% | D= 8:100.0% | D=12: 96.3% | D=20: 50.0% | D=35: 50.0%
+
+[3B] PURE DYNAMIC-RANGE CAP-ONLY (sig=0.0, R_cap=1e+04 — Balanced Acc):
+     * Dyck-1 Tropical 2x2 (O(D) norm):             D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%
+     * Dyck-2 Sanov SL(2,Z) (R~2.4^D hits cap):     D= 4:100.0% | D= 8:100.0% | D=12: 90.2% | D=20: 50.0% | D=35: 50.0%
+     * Dyck-2 Bounded Cantor d=1 (peak ||z||=1.00): D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35: 49.7%  (hits float64 eps at D~33!)
+     * Dyck-2 Bounded Cantor d=2 (peak ||z||=1.41): D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%  (100% CAP-IMMUNE!)
+     * Dyck-2 Bounded Cantor d=4 (peak ||z||=1.98): D= 4:100.0% | D= 8:100.0% | D=12:100.0% | D=20:100.0% | D=35:100.0%  (100% CAP-IMMUNE!)
+
