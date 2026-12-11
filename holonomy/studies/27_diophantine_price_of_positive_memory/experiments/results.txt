@@ -1,0 +1,97 @@
+======================================================================================================================
+MODULE 1: Exact Certified Positive-Clock Brackets N_LB <= N(alpha, r) <= N_UB & Diophantine Exponent Splitting
+======================================================================================================================
+[1A] Certified Brackets & Constructive Verification: Rational (5/13) vs. Golden (3-sqrt(5))/2 vs. Silver (sqrt(2)-1)
+  1-r=1.0e-01 | Rat(5/13): [ 5,  5] | Golden: [  5,   5] (k*=   3, UB*eps^(1/3)=2.321) | Silver: [  5,   5] (UB*eps^(1/3)=2.321)
+  1-r=3.0e-02 | Rat(5/13): [ 6,  8] | Golden: [  6,   8] (k*=   3, UB*eps^(1/3)=2.486) | Silver: [  6,  10] (UB*eps^(1/3)=3.107)
+  1-r=1.0e-02 | Rat(5/13): [10, 13] | Golden: [  9,  13] (k*=   5, UB*eps^(1/3)=2.801) | Silver: [ 10,  12] (UB*eps^(1/3)=2.585)
+  1-r=3.0e-03 | Rat(5/13): [12, 13] | Golden: [ 13,  21] (k*=   8, UB*eps^(1/3)=3.029) | Silver: [ 13,  17] (UB*eps^(1/3)=2.452)
+  1-r=1.0e-03 | Rat(5/13): [13, 13] | Golden: [ 19,  21] (k*=  13, UB*eps^(1/3)=2.100) | Silver: [ 20,  29] (UB*eps^(1/3)=2.900)
+  1-r=3.0e-04 | Rat(5/13): [13, 13] | Golden: [ 28,  34] (k*=  21, UB*eps^(1/3)=2.276) | Silver: [ 29,  29] (UB*eps^(1/3)=1.941)
+  1-r=1.0e-04 | Rat(5/13): [13, 13] | Golden: [ 39,  55] (k*=  21, UB*eps^(1/3)=2.553) | Silver: [ 42,  70] (UB*eps^(1/3)=3.249)
+  1-r=3.0e-05 | Rat(5/13): [13, 13] | Golden: [ 59,  89] (k*=  34, UB*eps^(1/3)=2.765) | Silver: [ 64,  70] (UB*eps^(1/3)=2.175)
+  1-r=1.0e-05 | Rat(5/13): [13, 13] | Golden: [ 87, 144] (k*=  55, UB*eps^(1/3)=3.102) | Silver: [ 83, 169] (UB*eps^(1/3)=3.641)
+  1-r=3.0e-06 | Rat(5/13): [13, 13] | Golden: [130, 144] (k*=  89, UB*eps^(1/3)=2.077) | Silver: [140, 169] (UB*eps^(1/3)=2.437)
+  1-r=1.0e-06 | Rat(5/13): [13, 13] | Golden: [184, 233] (k*= 144, UB*eps^(1/3)=2.330) | Silver: [174, 338] (UB*eps^(1/3)=3.380)
+  1-r=1.0e-07 | Rat(5/13): [13, 13] | Golden: [395, 610] (k*= 233, UB*eps^(1/3)=2.831) | Silver: [400, 577] (UB*eps^(1/3)=2.678)
+  1-r=0.0e+00 | Rat(5/13): [13, 13] (FINITE!) | Golden: N_LB > 3000 (N(1) = INF!)
+  -> Max constructive stochastic verification error |b^T P^t x - p_t| across ALL golden clocks: 1.94e-14
+  -> Log-Log Slopes (1-r in [1e-2, 1e-7], exact theory = 1/3 = 0.3333):
+     * Golden ratio: LB slope = 0.3299, UB slope = 0.3305 (Fibonacci constant (2*pi^2/sqrt(5))^(1/3) = 2.0667)
+     * Silver ratio: LB slope = 0.3234, UB slope = 0.3479
+
+[1B] Exact-Fraction Diophantine Cliffs, Plateaus & Braiding vs. Golden Ratio:
+  --- High-Contrast Cliff CF [0; 3, 25, 250, 25000, ...] (q=3, 76, 19003) vs. Golden (EXACT Fraction phase!) ---
+    1-r=5.0e-02 | cliff: [   3,    3] (k*=  1, eff_exp [0.367, 0.367]) | Golden: [  6,   8]  [CLIFF < GOLD!]
+    1-r=2.9e-02 | cliff: [   4,    6] (k*=  1, eff_exp [0.392, 0.506]) | Golden: [  6,   8]  [overlap]
+    1-r=1.0e-02 | cliff: [   9,    9] (k*=  3, eff_exp [0.477, 0.477]) | Golden: [  9,  13]  [overlap]
+    1-r=3.0e-03 | cliff: [  21,   27] (k*=  3, eff_exp [0.524, 0.567]) | Golden: [ 13,  21]  [overlap]
+    1-r=1.2e-03 | cliff: [  38,   46] (k*=  3, eff_exp [0.541, 0.569]) | Golden: [ 18,  21]  [CLIFF > GOLD!]
+    1-r=5.0e-04 | cliff: [  53,   58] (k*=  3, eff_exp [0.522, 0.534]) | Golden: [ 23,  34]  [CLIFF > GOLD!]
+    1-r=1.0e-04 | cliff: [  70,   73] (k*=  3, eff_exp [0.461, 0.466]) | Golden: [ 39,  55]  [CLIFF > GOLD!]
+    1-r=1.0e-05 | cliff: [  76,   76] (k*=  3, eff_exp [0.376, 0.376]) | Golden: [ 87, 144]  [CLIFF < GOLD!]
+    1-r=1.0e-06 | cliff: [  76,   76] (k*=  3, eff_exp [0.313, 0.313]) | Golden: [184, 233]  [CLIFF < GOLD!]
+    1-r=2.0e-07 | cliff: [  76,   76] (k*=  3, eff_exp [0.281, 0.281]) | Golden: [318, 377]  [CLIFF < GOLD!]
+    1-r=1.0e-07 | cliff: [ 136,  152] (k*= 76, eff_exp [0.305, 0.312]) | Golden: [395, 610]  [CLIFF < GOLD!]
+
+  --- Crafted tau=3 (mu=4) CF [0; 2, 4, 81, 534361, ...] (q=2, 9, 731; EXACT Fraction phase!) ---
+    [q2=9 plateau end ] 1-r=3.4e-04 | N in [  10,   18] (k*=   2) | log(N)/log(1/eps) in [0.288, 0.362]
+    [mid-cliff jump   ] 1-r=5.0e-05 | N in [  56,   63] (k*=   9) | log(N)/log(1/eps) in [0.406, 0.418]
+    [q2->q3 cliff pk  ] 1-r=4.1e-06 | N in [ 366,  452] (k*=   9) | log(N)/log(1/eps) in [0.476, 0.493]
+    [q3=731 plateau   ] 1-r=1.0e-08 | N in [ 730,  731] (k*=   9) | log(N)/log(1/eps) in [0.358, 0.358]
+    [q3=731 deep      ] 1-r=1.0e-10 | N in [ 731,  731] (k*=   9) | log(N)/log(1/eps) in [0.286, 0.286]
+    [q3=731 ultra     ] 1-r=1.0e-12 | N in [ 731,  731] (k*=   9) | log(N)/log(1/eps) in [0.239, 0.239]
+
+======================================================================================================================
+MODULE 2: Same Rank-3 Golden Clock — Signed Linear (Ho-Kalman & Warmed GD) vs. Positive HMM (N=3,5,8,13)
+======================================================================================================================
+
+  [Golden Clock r=0.600 (1-r=0.400) | Certified Bracket: N_LB= 3 (k*=1), N_UB= 3]
+    Signed Linear (d= 3, Ho-Kalman Exact)  :      MSE=1.82e-30 (max_err=2.39e-15)
+    Signed Linear (d= 3, Horizon-Warmed GD): best MSE=2.98e-06 (max_err=0.0084) | mean MSE=6.87e-05
+    Positive HMM  (N= 3, FEASIBLE (>=N_UB) , slack=+0.0781): best MSE=1.79e-06 (max_err=0.0119) | mean MSE=4.00e-06 | Oracle=1.1e-15
+    Positive HMM  (N= 5, FEASIBLE (>=N_UB) , slack=+0.3296): best MSE=2.92e-06 (max_err=0.0153) | mean MSE=4.05e-06 | Oracle=2.1e-15
+    Positive HMM  (N= 8, FEASIBLE (>=N_UB) , slack=+0.3831): best MSE=1.09e-06 (max_err=0.0093) | mean MSE=1.29e-06 | Oracle=1.2e-15
+    Positive HMM  (N=13, FEASIBLE (>=N_UB) , slack=+0.3961): best MSE=8.33e-07 (max_err=0.0082) | mean MSE=9.22e-07 | Oracle=1.2e-15
+
+  [Golden Clock r=0.880 (1-r=0.120) | Certified Bracket: N_LB= 4 (k*=2), N_UB= 5]
+    Signed Linear (d= 3, Ho-Kalman Exact)  :      MSE=6.97e-33 (max_err=2.78e-16)
+    Signed Linear (d= 3, Horizon-Warmed GD): best MSE=1.08e-06 (max_err=0.0061) | mean MSE=4.67e-04
+    Positive HMM  (N= 3, IMPOSSIBLE (<N_LB), slack=-0.2019): best MSE=7.93e-04 (max_err=0.1223) | mean MSE=7.98e-04
+    Positive HMM  (N= 5, FEASIBLE (>=N_UB) , slack=+0.0496): best MSE=2.60e-06 (max_err=0.0159) | mean MSE=3.60e-06 | Oracle=1.3e-15
+    Positive HMM  (N= 8, FEASIBLE (>=N_UB) , slack=+0.1031): best MSE=7.45e-07 (max_err=0.0094) | mean MSE=7.98e-07 | Oracle=2.8e-15
+    Positive HMM  (N=13, FEASIBLE (>=N_UB) , slack=+0.1161): best MSE=6.76e-07 (max_err=0.0090) | mean MSE=7.12e-07 | Oracle=5.4e-15
+
+  [Golden Clock r=0.970 (1-r=0.030) | Certified Bracket: N_LB= 6 (k*=3), N_UB= 8]
+    Signed Linear (d= 3, Ho-Kalman Exact)  :      MSE=1.08e-29 (max_err=5.77e-15)
+    Signed Linear (d= 3, Horizon-Warmed GD): best MSE=2.72e-11 (max_err=0.0000) | mean MSE=7.32e-09
+    Positive HMM  (N= 3, IMPOSSIBLE (<N_LB), slack=-0.2919): best MSE=1.01e-02 (max_err=0.3265) | mean MSE=1.01e-02
+    Positive HMM  (N= 5, IMPOSSIBLE (<N_LB), slack=-0.0404): best MSE=2.22e-03 (max_err=0.1481) | mean MSE=2.22e-03
+    Positive HMM  (N= 8, FEASIBLE (>=N_UB) , slack=+0.0131): best MSE=1.02e-03 (max_err=0.0955) | mean MSE=1.04e-03 | Oracle=2.4e-15
+    Positive HMM  (N=13, FEASIBLE (>=N_UB) , slack=+0.0261): best MSE=8.29e-07 (max_err=0.0077) | mean MSE=1.09e-06 | Oracle=3.2e-15
+
+  [Golden Clock r=0.992 (1-r=0.008) | Certified Bracket: N_LB= 9 (k*=5), N_UB=13]
+    Signed Linear (d= 3, Ho-Kalman Exact)  :      MSE=2.25e-29 (max_err=1.06e-14)
+    Signed Linear (d= 3, Horizon-Warmed GD): best MSE=6.25e-09 (max_err=0.0003) | mean MSE=9.72e-03
+    Positive HMM  (N= 3, IMPOSSIBLE (<N_LB), slack=-0.3139): best MSE=4.04e-02 (max_err=0.4413) | mean MSE=4.04e-02
+    Positive HMM  (N= 5, IMPOSSIBLE (<N_LB), slack=-0.0624): best MSE=2.73e-02 (max_err=0.3102) | mean MSE=2.73e-02
+    Positive HMM  (N= 8, IMPOSSIBLE (<N_LB), slack=-0.0089): best MSE=2.35e-02 (max_err=0.2879) | mean MSE=2.36e-02
+    Positive HMM  (N=13, FEASIBLE (>=N_UB) , slack=+0.0041): best MSE=9.88e-04 (max_err=0.0800) | mean MSE=2.16e-03 | Oracle=1.1e-14
+
+======================================================================================================================
+MODULE 3: Theorem 27.2 — Upgrading Frozen Golden Clock r1=0.88 -> r2=0.97 (Signed Linear vs. Probability Simplex)
+======================================================================================================================
+  [Frozen Core at r1=0.88]: Exact 5-state circulant stochastic clock (max_err=1.6e-15); Target r2=0.97 has certified spectral N_LB=6 (k*=3), N_UB=8.
+
+  [Signed Linear Frozen d=3 + Delta_r=1 (total d=4, B!=0, C!=0)]
+    * Exact Analytic Pole-Placement + Residue-Matched Oracle max_err = 1.17e-15
+    * Learned GD (3 seeds): best MSE=1.24e-17 (max_err=0.0000) | mean MSE=2.06e-06
+
+  [Positive Stochastic Core N1=5 Entrywise Frozen (C==0 FORCED) vs. Unfrozen Re-Partitioning]
+    * Exact Block-Diagonal Frozen-Core Oracle (N1=5 + Delta_N=8, total N=13, 0 reuse): max_err=2.44e-15
+    [Frozen N1=5 + Delta_N= 3 (total N= 8, IMPOSS!)] best MSE=5.92e-03 (max_err=0.2243) | mean MSE=5.93e-03
+    [Frozen N1=5 + Delta_N= 5 (total N=10, IMPOSS!)] best MSE=5.38e-03 (max_err=0.2107) | mean MSE=5.56e-03
+    [Frozen N1=5 + Delta_N= 8 (total N=13, tight)  ] best MSE=5.38e-03 (max_err=0.2107) | mean MSE=5.38e-03
+    [Frozen N1=5 + Delta_N=13 (total N=18, w/slack)] best MSE=3.89e-07 (max_err=0.0072) | mean MSE=2.52e-03
+    [UNFROZEN Re-Partition    (total N= 8 = N_UB!) ] best MSE=1.03e-03 (max_err=0.0963) | mean MSE=1.04e-03
+
