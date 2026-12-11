@@ -100,9 +100,9 @@ $\alpha$가 난근사 무리수(badly approximable, 즉 부분몫이 유계여�
    $$
 2. *상극한 하계 (대지 직후 절벽)*: $1 - r_m^{\text{cliff}} := \frac{2\pi^2}{q_m q_{m+1}^2}$에서 증인 $k = q_m$을 드미트리예프–딘킨 부등식에 대입하면, 임의의 고정 상수 $c \in (0, 1/2)$에 대해 $N \le c q_{m+1}$일 때 $|\phi_{q_m}| \sim \frac{2\pi}{q_{m+1}}$이므로 각도 인자 초과는
    $$
-   \frac{\pi|\phi_{q_m}|}{N} - \frac{\phi_{q_m}^2}{2} + o(q_{m+1}^{-2}) \ge \left(\frac{4}{c} - 2\right)\frac{\pi^2}{q_{m+1}^2} + o(q_{m+1}^{-2})
+   \frac{\pi|\phi_{q_m}|}{N} - \frac{\phi_{q_m}^2}{2} + o(q_{m+1}^{-2}) \ge \left(\frac{2}{c} - 2\right)\frac{\pi^2}{q_{m+1}^2} + o(q_{m+1}^{-2})
    $$
-   인 반면 감쇠 보상은 $q_m(1 - r_m^{\text{cliff}}) = \frac{2\pi^2}{q_{m+1}^2}$이다. $c < 1/2$이면 $\frac{4}{c} - 2 > 6 > 2$이므로 충분히 큰 $m$에서 $N \le c q_{m+1}$이 엄격히 배제된다($c = 1/2$에서는 선도항이 같아져 엄격 배제가 성립하지 않으므로 반드시 $c < 1/2$을 취한다; `gpt-6.2-astra` 심사 반영). 따라서 $N(\alpha, r_m^{\text{cliff}}) > c q_{m+1}$이고,
+   인 반면 감쇠 보상은 $q_m(1 - r_m^{\text{cliff}}) = \frac{2\pi^2}{q_{m+1}^2}$이다. $c < 1/2$이면 $\frac{2}{c} - 2 > 2$이므로 충분히 큰 $m$에서 $N \le c q_{m+1}$이 엄격히 배제된다($c = 1/2$에서는 $\frac{2}{1/2} - 2 = 2$로 선도항이 정확히 같아져 엄격 배제가 성립하지 않으므로 반드시 $c < 1/2$을 취한다. *[정정: 초판에서 `gpt-6.2-astra` 심사의 오기 `4/c - 2`를 그대로 옮겼으나, 회랑 검토 지적대로 $\frac{\pi\cdot 2\pi/q_{m+1}}{c q_{m+1}} = \frac{2\pi^2}{c q_{m+1}^2}$이므로 `2/c - 2`가 정확하며 `c < 1/2` 조건과 모든 결론은 그대로 유지된다.]*). 따라서 $N(\alpha, r_m^{\text{cliff}}) > c q_{m+1}$이고,
    $$
    \limsup_{r \uparrow 1}\frac{\log N(\alpha, r)}{\log(1/(1-r))} \ge \limsup_{m\to\infty}\frac{\log q_{m+1}}{\log q_m + 2\log q_{m+1}} = \frac{\tau}{2\tau + 1} = \frac{\mu(\alpha) - 1}{2\mu(\alpha) - 1}.
    $$

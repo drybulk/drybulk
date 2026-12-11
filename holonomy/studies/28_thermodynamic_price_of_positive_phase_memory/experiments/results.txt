@@ -1,0 +1,89 @@
+======================================================================================================================
+MODULE 1: Theorem 28.1 — Cold-Reservoir Refutation of Unconditional Spectral sigma-Bound & Exact Family Identity
+======================================================================================================================
+
+  [N=4 (3-clock alpha=1/3, r=0.85, delta=0.05)] (inner r'=0.8947 < r_max, sigma(P_m)=2.9322, Thm 28.2 affinity LB=0.8132)
+    eps= 1e-01 | clock_err=5.0e-16 | sigma= 1.86e+00 | D_KL(x||pi)=  1.50 | sigma*exp(D_KL)= 8.3567 | max|a_ij|=0.9273>=0.8132 | v0=8.33e-02 (Thm28.3 LB=4.89e-02)
+    eps= 1e-02 | clock_err=5.6e-16 | sigma= 4.64e-01 | D_KL(x||pi)=  2.89 | sigma*exp(D_KL)= 8.3567 | max|a_ij|=0.9273>=0.8132 | v0=2.08e-02 (Thm28.3 LB=1.22e-02)
+    eps= 1e-04 | clock_err=2.8e-16 | sigma= 5.56e-03 | D_KL(x||pi)=  7.32 | sigma*exp(D_KL)= 8.3567 | max|a_ij|=0.9273>=0.8132 | v0=2.50e-04 (Thm28.3 LB=1.47e-04)
+    eps= 1e-06 | clock_err=1.9e-15 | sigma= 5.57e-05 | D_KL(x||pi)= 11.92 | sigma*exp(D_KL)= 8.3567 | max|a_ij|=0.9273>=0.8132 | v0=2.50e-06 (Thm28.3 LB=1.47e-06)
+    eps= 1e-08 | clock_err=2.3e-15 | sigma= 5.57e-07 | D_KL(x||pi)= 16.52 | sigma*exp(D_KL)= 8.3567 | max|a_ij|=0.9273>=0.8132 | v0=2.50e-08 (Thm28.3 LB=1.47e-08)
+
+  [N=6 (5-clock golden alpha=(3-sqrt5)/2, r=0.88, delta=0.02)] (inner r'=0.8980 < r_max, sigma(P_m)=4.4642, Thm 28.2 affinity LB=0.7812)
+    eps= 1e-01 | clock_err=1.0e-15 | sigma= 3.65e+00 | D_KL(x||pi)=  1.79 | sigma*exp(D_KL)=21.8747 | max|a_ij|=0.9844>=0.7812 | v0=1.04e-01 (Thm28.3 LB=2.60e-02)
+    eps= 1e-02 | clock_err=4.4e-16 | sigma= 1.46e+00 | D_KL(x||pi)=  2.71 | sigma*exp(D_KL)=21.8747 | max|a_ij|=0.9844>=0.7812 | v0=4.17e-02 (Thm28.3 LB=1.04e-02)
+    eps= 1e-04 | clock_err=5.6e-16 | sigma= 2.18e-02 | D_KL(x||pi)=  6.91 | sigma*exp(D_KL)=21.8747 | max|a_ij|=0.9844>=0.7812 | v0=6.22e-04 (Thm28.3 LB=1.55e-04)
+    eps= 1e-06 | clock_err=5.6e-16 | sigma= 2.19e-04 | D_KL(x||pi)= 11.51 | sigma*exp(D_KL)=21.8747 | max|a_ij|=0.9844>=0.7812 | v0=6.25e-06 (Thm28.3 LB=1.56e-06)
+    eps= 1e-08 | clock_err=1.1e-15 | sigma= 2.19e-06 | D_KL(x||pi)= 16.12 | sigma*exp(D_KL)=21.8747 | max|a_ij|=0.9844>=0.7812 | v0=6.25e-08 (Thm28.3 LB=1.56e-08)
+
+======================================================================================================================
+MODULE 2: Theorems 28.2 & 28.3 Random-Matrix Audit + Certified Circulant & Non-Circulant Perturbation Tests
+======================================================================================================================
+[2A] 200 Strictly Reversible Controls (N=3..6): max|Im(lam)|=0.00e+00, max sigma=5.41e-17, max Delta_2(C)=-1.63e-13
+[2B] 1,200 General Random Stochastic Matrices (N=3..6, 1932 non-real checks, 751 oscillating C):
+     * Theorem 28.2 violations = 0 | tightest ratio LB/actual = 0.9621
+     * Theorem 28.3 violations = 0 | tightest ratio LB/actual = 0.0534
+
+[2C] Certified Circulant Minima, Non-Circulant Perturbation Tests & Cold-Reservoir Threshold:
+  * Case I   [N=3, alpha=1/3, r=0.70 — NO reservoir state]:
+      Certified circulant primal/dual = 1.455609 / 1.455609 (gap=-4.4e-16) | Non-circulant search best = 1.455609 (|dlam|=5.1e-16)
+  * Case II  [N=4, alpha=1/4, r=0.70 — OUTSIDE Theta_3 (r > 1/sqrt3=0.5774)]:
+      Certified circulant primal/dual = 1.214221 / 1.214221 (gap=3.9e-14) | Non-circulant search best = 1.214220 (|dlam|=1.4e-07)
+  * Case III [N=4, alpha=1/4, r=0.50 — INSIDE Theta_3 (r < 1/sqrt3)]:
+      Certified circulant primal/dual = 0.549306 / 0.549306 | Analytic cold reservoir (eps=1e-4) = 0.004272 (REFUTES spectral ring bound!) | Thm 28.3 stationary LB (v0=1/8) = 0.015625
+
+======================================================================================================================
+MODULE 3: Certified Primal-Dual Circulant State-Heat Frontier vs. Incircle UB & Theorem 28.4 Log Floor
+======================================================================================================================
+
+  [Golden Ratio r=0.97 (1-r=3e-02) | log(1/(1-r))=3.507 | Thm 28.4 LB=0.028 | Asymptotic Incircle UB=3.220]:
+    N=  8 [Fib] | primal= 3.4560 | dual= 3.4560 (gap=-4.9e-15) | incircle_UB=    INF
+    N= 10       | primal= 7.5265 | dual= 7.5265 (gap=1.1e-11) | incircle_UB=    INF
+    N= 11       | primal= 5.1800 | dual= 5.1800 (gap=-3.6e-14) | incircle_UB=    INF
+    N= 13 [Fib] | primal= 3.5962 | dual= 3.5962 (gap=-9.8e-15) | incircle_UB= 6.8329
+    N= 16       | primal= 3.3176 | dual= 3.3176 (gap=7.6e-14) | incircle_UB= 4.3215
+    N= 21 [Fib] | primal= 3.3379 | dual= 3.3379 (gap=1.3e-14) | incircle_UB= 3.7255
+    N= 34 [Fib] | primal= 3.3104 | dual= 3.3104 (gap=8.9e-16) | incircle_UB= 3.3873
+    N= 55 [Fib] | primal= 3.2656 | dual= 3.2656 (gap=2.4e-14) | incircle_UB= 3.2812
+
+  [Golden Ratio r=0.995 (1-r=5e-03) | log(1/(1-r))=5.298 | Thm 28.4 LB=2.160 | Asymptotic Incircle UB=5.154]:
+    N= 13 [Fib] | primal= 6.9697 | dual= 6.9697 (gap=3.4e-12) | incircle_UB=    INF
+    N= 21 [Fib] | primal= 5.1883 | dual= 5.1883 (gap=1.0e-13) | incircle_UB=    INF
+    N= 34 [Fib] | primal= 5.2947 | dual= 5.2947 (gap=-3.2e-14) | incircle_UB= 7.1100
+    N= 55 [Fib] | primal= 5.2032 | dual= 5.2032 (gap=3.6e-14) | incircle_UB= 5.5611
+    N= 89 [Fib] | primal= 5.1919 | dual= 5.1919 (gap=-1.7e-14) | incircle_UB= 5.2914
+
+  [Golden Ratio r=0.999 (1-r=1e-03) | log(1/(1-r))=6.908 | Thm 28.4 LB=4.080 | Asymptotic Incircle UB=6.802]:
+    N= 21 [Fib] | primal= 9.4339 | dual= 9.4339 (gap=-7.0e-12) | incircle_UB=    INF
+    N= 34 [Fib] | primal= 7.1500 | dual= 7.1500 (gap=5.8e-11) | incircle_UB=    INF
+    N= 55 [Fib] | primal= 6.8109 | dual= 6.8109 (gap=5.8e-14) | incircle_UB=    INF
+    N= 89 [Fib] | primal= 6.8520 | dual= 6.8520 (gap=1.2e-12) | incircle_UB= 7.7848
+    N=144 [Fib] | primal= 6.8224 | dual= 6.8224 (gap=3.9e-12) | incircle_UB= 7.0765
+
+  [Certified State-Heat Comparison: Golden vs. Finite Convergent-Prefix Rational Model [0;3,25,250,25000]]
+    --- Fixed r = 0.999 (1-r = 1e-03, log(1/(1-r)) = 6.908) ---
+      N= 21 | Golden:  9.4339 (gap -7e-12) | Model:     INF            [GOLD cheaper]
+      N= 34 | Golden:  7.1500 (gap 6e-11) | Model:     INF            [GOLD cheaper]
+      N= 55 | Golden:  6.8109 (gap 6e-14) | Model:  8.1028 (gap -5e-13)  [GOLD cheaper]
+      N= 76 | Golden:  6.8613 (gap 4e-13) | Model:  7.3563 (gap -1e-13)  [GOLD cheaper]
+      N= 89 | Golden:  6.8520 (gap 1e-12) | Model:  8.0193 (gap -1e-12)  [GOLD cheaper]
+    --- Fixed r = 0.99999 (1-r = 1e-05, log(1/(1-r)) = 11.513) ---
+      N= 76 | Golden:     INF           | Model: 11.9534 (gap -5e-11)  [MODEL cheaper!]
+      N= 89 | Golden:     INF           | Model:     INF            [both INF]
+      N=144 | Golden: 11.7465 (gap 5e-06) | Model:     INF            [GOLD cheaper]
+
+======================================================================================================================
+MODULE 4: Study 27 Karpelevich Audit — 1-Step Farey Outer Polygon vs. Study 27 Power-Boosted Dmitriev-Dynkin
+======================================================================================================================
+  1-r=1.0e-01 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:   5 | Study 27 Power-DD N_LB:   5 | Constructive N_UB:   5
+  1-r=3.0e-02 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:   5 | Study 27 Power-DD N_LB:   6 | Constructive N_UB:   8
+  1-r=1.0e-02 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:   8 | Study 27 Power-DD N_LB:   9 | Constructive N_UB:  13
+  1-r=3.0e-03 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:   8 | Study 27 Power-DD N_LB:  13 | Constructive N_UB:  21
+  1-r=1.0e-03 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:  13 | Study 27 Power-DD N_LB:  19 | Constructive N_UB:  21
+  1-r=3.0e-04 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:  21 | Study 27 Power-DD N_LB:  28 | Constructive N_UB:  34
+  1-r=1.0e-04 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:  21 | Study 27 Power-DD N_LB:  39 | Constructive N_UB:  55
+  1-r=1.0e-05 | k=1 Sector LB: 3 (BLIND) | 1-Step Farey-Hull LB:  34 | Study 27 Power-DD N_LB:  87 | Constructive N_UB: 144
+  => Verified ordering: Power-DD N_LB is STRICTLY STRONGER than the 1-step Farey outer polygon (87 vs 34 at 1e-5)!
+     Because adjacent Farey chords have sagitta O(N^-4), the outer polygon alone cannot separate O((1-r)^-1/4)
+     from the true O((1-r)^-1/3) inward curvature of Theta_N captured by Power-DD (and Karpelevich/Ito).
+
