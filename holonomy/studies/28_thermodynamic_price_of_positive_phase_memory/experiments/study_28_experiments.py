@@ -315,7 +315,19 @@ def solve_circulant_min_sigma_certified(alpha: float, r: float, N: int) -> tuple
     else:
         inc_ub = float("inf")
 
+    if r > r_max + 1e-13:
+        return float("inf"), float("inf"), inc_ub
     if r >= r_max - 1e-13:
+        # On the boundary of the regular N-gon: finite dissipation is STILL possible if the boundary chord
+        # connects an inverse pair (s, -s mod N), which occurs on the vertical opposite edge of an odd N-gon
+        # (s = N // 2, e.g., N=3, P = 0.75*C + 0.25*C^{-1} -> sigma = 0.5*log(3))!
+        m_edge = int(math.floor(N * alpha)) % N
+        if N % 2 == 1 and m_edge == N // 2:
+            th_s = 2.0 * math.pi * m_edge / N
+            u_b = abs(y_tgt) / math.sin(th_s)
+            if u_b < 1.0 - 1e-14:
+                sig_b = u_b * math.log((1.0 + u_b) / (1.0 - u_b))
+                return sig_b, sig_b, inc_ub
         return float("inf"), float("inf"), inc_ub
 
     M = N // 2
