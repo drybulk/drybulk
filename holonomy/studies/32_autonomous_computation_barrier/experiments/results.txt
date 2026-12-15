@@ -1,0 +1,137 @@
+============================================================================
+MODULE 1: Memoryless-Clock Idempotence Dichotomy (Theorem 32.1)
+============================================================================
+Random non-reversible CTMCs tested: 500 (N in 3..10, arbitrary s>0)
+  Max (p_01 + p_10) for NOT (B2=B0):       0.99710368 (bound <= 1.0)
+  Max (p_01 + p_12) for 2-step B0->B1->B2: 0.99363090 (bound <= 1.0)
+  Violations of p_01 + p_12 <= 1:          0/500 -> PASS
+  Idempotent RESET (R=10^4, Exp(1) clock): F_worst = 0.99990001 (exact 0.99990001 -> 1)
+  Minimal 3-state Erlang-2 (0 -2-> 1 -4-> 2): M^(2)_01=0.13888889 (5/36), M^(2)_12=0.88888889 (8/9), sum=1.02777778 (37/36=1.02777778 > 1)
+
+  Erlang-k Readout Clock T ~ Gamma(k, k) on Acyclic 0 -> delay -> 1 -> 2:
+    k= 1: M^(k)_01 = 0.115845, M^(k)_12 = 0.800000, sum = 0.915845
+    k= 2: M^(k)_01 = 0.155351, M^(k)_12 = 0.888889, sum = 1.044240
+    k= 4: M^(k)_01 = 0.191308, M^(k)_12 = 0.937500, sum = 1.128808
+    k= 8: M^(k)_01 = 0.214361, M^(k)_12 = 0.960982, sum = 1.175343
+    k=16: M^(k)_01 = 0.221061, M^(k)_12 = 0.971853, sum = 1.192914
+    k=inf (det t=1): P_01 = 0.201548, P_12 = 0.981684, sum = 1.183232
+
+============================================================================
+MODULE 2: Reversible PSD Wall, Girsanov-JSD Bound & Star Trap (Theorem 32.2)
+============================================================================
+Reversible PSD check (300 random reversible CTMCs with hidden H):
+  Max stationary-conditional (p_01 + p_10): 0.999999999994 (min gap to 1: 5.635e-12 > 0)
+  Max worst-case F_worst:                   0.47995023 (strictly < 0.5)
+  Violations:                               0/300 -> PASS
+
+Girsanov-JSD scalar inequality min h(x) on [1e-6, 1e6]: 0.000e+00 (>= 0 exact)
+Driven Girsanov-JSD check (200 random irreducible CTMCs, incl. hidden H with pi(B)<1):
+  Max D_KL(P_Q || P_Qs) / Sigma: 0.24754371 (sharp upper bound 0.25)
+  Violations (Girsanov / 4*pi(B)*dKL / 8*pi(B)*(F-0.5)^2): 0 / 0 / 0 -> PASS
+
+  Biased Bidirectional 2M-Ring (M=8, N=16, r_+=8.0, r_-=rho*r_+):
+     rho   F_pi_avg    F_worst      Sigma   4*dKL_LB  8*(F-0.5)^2  D_Qs/Sigma
+    0.05   0.710526   0.486322   22.76757    0.36587      0.35457    0.185101
+    0.20   0.652037   0.353013   10.30040    0.18788      0.18492    0.226091
+    0.40   0.546037   0.255743    4.39820    0.01698      0.01695    0.241606
+    0.60   0.447438   0.260906    1.63464    0.00000      0.00000    0.247317
+    0.80   0.387737   0.285981    0.35703    0.00000      0.00000    0.249483
+    0.95   0.376253   0.304782    0.02052    0.00000      0.00000    0.249973
+
+Reversible Two-Star Counterexample (Uniform avg -> 1, Stationary & Worst < 1/2):
+  Exact N=22 (K=10, r=20.0, eta=0.05): DB_err=0.00e+00, unif=0.907051, stat=0.004975, worst=0.002494
+  Closed form (K=200, r=20.0, eta=0.05): unif=0.992556 (>0.99!), stat=0.004975 (<0.5), worst=0.002494 (<0.5)
+
+============================================================================
+MODULE 3: Macro-State Refutation & Wait-and-Sprint Constant F* (Theorem 32.3)
+============================================================================
+Uniform Directed 2M-Ring at rate r = M:
+     2M    F_worst  (Fw-0.5)*sqrt(M)  1/(3*sqrt(2pi))     1-F_pi  err*sqrt(M)  sqrt(2/pi)
+      4   0.466630         -0.047193         0.132981   0.471840     0.667283    0.797885
+      6   0.496624         -0.005847         0.132981   0.415259     0.719250    0.797885
+      8   0.516307          0.032613         0.132981   0.374108     0.748215    0.797885
+     16   0.538812          0.109777         0.132981   0.277584     0.785125    0.797885
+     32   0.532979          0.131916         0.132981   0.198405     0.793621    0.797885
+     64   0.523511          0.133000         0.132981   0.140681     0.795809    0.797885
+    128   0.516624          0.132992         0.132981   0.099606     0.796846    0.797885
+    256   0.511754          0.132986         0.132981   0.070478     0.797365    0.797885
+  Numerical peak uniform-ring F_worst (2M=8): 0.567895 at r = 4.44 (at r=M, F_worst > 0.5 starts at M>=4)
+
+Exact Wait-and-Sprint Constant (e^z = 2 + z):
+  z* = 1.146193220621,  F* = 1 - e^(-z*) = (1+z*)/(2+z*) = 0.682155567101
+
+Wait-and-Sprint 2L-Ring Exact Matrix Exponential (expm):
+  2L=  8: F_worst = 0.561381 (tau=0.52, z=1.25, r=2.60)
+  2L= 16: F_worst = 0.612596 (tau=0.60, z=1.20, r=3.00)
+  2L= 24: F_worst = 0.628540 (tau=0.66, z=1.20, r=3.53)
+  2L= 32: F_worst = 0.635566 (tau=0.68, z=1.20, r=3.75)
+  2L= 48: F_worst = 0.646303 (tau=0.66, z=1.15, r=3.38)
+
+Wait-and-Sprint Large-L Exact Convolution Convergence to F*:
+  2L=    128 (tau=0.780, z=1.207466): F_worst = 0.65723901 (gap to F*: 0.024917)
+  2L=   1024 (tau=0.850, z=1.168183): F_worst = 0.67533184 (gap to F*: 0.006824)
+  2L=   8192 (tau=0.900, z=1.153176): F_worst = 0.68018163 (gap to F*: 0.001974)
+  2L=  65536 (tau=0.935, z=1.148414): F_worst = 0.68153696 (gap to F*: 0.000619)
+  2L= 524288 (tau=0.960, z=1.146965): F_worst = 0.68194132 (gap to F*: 0.000214)
+  2L=4194304 (tau=0.978, z=1.146524): F_worst = 0.68206381 (gap to F*: 0.000092)
+
+Erlang-k Gatekeeper Limit (Noise Helps Worst-Case Autonomous NOT!):
+  k= 1: z*= 1.146193 (z*-k=0.146193), F_worst*(k)=0.68215557
+  k= 2: z*= 2.155921 (z*-k=0.155921), F_worst*(k)=0.63455539
+  k= 3: z*= 3.159423 (z*-k=0.159423), F_worst*(k)=0.61156349
+  k= 4: z*= 4.161212 (z*-k=0.161212), F_worst*(k)=0.59737483
+  k= 8: z*= 8.163929 (z*-k=0.163929), F_worst*(k)=0.56967772
+  k=16: z*=16.165297 (z*-k=0.165297), F_worst*(k)=0.54956671
+  k=64: z*=64.166324 (z*-k=0.166324), F_worst*(k)=0.52489608
+
+Asymmetric Single-Wrap Wait-and-Sprint (2000 random configs): max F = 0.64563262 <= F*=0.68215557, violations=0 -> PASS
+Multi-wrap Wait-and-Sprint numerical audit (tau <= 0.5): max min(P_0, P_last) = 0.610517 at tau=0.29, r=24.25 (< F*)
+
+============================================================================
+MODULE 4: Prepared One-Shot, K-Step Horizon, Infinite-Horizon & Closure (Theorem 32.4)
+============================================================================
+Prepared One-Shot Macro-NOT (start at block center x0=M//2, rate r=M):
+  2M=  8: P(x0, B1) = 0.7016083548, err = 2.984e-01, -ln(err)/M = 0.3023
+  2M= 16: P(x0, B1) = 0.8459487971, err = 1.541e-01, -ln(err)/M = 0.2338
+  2M= 32: P(x0, B1) = 0.9533148888, err = 4.669e-02, -ln(err)/M = 0.1915
+  2M= 64: P(x0, B1) = 0.9944263193, err = 5.574e-03, -ln(err)/M = 0.1622
+  2M=128: P(x0, B1) = 0.9998826479, err = 1.174e-04, -ln(err)/M = 0.1414
+
+Prepared K-Step Simultaneous Permutation pi = (0 1 2)(3 4) in S_5:
+  M=16 (N_tot= 80): K=1: min_sim=0.953315, K=3: min_sim=0.695352, K=5: min_sim=0.483216, K=10: min_sim=0.192925
+  M=32 (N_tot=160): K=1: min_sim=0.994426, K=3: min_sim=0.881552, K=5: min_sim=0.726515, K=10: min_sim=0.430065
+  M=64 (N_tot=320): K=1: min_sim=0.999883, K=3: min_sim=0.977184, K=5: min_sim=0.908302, K=10: min_sim=0.695300
+
+Infinite-Horizon Collapse (e^{kQ} -> P_inf => liminf <= 1/c):
+  2-cycle (N=16, limit 1/2=0.5000): k=1:0.8459, k=10:0.5012, k=50:0.5000, k=200:0.5000, k=1000:0.5000
+  3-cycle (N=18, limit 1/3=0.3333): k=1:0.7853, k=10:0.3477, k=50:0.3333, k=200:0.3333, k=1000:0.3333
+
+Scheduled (Time-Inhomogeneous) 3-State NOT Closure vs. Finite-Rate No-Jump Bound:
+  R= 5.0: P_01=0.65792279, P_10=0.81112440, P_00=1.889e-01 (>= e^(-R/3)=1.889e-01)
+  R=10.0: P_01=0.92992465, P_10=0.96432601, P_00=3.567e-02 (>= e^(-R/3)=3.567e-02)
+  R=20.0: P_01=0.99745635, P_10=0.99872737, P_00=1.273e-03 (>= e^(-R/3)=1.273e-03)
+  R=40.0: P_01=0.99999676, P_10=0.99999838, P_00=1.620e-06 (>= e^(-R/3)=1.620e-06)
+
+Autonomous Acyclic Singleton Path 0->delay->1->2 (2 absorbing):
+  Finite expm (N=33, m=30, tau0=0.72, r0=200.0, r1=2.0): P_01=0.567297, P_12=0.864665, min=0.567297, sum=1.431961
+  Large-m Erlang (m=  200, tau0=0.900, r1=3.0): P_01=0.686730, P_12=0.950213, min=0.686730, sum=1.636943
+  Large-m Erlang (m= 2000, tau0=0.960, r1=5.0): P_01=0.789521, P_12=0.993262, min=0.789521, sum=1.782783
+  Large-m Erlang (m=20000, tau0=0.985, r1=7.0): P_01=0.885139, P_12=0.999088, min=0.885139, sum=1.884227
+
+============================================================================
+MODULE 5: Schur-Complement Laplace Identity & Open Conjectures (Theorem 32.5)
+============================================================================
+Schur-complement Laplace identity (50 random CTMCs, N=4..8):
+  Max |LHS - RHS|:                  2.398e-14 -> PASS
+  Max s * L[P_01+P_10](s):          0.81061754 (strictly < 1)
+
+Adversarial Singleton Swap Search (Conjecture 32.1: (e^Q)_01 + (e^Q)_10 <= 1):
+  N=3: max(P_01+P_10) = 0.99999899, max min(P_01,P_10) = 0.49978618
+  N=4: max(P_01+P_10) = 0.99988516, max min(P_01,P_10) = 0.47759615
+  N=5: max(P_01+P_10) = 0.99328303, max min(P_01,P_10) = 0.45376813
+  N=6: max(P_01+P_10) = 0.91820856, max min(P_01,P_10) = 0.41699521
+
+Uniform 3-Ring Singleton 3-Cycle Optimum:
+  r* = 2pi/(3*sqrt(3)) = 1.2091995762, P_01 = 0.3876778449, exact (1+e^(-pi/sqrt(3)))/3 = 0.3876778449
+
+ALL STUDY 32 VERIFICATION MODULES COMPLETED.
