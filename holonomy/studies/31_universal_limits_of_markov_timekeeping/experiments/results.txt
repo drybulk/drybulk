@@ -1,0 +1,66 @@
+========================================================================================================================
+MODULE 1: Theorem 31.1 — Flux-Dirichlet Identity, Convex-Order Dominance, & Unconstrained CTMC Search
+========================================================================================================================
+[1A] Random General CTMC Audit (200 chains across B=3..6: dense, cyclic, sparse, reversible, random mu0):
+    Max Flux-Dirichlet Identity Error : 7.33e-14
+    Cut Inequalities H_k <= H_k^PB    : 879/879 PASS
+    Convex Order phi(x)=x^2 & V>=V_B* : 200/200 PASS
+    Convex Order phi(x)=-ln(x)        : 200/200 PASS
+    Convex Order phi(x)=x^3           : 200/200 PASS
+
+[1B] Unconstrained Global Optimization Over ALL B x B CTMCs (25 restarts each, B = 2, 3, 4, 5):
+    B=2: Exact V_B* = 0.75000000 | Best Unconstrained CTMC = 0.75000000 | gap = +1.53e-14
+    B=3: Exact V_B* = 0.60937500 | Best Unconstrained CTMC = 0.60937500 | gap = +8.28e-11
+    B=4: Exact V_B* = 0.51654053 | Best Unconstrained CTMC = 0.51654053 | gap = +4.70e-11
+    B=5: Exact V_B* = 0.44983700 | Best Unconstrained CTMC = 0.44983700 | gap = +3.59e-11
+
+========================================================================================================================
+MODULE 2: Theorem 31.2 — Universal Bayesian Cramer-Rao & Entropy-Production Wall (300 Random CTMCs)
+========================================================================================================================
+  Reversible CTMCs (150 tested across B=2..5):
+    Bayesian Cramer-Rao  V >= (1 + J_F)^-1        : 150/150 PASS
+    Entropy-Prod Wall    V >= (1 + Sigma/2)^-1    : 150/150 PASS
+    Free-Energy Wall     V >= (1 + F_0/2)^-1      : 150/150 PASS
+    Max Rel / Abs Quad Error vs Exact F0-E[D_KL]  : 7.52e-06 / 2.61e-05
+    Max Observed Tightness (1/V - 1)/(Sigma/2)    : 0.3856 (bound <= 1.0000)
+  Driven Irreversible CTMCs (150 tested across B=2..5):
+    Bayesian Cramer-Rao  V >= (1 + J_F)^-1        : 150/150 PASS
+    Entropy-Prod Wall    V >= (1 + Sigma/2)^-1    : 150/150 PASS
+    Max Observed Tightness (1/V - 1)/(Sigma/2)    : 0.5016 (bound <= 1.0000)
+
+========================================================================================================================
+MODULE 3: Theorem 31.3 — Exponential Separation: Symmetric Q=Q^T (Theta(1/ln B)) vs. Driven (Theta(1/B))
+========================================================================================================================
+[3A] Exact Lumped Symmetric Ehrenfest Hypercube {0,1}^m (B = 2^m up to 2^64, Q = Q^T, w = u+v = 1/4):
+      m |   States B | F = ln B |   Exact V | Thm31.2 LB | m * V (->16) |  V / LB
+      2 |        2^2 |    1.386 |  0.867574 |   0.590616 |       1.7351 |   1.47x
+      4 |        2^4 |    2.773 |  0.767261 |   0.419060 |       3.0690 |   1.83x
+      8 |        2^8 |    5.545 |  0.625287 |   0.265070 |       5.0023 |   2.36x
+     16 |       2^16 |   11.090 |  0.459890 |   0.152784 |       7.3582 |   3.01x
+     32 |       2^32 |   22.181 |  0.304387 |   0.082711 |       9.7404 |   3.68x
+     64 |       2^64 |   44.361 |  0.184040 |   0.043139 |      11.7786 |   4.27x
+
+[3B] Optimized Symmetric 1D Cascades (Q = Q^T, pi = 1/B) vs. Driven Pure-Birth Optimum V_B*:
+      B | Sym Q=Q^T V | Thm31.2 LB | (1/V-1)/lnB | Driven V_B* | Sym / Driven
+      2 |    0.909830 |   0.742626 |     0.14298 |    0.750000 |        1.21x
+      4 |    0.826853 |   0.590616 |     0.15105 |    0.516541 |        1.60x
+      8 |    0.756304 |   0.490263 |     0.15496 |    0.327107 |        2.31x
+     12 |    0.720353 |   0.445940 |     0.15623 |    0.241803 |        2.98x
+     16 |    0.696924 |   0.419060 |     0.15685 |    0.192521 |        3.62x
+
+========================================================================================================================
+MODULE 4: Two-Resource Pareto Frontier at Fixed B = 8 — Thermodynamic Wall vs. State-Capacity Wall V_8*
+========================================================================================================================
+  Fixed State Budget B = 8 (State-Capacity Wall V_8* = 0.327107) | Sweeping bias ratio g = u_r / v_r:
+      Bias g | F0=D(e0||pi) | Exact Sigma |   Clock V | Thermo LB |  State LB |   Binding Wall
+        1.05 |       2.2564 |      1.3887 |  0.786155 |  0.590202 |  0.327107 |         THERMO
+        1.20 |       2.8033 |      1.6954 |  0.740641 |  0.541207 |  0.327107 |         THERMO
+        1.50 |       3.8971 |      2.4267 |  0.659372 |  0.451803 |  0.327107 |         THERMO
+        2.00 |       5.5413 |      3.2154 |  0.567130 |  0.383479 |  0.327107 |         THERMO
+        3.00 |       8.0956 |      4.4619 |  0.477829 |  0.309504 |  0.327107 |      STATE-CAP
+        5.00 |      11.4892 |      6.1495 |  0.413803 |  0.245412 |  0.327107 |      STATE-CAP
+       10.00 |      16.2235 |      7.7177 |  0.368496 |  0.205810 |  0.327107 |      STATE-CAP
+       30.00 |      23.8423 |     11.0372 |  0.340484 |  0.153407 |  0.327107 |      STATE-CAP
+      100.00 |      32.2462 |     14.6000 |  0.331081 |  0.120482 |  0.327107 |      STATE-CAP
+     1000.00 |      48.3553 |     21.2916 |  0.327506 |  0.085868 |  0.327107 |      STATE-CAP
+
