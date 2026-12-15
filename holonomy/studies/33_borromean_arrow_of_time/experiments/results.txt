@@ -1,0 +1,90 @@
+==============================================================================
+MODULE 1: d-Order Borromean Arrow of Time & Q_d Homology (Theorem 33.1)
+==============================================================================
+d=3 Borromean 3-Cube (qp=[10.0, 1.0, 5.0], qm=[1.0, 10.0, 5.0]):
+  Uniform pi=1/8 stat_err=0.00e+00, max|sigma_k Q sigma_k - Q^T|=0.00e+00
+  Global Sigma(X,Y,Z) = 20.72326584 (exact 9*ln(10) = 20.72326584)
+  Observer (X,Y) (all 256 len-4 paths): max|P(w)-P(w^R)|=2.95e-17, D_KL=-1.19e-18
+  Observer (X,Z) (all 256 len-4 paths): max|P(w)-P(w^R)|=5.20e-17, D_KL=4.29e-18
+  Observer (Y,Z) (all 256 len-4 paths): max|P(w)-P(w^R)|=8.67e-18, D_KL=1.41e-17
+
+d=4 Borromean 4-Cube (16 states, qp=[8.0, 2.0, 6.0, 2.0], qm=[2.0, 8.0, 2.0, 6.0]):
+  max|sigma_k Q sigma_k - Q^T|=0.00e+00, Sigma=12.71221532 (exact 12.71221532)
+  All 4 triple marginals (all 512 len-3 paths each): max|P(w)-P(w^R)|=2.43e-17
+
+Exact Rational Homology dim B_1(Q_d) = d - 1:
+  d=2: dim B_1(Q_2) = 1 (expected 1), after 1 vertex deletion: dim = 0 -> PASS
+  d=3: dim B_1(Q_3) = 2 (expected 2), after 1 vertex deletion: dim = 0 -> PASS
+  d=4: dim B_1(Q_4) = 3 (expected 3), after 1 vertex deletion: dim = 0 -> PASS
+  Exhaustive Q_3 single-bit vertex-deletion check (all 162 subsets N=4..7): all dim=0 -> PASS
+
+==============================================================================
+MODULE 2: Multi-Bit State Dichotomy N_min=5 vs. N<=4 Impossibility (Theorem 33.2)
+==============================================================================
+Exhaustive exact dim B_1(K_S) on {0,1}^3 with arbitrary multi-bit jumps:
+  N=4: {0: 70}
+  N=5: {1: 24, 0: 32}
+  N=6: {3: 12, 2: 12, 1: 4}
+  N=7: {6: 8}
+  N=8: {12: 1}
+
+Sharp N=5 Rank-1 Reset Borromean CTMC (r=10.0, eps=1.8):
+  min off-diag=0.2000, Sigma=4.00892473
+  N=5 Observer (X,Y) (all len-4 paths): max|P_Q-P_Q0|=9.99e-17, max|P(w)-P(w^R)|=1.73e-17
+  N=5 Observer (X,Z) (all len-4 paths): max|P_Q-P_Q0|=1.55e-16, max|P(w)-P(w^R)|=2.08e-17
+  N=5 Observer (Y,Z) (all len-4 paths): max|P_Q-P_Q0|=1.44e-16, max|P(w)-P(w^R)|=2.08e-17
+
+First-Order vs. All-Order Separation (generic flow in B_1(K_5), dt=0.1):
+  Generic N=5 Observer (X,Y): 1st-order current=0.00e+00, finite-dt len-2 asym=2.08e-17
+  Generic N=5 Observer (X,Z): 1st-order current=0.00e+00, finite-dt len-2 asym=3.61e-03
+  Generic N=5 Observer (Y,Z): 1st-order current=0.00e+00, finite-dt len-2 asym=3.61e-03
+
+N=6 Layered Biased-Triangle (a=10.0, b=1.0, gamma=3.0):
+  Sigma = 20.72326584 (exact 20.72326584), max pairwise len-4 asym = 3.12e-17
+
+==============================================================================
+MODULE 3: Exact Walsh-Hadamard Blocks & Exceptional Point (Theorem 33.3)
+==============================================================================
+d=3 Borromean 3-Cube (qp=(10,1,gamma), qm=(1,10,gamma), gamma_c = 2|delta_1| = 9):
+   gamma       regime  max|CX-exact|   min CX(t)  max(CX^2-C2t)    D2(X)        eigs_block(001,110)
+     0.2  underdamped       1.78e-15   -0.037113       0.072784    81.00          -11.20 +/- 8.998i
+     5.0  underdamped       1.61e-15   -0.001973       0.039954    81.00          -16.00 +/- 7.483i
+     9.0  EXCEPTIONAL       2.89e-15    0.000000       0.027113    81.00     -20.00 (double Jordan)
+    12.0   overdamped       2.94e-15    0.000002       0.021593    81.00           -15.063, -30.937
+    20.0   overdamped       3.05e-15    0.000009       0.012477    81.00           -13.139, -48.861
+
+==============================================================================
+MODULE 4: Time-Symmetric Witnesses & Hallway-Jensen Zero-Lag Law (Theorem 33.4)
+==============================================================================
+Random non-reversible CTMCs (400 trials, N=3..8):
+  Violations (Hallway-Jensen / Bhattacharyya / General-f): 0 / 0 / 0 -> PASS
+  Max random LB/Sigma (Hallway-Jensen vs Bhattacharyya):   0.388951 vs 0.245955
+
+Exact Zero-Lag Recovery on Borromean 3-Cube (from 1-bit marginals alone, sigma_obs==0!):
+  gamma= 0.2 (underdamped): exact Sigma=20.72326584, Sum-HJ=20.72326584 (100.0000%), Sum-Bhatt=12.17602201 (58.76%)
+  gamma=20.0 (overdamped ): exact Sigma=20.72326584, Sum-HJ=20.72326584 (100.0000%), Sum-Bhatt=12.17602201 (58.76%)
+
+Finite-Time Scale-Free Symmetric Witnesses on Borromean 3-Cube (1-bit X_t alone):
+  gamma= 0.2 (Sigma=20.72): W1_NegAC=0.011110, W2_Rise=0.001314, W3_OptLogConc=0.026286
+  gamma= 5.0 (Sigma=20.72): W1_NegAC=0.000023, W2_Rise=0.000003, W3_OptLogConc=0.007500
+  gamma=12.0 (Sigma=20.72): W1_NegAC=0.000000, W2_Rise=0.000000, W3_OptLogConc=0.002304
+  gamma=20.0 (Sigma=20.72): W1_NegAC=0.000000, W2_Rise=0.000000, W3_OptLogConc=0.000904
+
+Chiral-Flip 2M-Ring (hidden chirality Z flips at gamma=0.05, r_-=0.05*r_+):
+  2M= 8 (N=16): conj_err=0.0e+00 (sigma_obs(X)==0!), F_bar_pi=0.605208 (>0.5!), C_f(1)=-0.210417, W1_LB=0.0892 <= Sigma=11.98
+  2M=16 (N=32): conj_err=0.0e+00 (sigma_obs(X)==0!), F_bar_pi=0.698216 (>0.5!), C_f(1)=-0.396432, W1_LB=0.3231 <= Sigma=23.97
+  2M=24 (N=48): conj_err=0.0e+00 (sigma_obs(X)==0!), F_bar_pi=0.746987 (>0.5!), C_f(1)=-0.493973, W1_LB=0.5101 <= Sigma=35.95
+
+==============================================================================
+MODULE 5: Equilibrium-Indistinguishable Borromean Dissipation (Theorem 33.5)
+==============================================================================
+5A. Walsh-Sector Conjugation Stealth CTMC (d=3, r=10.0, a=6.0, b=1.0):
+  Global Sigma(Q) = 2.74653072 (> 0), Reversible Twin Sigma(Q_eq) = 0.00e+00
+  Observer (X,Y): |D^-1 Q D - Q_eq|=1.78e-15, |[D, M_g]|=0.00e+00, max|P_Q-P_Qeq|(256 paths)=2.46e-16
+  Observer (X,Z): |D^-1 Q D - Q_eq|=1.78e-15, |[D, M_g]|=1.21e-16, max|P_Q-P_Qeq|(256 paths)=2.84e-16
+  Observer (Y,Z): |D^-1 Q D - Q_eq|=1.33e-15, |[D, M_g]|=0.00e+00, max|P_Q-P_Qeq|(256 paths)=2.39e-16
+
+5B. Rank-1 Reset Stealth Family on {0,1}^3 (r=12.0, eps=1.0):
+  Global Sigma(Q) = 6.43775165 (> 0), max|P_Q - P_Q0| across all 3 pairs x 256 paths = 4.68e-16
+
+ALL STUDY 33 VERIFICATION MODULES COMPLETED.
