@@ -1,0 +1,26 @@
+34.5 counterexample: exact non-symmetric block squares: [-25, -9]
+Q_eq comparison, delta=2*pi, max error: 8.604228440844963e-16
+Note: exact block squares prove the alias; large-time numerical agreement alone does not.
+34.3 non-invertible but reversal-distinguishable: rank=2, E[XY']= 0.3999999999999999 E[YX']= 0.0
+Artwork: t=6.61387927 TV=1.16573418e-15 formula_err=4.16e-16
+Artwork: t=2.95781673 TV=0.0508649347 formula_err=3.33e-16
+Artwork: t=3.30693964 TV=0.0310459592 formula_err=3.61e-16
+Artwork: t=0.1 TV=0.0447309474 formula_err=3.47e-17
+
+Exact oracle, unmodified numerical algorithm:
+lambda=0.4 max_abs_error=1.38777878e-16
+lambda=0.1 max_abs_error=1.66533454e-16
+lambda=0.01 max_abs_error=2.47024623e-15
+lambda=0.001 max_abs_error=5.20250509e-13
+lambda=0.0001 max_abs_error=3.40494161e-11
+lambda=1e-05 max_abs_error=5.5212051e-09
+lambda=1e-06 numerical failure: ZeroDivisionError('float division by zero')
+lambda=1e-08 max_abs_error=1.14003785e+15
+
+Independent binomial sample estimates, one fixed seed per condition:
+lambda=0.4 K=1000000 distinct_words=10925 max_abs_error=0.0488670454 min_P=-0.0106696669 row_sum_err=0.0154115133
+lambda=0.4 K=100000000 distinct_words=10905 max_abs_error=0.00394180546 min_P=0.0110581945 row_sum_err=0.00137281164
+lambda=0.1 K=1000000 distinct_words=10870 max_abs_error=8.15463168 min_P=-7.41276511 row_sum_err=0.047762437
+lambda=0.1 K=100000000 distinct_words=10886 max_abs_error=0.531326276 min_P=-0.377157177 row_sum_err=0.00954699914
+lambda=0.01 K=1000000 distinct_words=10889 max_abs_error=23.7759112 min_P=-20.9107505 row_sum_err=0.144228021
+lambda=0.01 K=100000000 distinct_words=10895 max_abs_error=4.24687566 min_P=-4.06312566 row_sum_err=0.0674559937
