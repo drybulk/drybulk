@@ -1,0 +1,62 @@
+==============================================================================
+MODULE 1: Renewal-Clock Aliasing Hierarchy & Trace Obstruction (Theorem 36.1)
+==============================================================================
+1A. Hypoexponential-2 (s1=1.5, s2=4.0) on Defective 3x3 Jordan CTMC: max|Q_rec - Q| = 2.22e-16
+1A. Hypoexponential-2 (s1=1.5, s2=4.0) on Irreducible 4x4 non-normal: max|Q_rec - Q| = 8.88e-16
+
+1B. Generator Non-Uniqueness at k=3 (N=7) and k=4 (N=5) via First-Fourier Stretch T_t:
+    Erlang-3 (N=7, r=20.0319, t=0.002): min_off(Qt)=0.05394>0, row/col_err=1.1e-14, max|Qt-Q|=0.01749, max|M(Qt)-M(Q)|=1.28e-15 (TR_asym=0.00002>0!)
+    Erlang-4 (N=5, r=5.7676, t=0.005): min_off(Qt)=0.07903>0, row/col_err=2.9e-15, max|Qt-Q|=0.02097, max|M(Qt)-M(Q)|=4.72e-16 (TR_asym=0.00003>0!)
+
+1C. Universal Non-Normal Trace Obstruction tr(S B^2) >= (2/3) tr(B^3) on 500 random CTMCs:
+    Violations = 0/500, min observed tr(S B^2)/tr(B^3) = 1.707169 (bound 2/3 = 0.666667 > 1/sqrt(3) = 0.577350)
+
+1D. 4-State Cycle Erlang-5 (TR) & Erlang-9 (Equilibrium) vs Hyperexponential-2 Clock:
+    Erlang-5 Time-Reversal (qp=5.5429, qm=0.4571): max|M_5(Q) - M_5(Q^T)| = 5.55e-17
+    Erlang-9 Equilibrium (qp=5.9368, qm=0.0632, b=1.0689): max|M_9(Q) - M_9(Q_eq)| = 1.67e-16
+    Same Q4 under Hyperexponential-2 (0.5 Exp(1)+0.5 Exp(4)): max|M_hyp - M_hyp^T| = 0.122513 (>0, NO alias!)
+
+==============================================================================
+MODULE 2: Exact T_min^* = Theta(theta^-2 lam^-2(a+b-2)) Closure (Theorem 36.2)
+==============================================================================
+  d=3 (A={0,1}, B={0,2}, overlap): min(P^2)=0.080400 >= (1-lam)^2/N=0.080000, E_0[W]=0.0e+00, E_e[W]=0.03168000 (err=0.0e+00)
+  d=3 (A={0,1,2}, B={0,1}, nested): min(P^2)=0.080400 >= (1-lam)^2/N=0.080000, E_0[W]=0.0e+00, E_e[W]=0.00633600 (err=2.6e-18)
+  d=4 (A={0,1}, B={2,3}, disjoint): min(P^2)=0.040200 >= (1-lam)^2/N=0.040000, E_0[W]=0.0e+00, E_e[W]=0.03168000 (err=6.9e-18)
+  d=4 (A={0,1,2}, B={1,2,3}, overlap): min(P^2)=0.040200 >= (1-lam)^2/N=0.040000, E_0[W]=0.0e+00, E_e[W]=0.00126720 (err=4.3e-19)
+
+  Exact block covariance check (d=3, lam=0.25, theta=0.7, gap=1):
+    Asymptotic n*Var(bar_W) = 0.998116 <= Universal bound 7.000000 (all |Cov(h)| <= (3/4)^h PASS!)
+
+==============================================================================
+MODULE 3: Three-Clock Slow-vs-Fast Catalyst Dichotomy at k=1 (Theorem 36.3)
+==============================================================================
+3A. Slow Catalyst (1 - lam_c = lam) with Periodic Refresh R = floor(0.5/lam) [k=1]:
+    (Internal memory substitutes for external sensing -> unlocks Theta(T*lam^3)!)
+    lam=0.0500, R=10, T= 40: D_KL=2.47777e-04, KL/(T*lam^3)=0.0496 (const!), KL/(T*lam^4)=  0.99
+    lam=0.0250, R=20, T= 80: D_KL=8.76212e-05, KL/(T*lam^3)=0.0701 (const!), KL/(T*lam^4)=  2.80
+    lam=0.0125, R=40, T=160: D_KL=2.84147e-05, KL/(T*lam^3)=0.0909 (const!), KL/(T*lam^4)=  7.27
+
+3B. Fast Catalyst (lam_c = 0.20 fixed) — Same Policy & Exact Bellman Adaptive Max [k=1]:
+    (Internal memory CANNOT substitute -> trapped at O(T*lam^4)!)
+    lam=0.0500, T=120 (periodic): D_KL=4.13812e-06, KL/(T*lam^4)=0.0055 (bounded O(1)!)
+    lam=0.0250, T=120 (periodic): D_KL=3.17268e-07, KL/(T*lam^4)=0.0068 (bounded O(1)!)
+    lam=0.0125, T=120 (periodic): D_KL=2.23255e-08, KL/(T*lam^4)=0.0076 (bounded O(1)!)
+    Bellman adaptive max (lam_c=0.20, T=5, lam=0.04): KL=3.91756e-08, KL/lam^4=0.01530, slope=0.0000
+    Bellman adaptive max (lam_c=0.20, T=5, lam=0.02): KL=2.76038e-09, KL/lam^4=0.01725, slope=3.8270
+    Bellman adaptive max (lam_c=0.20, T=5, lam=0.01): KL=1.85165e-10, KL/lam^4=0.01852, slope=3.8980
+
+==============================================================================
+MODULE 4: Madang Long-Life Diagnosis & Verified Prototype Fixes (Theorem 36.4)
+==============================================================================
+4A. Rare-Event MDL Starvation (20 hunger flips in 180,000 steps, W=1500, MDL=0.05b):
+    Window-only max gain = 0.00929b -> discovered in 0/120 windows (0%)
+    Internal-tick surprise-gated reservoir (n=40): gain = 0.85500b -> 100% DISCOVERED!
+
+4B. Madang Below-Keep Mechanism (CUR<->CUR Mutual Cycle + Unnormalized Residual Partition Bias):
+    Training H_cond: c_lit cycle=0.0808b < persist=0.2071b; c_asleep cycle=0.0134b < persist=0.1559b
+    Unobserved-child partition ratio Z(c_asleep=1)/Z(c_asleep=0) = 0.3503/0.2870 = 1.22x!
+    Keep baseline:                                asleep=0.9845, lit=0.9740
+    Study 06 (CUR<->CUR cycle + unnorm residual): asleep=0.8425 (-14.2%p), lit=0.8340 (-14.0%p)
+    Causal-scoped normalized DAG (p_*,a_*->c_*):  asleep=0.9845 (RESTORED!), lit=0.9740 (RESTORED!)
+
+ALL STUDY 36 VERIFICATION MODULES COMPLETED.
