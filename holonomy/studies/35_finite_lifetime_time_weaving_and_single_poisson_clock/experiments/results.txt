@@ -1,0 +1,71 @@
+==============================================================================
+MODULE 1: Repaired Stroboscopic Aliasing (s1 != s2) & Gift Audit (Theorem 35.1)
+==============================================================================
+  d=3 Hallway (s1=5.5, s2=3.5, freqs {5,3}):
+    Q_eq sym_err=0.0e+00, min_off=0.00, freqs=[3.0, 5.0], max|sin(Delta*w/2)|=6.1e-16, exp_err=5.32e-14
+  d=3 New 5-12-13 (s1=9.5, s2=7.0, freqs {13,12}):
+    Q_eq sym_err=0.0e+00, min_off=0.00, freqs=[12.0, 13.0], max|sin(Delta*w/2)|=2.0e-15, exp_err=8.58e-15
+  d=2 (s1=4.5, s2=3.5, freq sqrt(24)):
+    Q_eq sym_err=0.0e+00, min_off=0.00, freqs=[4.898979], max|sin(Delta*w/2)|=1.2e-16, exp_err=3.00e-15
+  Gift 34.3 check (P=J/4 + 0.1 XY^T, rank=2): E[X_0 Y_1]=0.400000 (4*eps=0.400000), E[Y_0 X_1]=0.000000
+
+==============================================================================
+MODULE 2: Universal Adaptive Minimax Sample Complexity (k=1, Theorem 35.2)
+==============================================================================
+  d=3, k=1, a=2, b=2, T=4 (predicted exponent 4, window factor 0.5):
+    lam=0.08: max_adapt_KL=3.297910e-06 <= Thm35.2_UB=1.3466e-02, KL/(theta^2 lam^4)=0.50322, slope=0.0000
+    lam=0.04: max_adapt_KL=2.051282e-07 <= Thm35.2_UB=8.2305e-05, KL/(theta^2 lam^4)=0.50080, slope=4.0070
+    lam=0.02: max_adapt_KL=1.280512e-08 <= Thm35.2_UB=2.7200e-06, KL/(theta^2 lam^4)=0.50020, slope=4.0017
+    lam=0.01: max_adapt_KL=8.000800e-10 <= Thm35.2_UB=1.3029e-07, KL/(theta^2 lam^4)=0.50005, slope=4.0004
+  d=3, k=1, a=2, b=2, T=5 (predicted exponent 4, window factor 1.0):
+    lam=0.08: max_adapt_KL=6.624905e-06 <= Thm35.2_UB=1.6832e-02, KL/(theta^2 lam^4)=1.01088, slope=0.0000
+    lam=0.04: max_adapt_KL=4.108091e-07 <= Thm35.2_UB=1.0288e-04, KL/(theta^2 lam^4)=1.00295, slope=4.0114
+    lam=0.02: max_adapt_KL=2.561967e-08 <= Thm35.2_UB=3.3999e-06, KL/(theta^2 lam^4)=1.00077, slope=4.0031
+    lam=0.01: max_adapt_KL=1.600314e-09 <= Thm35.2_UB=1.6286e-07, KL/(theta^2 lam^4)=1.00020, slope=4.0008
+  d=3, k=1, a=3, b=2, T=5 (predicted exponent 6, window factor 0.5):
+    lam=0.08: max_adapt_KL=2.110661e-08 <= Thm35.2_UB=5.0911e-04, KL/(theta^2 lam^6)=0.50322, slope=0.0000
+    lam=0.04: max_adapt_KL=3.282051e-10 <= Thm35.2_UB=7.1445e-07, KL/(theta^2 lam^6)=0.50080, slope=6.0070
+    lam=0.02: max_adapt_KL=5.122056e-12 <= Thm35.2_UB=5.6642e-09, KL/(theta^2 lam^6)=0.50020, slope=6.0017
+    lam=0.01: max_adapt_KL=8.003659e-14 <= Thm35.2_UB=6.6467e-11, KL/(theta^2 lam^6)=0.50023, slope=5.9999
+  Pipelined non-adaptive [X,Y,X,Z,X] vs Bellman adaptive max (T=5, lam=0.02):
+    non-adaptive=2.5619673569e-08, adaptive_max=2.5619673569e-08, ratio=1.00000000
+
+==============================================================================
+MODULE 3: Hidden-Parity Feedback Counterexample & L^2 Repair (Theorem 35.3)
+==============================================================================
+  d=5, k=3, B={1,2,3,4}, A=B U {5}, C={5} (|C|=1 < k=3), theta = 1 - 2*lam, T = 4/lam:
+  (Unrestricted O(T*lam^4) fails; both counterexample and L^2 repair give Theta(T*lam^3)!)
+    lam=0.0500, T= 80: D_KL=3.77123e-03, KL/(T*lam^3)=0.3771 (const!), KL/(T*lam^4)=  7.54 (~1/lam!), E[x_t^2]/lam=0.519
+    lam=0.0250, T=160: D_KL=1.05388e-03, KL/(T*lam^3)=0.4216 (const!), KL/(T*lam^4)= 16.86 (~1/lam!), E[x_t^2]/lam=0.524
+    lam=0.0125, T=320: D_KL=2.79339e-04, KL/(T*lam^3)=0.4469 (const!), KL/(T*lam^4)= 35.76 (~1/lam!), E[x_t^2]/lam=0.517
+
+==============================================================================
+MODULE 4: Single Unclocked Poisson Observer vs Two Clocks (Theorem 35.4)
+==============================================================================
+4A. Constructive 1-Bit-Per-Tick Unclocked Poisson Tomography (ZERO timestamps!):
+    Hallway s1!=s2 Q_3 (8x8, s=10.0): max|M_rec - M_s|=1.94e-16, max|Q_rec - Q|=1.07e-14
+    Hallway 4-state Artwork (4x4, s=1.0): max|Q_rec - Q_art|=1.33e-15
+
+4B. Admissible 4-State Cycle Comparison (Delta_1=1.0, a = 2*pi*K, harmonics omega_k = 2*pi*k, 1<=k<=K):
+    K= 1 (a=  6.28): 2Clk(phi^-1)=3.837e-02, 2Clk(1/sqrt5)=1.188e-01 | Pois(s=1)=6.791e-02, Pois(s=a)=2.000e-01 (worst k=1)
+    K= 3 (a= 18.85): 2Clk(phi^-1)=7.718e-06, 2Clk(1/sqrt5)=1.421e-04 | Pois(s=1)=1.449e-02, Pois(s=a)=8.108e-02 (worst k=1)
+    K=10 (a= 62.83): 2Clk(phi^-1)=4.758e-18, 2Clk(1/sqrt5)=9.794e-14 | Pois(s=1)=1.527e-03, Pois(s=a)=2.494e-02 (worst k=1)
+    K=30 (a=188.50): 2Clk(phi^-1)=3.405e-52, 2Clk(1/sqrt5)=3.839e-38 | Pois(s=1)=1.748e-04, Pois(s=a)=8.331e-03 (worst k=1)
+
+==============================================================================
+MODULE 5: Deterministic vs Poisson Witness-Proxy Ratio (Theorem 35.5)
+==============================================================================
+5A. Exact Resolvent on Rank-1 Reset (d=3, m=4, s=s*=7r=84.0):
+    max|M_s - M_formula| = 2.22e-16
+    E_{M_s}[X_0 Z_1 Y_2 X_3] = 0.0669921875 (exact 0.0669921875, err=1.67e-16)
+
+5B. Exact Peak Witness-Proxy Ratio rho_m = J_P^* / J_D^* (always in (1 - 1/m, 1)):
+    m= 2: rho_m=0.57338757 (formula_err=0.0e+00), 1-3/(4m)-17/(96m^2)=0.58072917
+    m= 3: rho_m=0.72827767 (formula_err=3.3e-16), 1-3/(4m)-17/(96m^2)=0.73032407
+    m= 4: rho_m=0.80059360 (formula_err=0.0e+00), 1-3/(4m)-17/(96m^2)=0.80143229
+    m= 5: rho_m=0.84249446 (formula_err=2.2e-16), 1-3/(4m)-17/(96m^2)=0.84291667
+    m= 6: rho_m=0.86983938 (formula_err=4.4e-16), 1-3/(4m)-17/(96m^2)=0.87008102
+    m=10: rho_m=0.92317810 (formula_err=7.8e-16), 1-3/(4m)-17/(96m^2)=0.92322917
+    m=20: rho_m=0.96205101 (formula_err=1.0e-15), 1-3/(4m)-17/(96m^2)=0.96205729
+
+ALL STUDY 35 VERIFICATION MODULES COMPLETED.
