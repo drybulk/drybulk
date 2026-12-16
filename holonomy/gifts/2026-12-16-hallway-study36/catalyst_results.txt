@@ -1,0 +1,21 @@
+Fixed-target Walsh witnesses: 772 ordered A,B pairs, max error=4.34e-19
+fast rho=0.00 lambda=0.0100: histories=9330 maxB/lambda=1.01000, maxPredDiff/lambda^2=0.00490, maxCdiff/lambda^2=0.00000, adaptive_KL/(T lambda^4)=0.00001 iid_scale=0.09606
+fast rho=0.00 lambda=0.0050: histories=9330 maxB/lambda=1.00500, maxPredDiff/lambda^2=0.00248, maxCdiff/lambda^2=0.00000, adaptive_KL/(T lambda^4)=0.00000 iid_scale=0.09854
+fast rho=0.20 lambda=0.0100: histories=9330 maxB/lambda=1.44218, maxPredDiff/lambda^2=0.10193, maxCdiff/lambda^2=0.02375, adaptive_KL/(T lambda^4)=0.00370 iid_scale=37.03302
+fast rho=0.20 lambda=0.0050: histories=9330 maxB/lambda=1.44115, maxPredDiff/lambda^2=0.10098, maxCdiff/lambda^2=0.02388, adaptive_KL/(T lambda^4)=0.00385 iid_scale=153.83715
+fast rho=0.60 lambda=0.0100: histories=9330 maxB/lambda=2.53690, maxPredDiff/lambda^2=0.29599, maxCdiff/lambda^2=0.28505, adaptive_KL/(T lambda^4)=0.03323 iid_scale=332.29840
+fast rho=0.60 lambda=0.0050: histories=9330 maxB/lambda=2.54862, maxPredDiff/lambda^2=0.29800, maxCdiff/lambda^2=0.28654, adaptive_KL/(T lambda^4)=0.03459 iid_scale=1383.51024
+fast rho=0.90 lambda=0.0010: histories=9330 maxB/lambda=3.60505, maxPredDiff/lambda^2=0.44915, maxCdiff/lambda^2=0.76873, adaptive_KL/(T lambda^4)=0.08037 iid_scale=80365.25603
+fast rho=0.90 lambda=0.0005: histories=9330 maxB/lambda=3.60753, maxPredDiff/lambda^2=0.44958, maxCdiff/lambda^2=0.76911, adaptive_KL/(T lambda^4)=0.08072 iid_scale=322883.74970
+5-tick witness rho=0.0: difference=0, predicted=0
+5-tick witness rho=0.1: difference=3.84e-06, predicted=3.84e-06
+5-tick witness rho=0.2: difference=1.536e-05, predicted=1.536e-05
+5-tick witness rho=0.5: difference=9.6e-05, predicted=9.6e-05
+5-tick witness rho=0.9: difference=0.00031104, predicted=0.00031104
+iid 5-tick witness lambda=0.040: difference=5.888e-05, predicted=5.888e-05
+iid 5-tick witness lambda=0.020: difference=7.68e-06, predicted=7.68e-06
+iid 5-tick witness lambda=0.010: difference=9.8e-07, predicted=9.8e-07
+iid 5-tick witness lambda=0.005: difference=1.2375e-07, predicted=1.2375e-07
+slow rho=0.990000 lambda=0.010000, n=4: E1 F=0.00055026, E0 F=0
+slow rho=0.995000 lambda=0.005000, n=8: E1 F=0.00064024, E0 F=0
+slow rho=0.997500 lambda=0.002500, n=16: E1 F=0.00068503, E0 F=0
