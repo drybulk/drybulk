@@ -1,0 +1,13 @@
+lambda=1/16 rho=    0  XY words=3279  all words=21844  TV4=0  TV5=0  exact PASS
+lambda=1/16 rho= 1/10  XY words=3279  all words=    0  TV4=0  TV5=1.538085938e-05  exact PASS
+lambda=1/16 rho= 1/16  XY words=3279  all words=    0  TV4=0  TV5=6.258487701e-06  exact PASS
+lambda=1/16 rho=  1/2  XY words=3279  all words=    0  TV4=0  TV5=0.0002136230469  exact PASS
+lambda=1/16 rho= 9/10  XY words=3279  all words=    0  TV4=0  TV5=0.0001384277344  exact PASS
+lambda=1/16 rho=    1  XY words=3279  all words=21844  TV4=0  TV5=0  exact PASS
+lambda=1/64 rho=    0  XY words=3279  all words=21844  TV4=0  TV5=0  exact PASS
+lambda=1/64 rho= 1/10  XY words=3279  all words=    0  TV4=0  TV5=1.064300537e-06  exact PASS
+lambda=1/64 rho= 1/64  XY words=3279  all words=    0  TV4=0  TV5=2.841989044e-08  exact PASS
+lambda=1/64 rho=  1/2  XY words=3279  all words=    0  TV4=0  TV5=1.47819519e-05  exact PASS
+lambda=1/64 rho= 9/10  XY words=3279  all words=    0  TV4=0  TV5=9.578704834e-06  exact PASS
+lambda=1/64 rho=    1  XY words=3279  all words=21844  TV4=0  TV5=0  exact PASS
+All checks passed; finite enumeration illustrates, not replaces, the proof.
