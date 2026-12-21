@@ -1,0 +1,67 @@
+==============================================================================
+MODULE 1: Palindromic Reflection Positivity Obstruction (Theorem 37.1)
+==============================================================================
+1A. Exact Rational Check of E_P[X_0 Y_1 (1 - C_2) Y_3 X_4] = lam^2(1-3*lam)(rho(1-2*lam)-lam):
+    lam=1/10, rho=0 (iid): E[XYYX]=   1/10000, E[XYCYX]=    1/1250, E[XYYX|C2=-1]=    -7/10000 (VIOLATES REV!)
+    lam=1/10, rho=crit/2 : E[XYYX]=    1/2000, E[XYCYX]=  17/20000, E[XYYX|C2=-1]=    -7/20000 (VIOLATES REV!)
+    lam=1/10, rho=crit   : E[XYYX]=   9/10000, E[XYCYX]=   9/10000, E[XYYX|C2=-1]=           0 (OK)
+    lam=1/10, rho=1/2    : E[XYYX]=  33/10000, E[XYCYX]=    3/2500, E[XYYX|C2=-1]=    21/10000 (OK)
+    lam= 1/5, rho=0 (iid): E[XYYX]=     1/625, E[XYCYX]=     3/625, E[XYYX|C2=-1]=      -2/625 (VIOLATES REV!)
+    lam= 1/5, rho=crit/2 : E[XYYX]=     1/250, E[XYCYX]=    7/1250, E[XYYX|C2=-1]=      -1/625 (VIOLATES REV!)
+    lam= 1/5, rho=crit   : E[XYYX]=     4/625, E[XYCYX]=     4/625, E[XYYX|C2=-1]=           0 (OK)
+    lam= 1/5, rho=1/2    : E[XYYX]=   11/1250, E[XYCYX]=    9/1250, E[XYYX|C2=-1]=       1/625 (OK)
+    lam= 1/4, rho=0 (iid): E[XYYX]=     1/256, E[XYCYX]=     1/128, E[XYYX|C2=-1]=      -1/256 (VIOLATES REV!)
+    lam= 1/4, rho=crit/2 : E[XYYX]=     1/128, E[XYCYX]=     5/512, E[XYYX|C2=-1]=      -1/512 (VIOLATES REV!)
+    lam= 1/4, rho=crit   : E[XYYX]=     3/256, E[XYCYX]=     3/256, E[XYYX|C2=-1]=           0 (OK)
+    lam= 1/4, rho=1/2    : E[XYYX]=     3/256, E[XYCYX]=     3/256, E[XYYX|C2=-1]=           0 (OK)
+
+1B. Exact Symmetrization P_rev = (P_iid + P_iid^T)/2 at lam=1/5 (rho=0):
+    5-tick E[XYCXY]:  P_iid=3/625, P_rev=3/625 (IDENTICAL on |D|<=1!)
+    6-tick E[XYCCXY]: P_iid=9/3125, P_rev=27/12500 (ratio = 3/4 != 1)
+    Palindromic E[XYYX|C2=-1] under P_rev = 1/2500 > 0 (satisfies reflection positivity!)
+
+==============================================================================
+MODULE 2: Global Arrow-of-Time Sample-Complexity Phase Diagram (Theorem 37.2)
+==============================================================================
+2A. Exact T=6 Bellman Adaptive Max vs 6-Tick Jump-Trap [X,Y,C,C,X,Y] vs Asymptotic Formula:
+    Formula: KL_6 ~ (1 - rho) * rho^2 * theta^2 * lam^4 * (1 - lam)^2 * (1 - 3*lam)^2
+    lam=0.04, rho=0.010: Bellman6=1.5309e-10, Trap=1.5309e-10 (gap=1.53e-08), Asymp=1.5309e-10 (err=3.92e-07), EndBrack=2.1260e-14
+    lam=0.04, rho=0.500: Bellman6=1.9330e-07, Trap=1.9330e-07 (gap=2.07e-10), Asymp=1.9330e-07 (err=1.36e-07), EndBrack=3.4948e-08
+    lam=0.04, rho=0.990: Bellman6=1.5156e-08, Trap=1.5156e-08 (gap=1.96e-08), Asymp=1.5156e-08 (err=5.06e-07), EndBrack=4.2469e-09
+    lam=0.04, rho=0.995: Bellman6=7.6549e-09, Trap=7.6549e-09 (gap=6.76e-09), Asymp=7.6549e-09 (err=5.21e-07), EndBrack=2.1451e-09
+    lam=0.02, rho=0.010: Bellman6=1.2388e-11, Trap=1.2388e-11 (gap=8.88e-07), Asymp=1.2388e-11 (err=2.69e-06), EndBrack=1.3878e-15
+    lam=0.02, rho=0.990: Bellman6=1.2264e-09, Trap=1.2264e-09 (gap=8.50e-08), Asymp=1.2264e-09 (err=4.28e-09), EndBrack=2.8901e-10
+
+2B. Slow-Catalyst Streaming Interleaved Jump-Hunting [X,Y,C,C] (eps = 1 - rho = 0.0005):
+    (Localizes every flip to 1 tick -> per-tick KL = Theta(eps * lam^2), beating eps * lam^4!)
+    lam=0.080, n_wing= 3: KL/jump=5.8675e-05 (KL_jump/lam^2=0.00917), KL/tick=3.6672e-09, KL_tick/(eps*lam^2)=0.00115, KL_tick/(eps*lam^4)=0.18
+    lam=0.040, n_wing= 6: KL/jump=1.5078e-05 (KL_jump/lam^2=0.00942), KL/tick=9.4240e-10, KL_tick/(eps*lam^2)=0.00118, KL_tick/(eps*lam^4)=0.74
+    lam=0.020, n_wing=12: KL/jump=3.3414e-06 (KL_jump/lam^2=0.00835), KL/tick=2.0884e-10, KL_tick/(eps*lam^2)=0.00104, KL_tick/(eps*lam^4)=2.61
+    lam=0.010, n_wing=25: KL/jump=9.0620e-07 (KL_jump/lam^2=0.00906), KL/tick=5.6638e-11, KL_tick/(eps*lam^2)=0.00113, KL_tick/(eps*lam^4)=11.33
+
+==============================================================================
+MODULE 3: Sharp Universal Trace Constant c_* = 1 & Erlang-4 (Theorem 37.3)
+==============================================================================
+3A. Triangle-free (bipartite) non-normal CTMCs (200 trials, N=4,6,8):
+    Uniform 4-cycle ratio = 1.00000000 (EXACT 1.0), max|tr(W B^2)| = 0.00e+00, min ratio = 1.02318574 >= 1.0
+3B. General skew-A (A*u=0, WITH triangles, 300 trials, N=4..8): violations below 1.0 = 0/300, min observed = 1.140624
+
+==============================================================================
+MODULE 4: Base-Rate Crushing, Residual-Lift Trilemma & Study 06 Repairs (Theorem 37.4)
+==============================================================================
+4A. Arche 009-madang Base-Rate Crushing on Unmodified Study 06 HolonLearner:
+    Learned: c_h <- p_h (p_exc=0.003876), RES(c_h,p_h) <- AND(a_use,reach) (s=0.555554)
+    Study 06 Naive infer():   relief=0.004840 (formula=0.004840, CRUSHED!), normal=0.000000
+    PMI Marginal Lift:        relief=0.569436, normal=0.000000 (ZERO false alarms)
+    Local-Base Lift:          relief=0.555554, normal=0.000000
+
+4B. 3-Layer Small-Berry Residual Tower (True relief: Normal=0.0005, Big=0.950, Small=0.100):
+    Normal (z1=0,z2=0)       (true=0.0005): Naive=0.0000 (Z=0.9923) | LocalTele=0.0013 (Z=1.0000) | NormPMI=0.0003 (Z=1.0000)
+    Big berry (z1=1,z2=0)    (true=0.9500): Naive=0.8994 (Z=0.0044) | LocalTele=0.9987 (Z=1.0000) | NormPMI=0.8301 (Z=1.0000)
+    Small berry (z1=1,z2=1)  (true=0.1000): Naive=0.0010 (Z=0.3038) | LocalTele=0.0806 (Z=1.0000) | NormPMI=0.0006 (Z=1.0000)
+
+4C. SEAM probe06.py Isolated-Variable AND Fix:
+    Study 06 original: P(AND(a,b)=1 | a=0) = 0.5000 (BUG!)
+    Exact isolated marginalization: P(AND(a,b)=1 | a=0) = 0.0000, P(AND(a,b)=1 | a=1) = 0.5000 (FIXED!)
+
+ALL STUDY 37 VERIFICATION MODULES PASSED.
