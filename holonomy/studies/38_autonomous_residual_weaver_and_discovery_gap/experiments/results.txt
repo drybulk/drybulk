@@ -1,0 +1,57 @@
+==============================================================================
+MODULE 1: THEOREM 38.1 (EXACT RESIDUAL-TOWER LAWS) & STUDY 37.2 ERRATA
+==============================================================================
+  [EXACT PASS] lam=0.50, th=0.45, rho=0.60 | Cov(|I|=1)=0.06250, Cov(|I|=2)=0.07725, Cov(k=2)=0.25000 | L2_in=0.09000, L2_bef=0.04050, L2_aft=0.02430, Cov(disjoint)=0
+  [EXACT PASS] lam=0.30, th=0.65, rho=0.90 | Cov(|I|=1)=0.01890, Cov(|I|=2)=0.04159, Cov(k=2)=0.21000 | L2_in=0.03334, L2_bef=0.04738, L2_aft=0.04265, Cov(disjoint)=0
+  [EXACT PASS] lam=0.50, th=0.45, rho=0.00 | Cov(|I|=1)=0.06250, Cov(|I|=2)=0.04688, Cov(k=2)=0.25000 | L2_in=0.05625, L2_bef=0.00000, L2_aft=0.00000, Cov(disjoint)=0
+
+  [Study 37.2 Erratum #1] lam=0.30, th=0.40, rho=0.50: KL(CXYXYC)=2.124117e-05 vs KL(XYCCXY)=7.939080e-07 (ratio=26.76x; XYCCXY is small-lam optimal only, crushed by q(-1)^2=(1-3lam)^2)
+  [Study 37.2 Erratum #2] Unconditioned continuous-stream KL (T=400, eps=0.01, 200 MC trajectories):
+    [C,X,Y]   : KL_tick/(eps*lam^2) at lam=(0.10,0.15,0.20) = [0.00194, 0.00184, 0.00160] (stable Omega(eps*lam^2)!)
+    [X,Y,C,C] : KL_tick/(eps*lam^2) at lam=(0.10,0.15,0.20) = [0.00202, 0.00152, 0.00104] (stable Omega(eps*lam^2)!)
+
+==============================================================================
+MODULE 2: EXPERIMENT 38.2 — THE DUAL EPISTEMIC SENSING DILEMMA (10 SEEDS)
+==============================================================================
+
+  [World: lam=0.5, theta=0.45, rho=0.0, N=50000, 10 seeds, 100% role-blind]
+  Policy    |    L1   (med) |    L2   (med) | FP_p FP_d | C_frac |   G_ov  G_in G_bef  z_arr
+  --------------------------------------------------------------------------------------
+  passive   |  4/10   23250 |  0/10     N/A |  0/10  0/10 |  0.334 |   10.4   0.4   0.8  +0.30
+  maxent    |  0/10     N/A |  0/10     N/A |  0/10  0/10 |  0.674 |    3.5   0.0   0.0  +0.00
+  evoi      | 10/10    7500 |  0/10     N/A |  0/10  0/10 |  0.060 |  136.4   4.5   0.9  -0.06
+  rc_evoi   | 10/10    7500 | 10/10   21500 |  0/10  0/10 |  0.154 |   92.4  19.0   0.5  -0.07
+  -> Live Online Payoff (RC-NormEVOI, 10/10 active seeds, avg 637 overlap tests): LogLoss 0.9878 -> 0.9864 (d=-0.0014 bits), Brier 0.2458 -> 0.2453, Acc 56.56% -> 56.11% (-0.45%p)
+
+  [World: lam=0.5, theta=0.45, rho=0.6, N=50000, 10 seeds, 100% role-blind]
+  Policy    |    L1   (med) |    L2   (med) | FP_p FP_d | C_frac |   G_ov  G_in G_bef  z_arr
+  --------------------------------------------------------------------------------------
+  passive   |  0/10     N/A |  0/10     N/A |  0/10  0/10 |  0.334 |    7.2   0.0   0.0  +0.00
+  maxent    | 10/10   12750 | 10/10   24000 |  0/10  0/10 |  0.304 |   48.7  68.4   7.6  +0.54
+  evoi      | 10/10   17500 | 10/10   27000 |  0/10  0/10 |  0.334 |   45.0  60.0   7.2  +0.63
+  rc_evoi   | 10/10   17500 | 10/10   27000 |  0/10  0/10 |  0.334 |   45.0  60.0   7.2  +0.63
+  -> Live Online Payoff (RC-NormEVOI, 10/10 active seeds, avg 4950 overlap tests): LogLoss 0.9881 -> 0.9790 (d=-0.0092 bits), Brier 0.2459 -> 0.2428, Acc 56.41% -> 57.39% (+0.98%p)
+
+==============================================================================
+MODULE 3: EXPERIMENT 38.3 — IGNITION CLIFF & BRIEF-k=2 TEMPLATE TRANSFER (10 SEEDS)
+==============================================================================
+  Pre-world (k=2, N=4500, lam=0.40, theta=0.00 [NO catalyst!]): autonomously acquired structural pair template (0,1) in 10/10 seeds.
+  Target k=1 world (lam=0.3, theta=0.65, rho=0.9, N=60000, 10 seeds):
+    Cold blind k=1        : L1= 4/10, L2= 0/10, FP_pair= 0/10 | G_ov= 14.7, G_bef=  3.3, G_aft=  1.9, z_arr=+0.21
+    k=2 Template Transfer : L1=10/10, L2= 9/10, FP_pair= 0/10 | G_ov= 14.1, G_bef= 20.4, G_aft= 11.8, z_arr=+0.76
+  -> Transferred Observer Online Payoff (9/10 seeds): LogLoss 0.9938 -> 0.9937 (d=-0.0001 bits), Acc 54.39% -> 54.30% (-0.10%p)
+
+==============================================================================
+MODULE 4: EXPERIMENT 38.4 — LIVE 3-REGIME SMALL-BERRY TEMPORAL-TRACE WORLD (10 SEEDS)
+==============================================================================
+  Learner                  |  Normal |   Big-Berry Relief |  Small-Berry (2nd-Ord)
+  -------------------------------------------------------------------------------
+  Study 06 Orig (unmod)    |  100.0% |   0.0% (P0=0.0132) | 100.0% (P1=0.9868)
+  Residual-Lift (Static)   |  100.0% |  50.0% (P0=0.4956) |  50.0% (P1=0.5044)
+  Residual-Lift (+Trace)   |  100.0% | 100.0% (P0=0.9995) | 100.0% (P1=0.9990)
+  Autonomous towers discovered by Residual-Lift (+Trace):
+    10/10 seeds: p_h -> AND(reach,a_use) -> prev_cue
+
+==============================================================================
+ALL STUDY 38 MODULES PASSED VERIFICATION IN 65.83s
+==============================================================================
