@@ -6,6 +6,9 @@
 - **검증 코드 및 출력**: [experiments/study_02_experiments.py](experiments/study_02_experiments.py) · [experiments/results.txt](experiments/results.txt) (순수 Python 3.12, 외부 의존성 없음)
 - **이전 연구**: [Study 01: 사면체(3-Simplex)와 $n$-Simplex 추론 구조의 비판적 해부](../01_tetrahedron_nsimplex/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 §2.3 순서 의존성 결과는 유한 단계 절단 시 중간 출력 차이에 한정됩니다(단조 폐포 고정점에서는 합류, Study 03 §1.1). [정오 색인](../../ERRATA.md)의 `B02-01`을 참조하십시오.
+
 ---
 
 ## 0. 추가 열람 기록 및 검증 상태 (Provenance)
@@ -98,6 +101,9 @@ $\Delta^3$ 위에서 두 부품이 **동일한 생성 간선 $c_1 = c_2$를 공�
    - `Abd -> Ind` ($E_{\text{init}}=\{01, 03, 23\} \to 02 \to 12 \Rightarrow 13$)
    - `Ind -> Abd` ($E_{\text{init}}=\{01, 03, 23\} \to 13 \to 12 \Rightarrow 02$)
    - 특히 뒤의 둘은 **똑같은 3개 초기 전제 $\{C\to A, C\to O, B\to O\}$**에서 출발해, 어느 비연역 부품을 먼저 발화시키느냐에 따라 서로 다른 최종 연역($A\to O$ vs. $C\to B$)에 도달하는 순차 비가환성을 보인다.
+
+> **[정오의 날 정정 · `B02-01` (Study 03 §1.1)]** 이 순서 차이는 유한 단계에서 절단했을 때의 중간 출력 차이다. 단조 추가 폐포에서 공정한 규칙 발화로 고정점까지 진행하면 순서 독립적인 최소 고정점에 합류한다. 고정점에서도 남는 순서 의존성으로 일반화하지 않는다.
+
 
 ### 2.4. 정리 C ($n$-Simplex 이차 시너지 정리, Quadratic Synergy Theorem)
 

@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_07_experiments.py](experiments/study_07_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md) · [Study 04](../04_autonomous_meta_ascent/01_report.md) · [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) · [Study 06](../06_unified_lifelong_holon/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 §2C BP "영구 진동" 주장은 침묵 오수렴으로 반증되었고(`A07-01`), §4B 연속 곱 절벽은 평균-상대 Type I 절벽으로 범위가 축소되었습니다(`B07-01`, Study 08). [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -73,6 +76,9 @@ Study 06의 정확한 사후추론 `infer(obs)`는 미관측 변수 수에 대�
    Study 01–03에서 발견한 기약적 좌절 $\mathbb{Z}_2$ 순환($a=b$ 95%, $b=c$ 95%, $c\neq a$ 95%) 위에서 국소 BP를 돌렸다.
    - 대칭 좌절 순환에서 감쇠 BP는 **`P(a)=P(b)=P(c)=0.500`**의 무정보 고정점으로 붕괴했다.
    - 약한 외부 편향($P(a=1)=0.55$)을 준 좌절 순환에서 비감쇠 BP는 40회 반복 후에도 **`max_msg_diff = 0.0101`로 영구 진동하며 수렴에 실패**했고, 정확한 주변 확률(`0.550`)과 어긋난 `0.494`(오차 `0.056`)를 출력했다.
+
+> **[정오의 날 정정 · `A07-01` (Study 08 §2)]** 이 사례는 영구 진동이 아니라 500회 반복에서 잘못된 주변확률(`0.5031`, 편향 `0.80`에서 `0.5229`)로 수렴하는 **침묵 오수렴**이다. 40회 측정값은 보존하되 비수렴 단정은 철회한다.
+
    - **구조적 결론**: 국소 메시지 전달은 **국소적 성근 결합(sparse/modular hierarchy) + 메타-중복 제거된 순환**에서는 $10^{18}$ 상태 공간까지 완벽히 확장되지만, **전역 기약 홀로노미가 걸린 좌절 순환**에서는 원리적으로 막히며 Study 01–04의 전역 코호몰로지 진단(또는 국소 분할/가지치기)이 필요하다.
 
 ---
@@ -106,6 +112,9 @@ Study 06의 정확한 사후추론 `infer(obs)`는 미관측 변수 수에 대�
    $x_i \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0,1)$에서 모든 1차 선형항과 2차 합/곱항의 공분산은 이론상 정확히 0이다(이진 4-변수 패리티의 정확한 연속 아날로그).
    - 순진 연속 학습기(모든 1차·2차 후보 탐색): 테스트 **$R^2 = -0.0165$ (완전 차단)**.
    - 이전 세계에서 `MUL(x0,x1)`, `MUL(x2,x3)`를 획득한 경험 연속 학습기: 테스트 **$R^2 = 1.0000$ (완전 돌파)**.
+
+> **[정오의 날 정정 · `B07-01` (Study 08 §1)]** $Y=ABCD$는 평균·저차 공분산 학습기에 국한된 Type I 절벽이다. $\operatorname{Var}(Y\mid A,B)=(AB)^2$이므로 잔차 에너지·분포 학습기는 사전 경험 없이도 `R^2=1.0000`으로 돌파한다.
+
 3. **이진 세계와 연속 세계의 근본적 차이 — 기울기 추정 오차의 승법적 누적 (Module 4C)**:
    이진 세계에서 규칙 `x0 -> x1`의 잔차 $x_0 \oplus x_1$은 표본이 조금만 넘어도 정확히(오차 0) 고정되지만, 연속 세계에서는 유한 표본 기울기 오차 $\delta w \sim O(N^{-1/2})$가 객체화된 잔차 $\hat{r}_k = r_k - \delta w_k x_{2k-2}$에 섞여 들어가 상위 곱셈 $\hat{r}_1 \hat{r}_2$에서 분산이 누적된다(20회 평균):
 

@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_04_experiments.py](experiments/study_04_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 `200/200` 온라인 분리 성적에서 새 분리 면의 일관 값 `0`은 연구자가 모형에 제공한 조건임을 재강조합니다. [정오 색인](../../ERRATA.md)의 `B04-01`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -81,6 +84,9 @@ Study 03의 세 가지 구현 결함을 동시에 교정하기 위해, 경계가
 | `E4a_dense_noise` | 0 | 0 | 0 | 0 | **40** | 0 | **100.0%** | `rollback=40/40`, `new_verts=+0.00`, `rem=100.0%` |
 | `E4b_cohomological` | **40** | 0 | 0 | 0 | 0 | **40** | **100.0%** | `rollback=0/40`, `new_verts=+0.00`, `rem=100.0%` |
 | **합계** | — | — | — | — | — | — | **200/200 (100.0%)** | 5-원인 완전 온라인 분리 |
+
+> **[정오의 날 정정 · `B04-01`]** 이 모형은 원시 시계열로부터 새 면 값을 자율 추론하지 않는다. `200/200`은 연구자가 정한 코체인 모형·채널·예산 및 새 면의 일관 값 `0` 설정 아래의 결과다.
+
 
 ---
 

@@ -6,6 +6,9 @@
 - **검증 코드 및 출력**: [experiments/tetrahedron_experiments.py](experiments/tetrahedron_experiments.py) · [experiments/results.txt](experiments/results.txt) (순수 Python 3.12, 외부 의존성 없음)
 - **연구자별 전달용 요약**: [memos/notes_for_researchers.md](memos/notes_for_researchers.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 정리 4(기약적 $n$-simplex 장벽)는 유지되며, §4.2의 가설 H1 원안은 후속 연구(Study 02 §4)에서 반증·수정되었습니다. [정오 색인](../../ERRATA.md)의 `A01-01`, `C01-01` 및 [`3d6dea3` 원본](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/01_tetrahedron_nsimplex/01_report.md)을 참조하십시오.
+
 ---
 
 ## 0. 열람 기록 및 검증 상태 (Provenance)
@@ -232,6 +235,9 @@ $$\sum_{i \in F_j} x_i \equiv b_j \pmod n \qquad (b_0 = \dots = b_{n-1} = 0,\; b
 > 학습자의 국소 규칙들이 모든 하위 면($(n-1)$-face 이하)에서는 모순이 없는데 닫힌 경계 $\partial\Delta^n$에서 비자명한 장벽(비가환 잔차 $\Delta_{\text{hol}} > 0$ 또는 빈 $n$-simplex 코호몰로지 장벽)을 형성할 때, 그 장벽의 최소 지지(minimal inconsistent boundary)가 바로 **"새로운 숨은 변수 또는 새 결합 단위를 발명해야 하는 정확한 위상적 자리"**이다.
 
 이 가설은 아직 검증하지 않았다. Syllogon 실험 30(함께 틀리는 순간들), Syllogon 실험 48(비틀린 세계에서의 가환 사각형 결함), 그리고 Seam 실험 020(국소 이름 교환의 전역 비양립성)에 실제 장벽 탐지기를 적용해 보면 구체적으로 시험할 수 있다.
+
+> **[정오의 날 정정 · `A01-01` (Study 02 §4)]** 아래 H1 원안은 정적 장애 지지가 수리 연산을 유일하게 정하지 못한다는 네 세계(E1–E4) 반례로 반증되었다(무조건 승격 `100/400` 대 동적 진단 `400/400`). 수정 H1'은 장벽 탐지와 동적 원인 진단을 분리한다. 정리 4의 구성적 장애 자체는 철회하지 않는다. ([`ERRATA.md`](../../ERRATA.md))
+
 
 ---
 

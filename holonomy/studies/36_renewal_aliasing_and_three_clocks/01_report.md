@@ -6,6 +6,9 @@
 **Verification Output**: [`experiments/results.txt`](experiments/results.txt)  
 **Initial Notes**: [`00_initial_thoughts.md`](00_initial_thoughts.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 정리 36.1(`36-A1`–`A3`), 36.2(`36-A4`), 36.3(`36-A5`, `36-A6`, `36-B1`), 36.4 마당 진단(`36-A7`, `36-A8`)에 대한 확정 정정(Studies 37 §1, 39 §1)이 있습니다. [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## Executive Summary
@@ -73,6 +76,9 @@ $$\operatorname{tr}(S B^2) \ge \frac{2}{3}\operatorname{tr}(B^3).$$
    $$v^\top \bigl(S - (D - W)\bigr)v = \frac{1}{2}\sum_{i \ne j}\bigl((-S_{ij}) - W_{ij}\bigr)u_i u_j \left(\frac{v_i}{u_i} - \frac{v_j}{u_j}\right)^2 \ge 0,$$
    so $S \succeq D - W \succeq 0$ and hence $\operatorname{tr}(S B^2) \ge \operatorname{tr}(D B^2) - \operatorname{tr}(W B^2)$.
 2. **Triangle sign bound**: For every unordered triple $\{i,j,k\}$ of distinct indices, let $a = A_{ij}, b = A_{jk}, c = A_{ki}$. Its contribution to $\operatorname{tr}(W B^2) = -\operatorname{tr}(W A^2)$ is $-2(|a|bc + |b|ca + |c|ab) \le 2|abc|$ (checked across all sign patterns of $(a,b,c)$: equality $+2|abc|$ holds iff exactly one of $a,b,c$ is negative; otherwise the sum is $-6|abc|$), whereas its contribution to $\operatorname{tr}(W^3)$ is $6|abc|$. Thus $\operatorname{tr}(W B^2) \le \frac{1}{3}\operatorname{tr}(W^3)$. Moreover, since $W_{ij} = |A_{ij}|$, the diagonals coincide identically: $(W^2)_{ii} = \sum_j A_{ij}^2 = (B^2)_{ii}$. Because $D - W \succeq 0$ and $W^2 \succeq 0$, $\operatorname{tr}(W^3) \le \operatorname{tr}(D W^2) = \operatorname{tr}(D B^2)$, giving
+
+> **[정오의 날 정정 · `36-A1` (Study 37 §1)]** 부호 항등식 $-2(|a|bc+|b|ca+|c|ab)=2|abc|$는 음수가 1개 또는 2개일 때 성립하며, 모두 같은 부호면 $-6|abc|$, $abc=0$이면 $0$이다($2/3$ 자취 장벽 결론 유지).
+
    $$\operatorname{tr}(S B^2) \ge \frac{2}{3}\operatorname{tr}(D B^2).$$
 3. **Weighted diagonal dominance**: For any $v \in \mathbb{C}^N$,
    $$v^*(D \pm iA)v = \frac{1}{2}\sum_{i \ne j} W_{ij} u_i u_j \left|\frac{v_i}{u_i} \pm i\,\operatorname{sgn}(A_{ij})\frac{v_j}{u_j}\right|^2 \ge 0,$$
@@ -100,6 +106,9 @@ Together with Section 2.2, this proves a strict separation: **Erlang-3 allows ge
   - If $\operatorname{Im}(z) \ge 0 \ge \operatorname{Im}(w)$ (not both $0$), then $\operatorname{Im}\Phi(z) < 0 < \operatorname{Im}\Phi(w)$ directly since $\operatorname{Im}\frac{s}{s+z} = -\frac{s\operatorname{Im}(z)}{|s+z|^2}$.
   - If both are real, $\Phi'(x) = -\int \frac{s}{(s+x)^2}\,d\mu(s) < 0$, so $\Phi$ is strictly decreasing.
   Hence $\Phi$ is **globally injective** on $\{\operatorname{Re}(z) \ge 0\}$ with $\Phi'(z) \ne 0$ everywhere on $\{\operatorname{Re}(z) \ge 0\}$ (exact holomorphic univalence!). By holomorphic functional calculus, **$M_\mu(Q_1) = M_\mu(Q_2) \implies Q_1 = Q_2$ for ALL finite-state CTMCs (including defective Jordan blocks)**.
+
+> **[정오의 날 정정 · `36-A2`, `36-A3`, `36-C1` (Study 37 §1)]** (1) L95의 고리 모드 인덱스는 $j=\lfloor N/4\rfloor$가 아니라 $j=\lceil N/4\rceil$($N=3$ 별도 처리). (2) $s\sim\mathrm{Unif}(0,1)$에서 $\Phi'(0)=\infty$이므로 닫힌 우반평면 전역 서술을 철회하고 반단순 영공간을 분리한다. (3) 일반 자취 상수 $c_*=1$은 $G\le 3H$까지 증명(Study 37.3, 38 §1), $G>3H$는 미해결.
+
   - **Verification (Module 1D)**: Evaluating the exact Erlang-9 aliased $Q_4$ under the 2-component hyperexponential clock $\frac{1}{2}\operatorname{Exp}(1) + \frac{1}{2}\operatorname{Exp}(4)$ breaks the alias completely: `max|M_hyp(Q_4) - M_hyp(Q_4)^T| = 0.122513 > 0`.
 
 | Clock Family | Generator Uniqueness | Time-Reversal Aliasing | Equilibrium Aliasing |
@@ -125,6 +134,9 @@ where $A, B \subseteq [d]$ are distinct non-empty subsets of sizes $a = |A|, b =
 $$(P_\varepsilon - \Pi)^n = \lambda^n (I - \Pi) + n\theta \lambda^{n-1} E,$$
 and in particular at $n = 2$,
 $$P_\varepsilon^2 = (1 - \lambda^2)\Pi + \lambda^2 I + 2\lambda\theta E.$$
+
+> **[정오의 날 정정 · `36-A4` (Study 37 §1)]** $E$ 정의에 이미 $\theta/N$이 포함되므로 중복 $\theta$를 제거해 $(P-\Pi)^n=\lambda^n(I-\Pi)+n\lambda^{n-1}E$, $P^2=(1-\lambda^2)\Pi+\lambda^2 I+2\lambda E$로 정정한다(겹친 $A,B$는 월시-마스크 경로 수 세기 보강).
+
 Since $|\chi_A(x)\chi_B(y)| = 1$ and $|\theta| \le 1-\lambda$, every off-diagonal entry satisfies
 $$(P_\varepsilon^2)_{xy} = \frac{1-\lambda^2 + 2\lambda\theta \chi_A(x)\chi_B(y)}{N} \ge \frac{1-\lambda^2 - 2\lambda(1-\lambda)}{N} = \frac{(1-\lambda)^2}{N},$$
 and on the diagonal $(P_\varepsilon^2)_{xx} \ge \frac{(1-\lambda)^2}{N} + \lambda^2 > \frac{(1-\lambda)^2}{N}$. Hence $P_\varepsilon^2 \ge \gamma \Pi$ with Doeblin minorization constant $\gamma = (1-\lambda)^2 \ge 1/4$ (for $\lambda \le 1/2$), yielding the **uniform** $L^2(\pi)$-contraction
@@ -190,6 +202,9 @@ Suppose instead that the catalyst mixes on $O(1)$ world ticks: $\lambda_c \le \l
   $$D_{\mathrm{KL}}(P_\varepsilon^\pi \| P_0^\pi) = \sum_{t=1}^T \mathbb{E}_\varepsilon\!\left[d_{\mathrm{KL}}\!\left(\mathbb{P}_\varepsilon(Y_t \mid \mathcal{F}_{t-1}) \,\|\, \mathbb{P}_0(Y_t \mid \mathcal{F}_{t-1})\right)\right] \le C'_{\lambda_0}\,T\lambda^4.$$
 - **Three-Clock Moral**: Unlimited internal ticks ($T_{\mathrm{int}} \to \infty$) **cannot** break a fast-world sensory bottleneck ($k=1, \lambda_c \le \lambda_0 < 1$); internal memory only amplifies external bandwidth when an internal state can stay phase-locked to a slow external regime ($1 - \lambda_c \le K\lambda$).
 
+> **[정오의 날 정정 · `36-A5`, `36-A6`, `36-B1` (Studies 37 §1, 39 §1)]** (1) L179–182의 분산 단독 KL 하한은 오류이며 양측 이차모멘트/헬링거 하한으로 교체(Study 37 §1). (2) L188의 $\|RJ\|_\infty\le\rho$는 오류(정확히 $1$)이며 회랑 짝수-틱 다리 증명이 $|\rho|\le\rho_0<1$에서 $O(T\lambda^4)$를 별도 확보(Study 39 §1). (3) $\lambda^{-3}$은 촉매 직접 판독·내부 기억이 필수가 아니며(교대/스킵 달성), $\theta=1-2\lambda$ 특수 가족 한정이다(일반 가족 $\Theta(\lambda^{-4})$, 중간 $\Theta_K(\delta\lambda^{-4})$, 극단 $\Theta(\lambda^{-2})$).
+
+
 ### 4.4 Verification (Module 3)
 | Regime & Policy ($k=1$) | $\lambda$ | $D_{\mathrm{KL}}$ | $D_{\mathrm{KL}}/(T\lambda^3)$ | $D_{\mathrm{KL}}/(T\lambda^4)$ | Scaling |
 |---|---|---|---|---|---|
@@ -231,6 +246,9 @@ Direct inspection of `holonomy.md` and Study 06's `infer()` (lines 485–489) un
    When scoring at test time (`obs = {p_*, a_*}`), **both `c_asleep` and `c_lit` are unobserved**. On every `a_use = 1` step, the true keep state `(c_asleep=0, c_lit=1)` and the hallucinated simultaneous-flip state `(c_asleep=1, c_lit=0)` satisfy **both** cycle laws with **identical weight (exact 1:1 tie)**!
 2. **Unnormalized downstream residual-factor partition bias (direct link to Study 07/10)**: Study 06's `infer()` multiplies raw CPTs $P(y \mid u)\cdot P(\mathrm{RES}(u,y) \mid z)$ across unobserved downstream touch variables (`c_front`, `c_side` and their coupled residuals `RES(..., c_front) <- c_side`, `RES(..., c_side) <- c_front`). Because this product is **not normalized** over $(c_{\mathrm{front}}, c_{\mathrm{side}})$, summing out unobserved children produces a state-dependent partition factor $Z(c_{\mathrm{asleep}}=1) / Z(c_{\mathrm{asleep}}=0) = 0.3503 / 0.2870 = \mathbf{1.22\times > 1}$ (favoring `c_asleep = 1`, where touch is deterministically `0` rather than noisy). That `1.22x` bias **breaks every 1:1 cycle tie toward hallucinated sleep**, pulling both `asleep` (`0.8425` vs `keep 0.9845`, **`-14.2%p`**) and `lit` (`0.8340` vs `keep 0.9740`, **`-14.0%p`**) strictly below `keep`!
 3. **Verified fix**: Enforce **causal-temporal predictor scoping** (allow only `PREV + ACT` as predictors for `CUR` targets — eliminating `CUR <-> CUR` cycles!) together with **DAG-normalized / MaxEnt-calibrated joint factors** (Study 10) so unobserved downstream children always sum to $Z(u) \equiv 1$. In Module 4B, this immediately restores `asleep = 0.9845` and `lit = 0.9740` (matching `keep`, with zero spurious flips).
+
+> **[정오의 날 정정 · `36-A7`, `36-A8` (Study 37 §1)]** (1) Study 06 실제 MDL 문턱은 고정 `0.05b`가 아니라 `0.005b+(log2 M+8)/N`이며 `100% DISCOVERED!`는 단일 균형 표본 출력이었다. (2) `lit=.811`(생애 C)과 `asleep=.880`(생애 B)은 서로 다른 생애이며 동시각 2-법칙 순환에 전체 실패를 귀속할 수 없다(합성 2-요인 예시로 한정).
+
 
 ### 5.4 Question 4 — How Holonomy Should Handle the 257th Signal in a Hearing Body
 Do **not** append the 257th signal ("no external sound, internal clock tick") as an ordinary data row to the sensory window — doing so merely pads the window with constant rows and worsens rare-event MDL starvation! Instead, treat the 257th signal directly as a **$T_{\mathrm{int}}$ consolidation & state-update tick** (Theorem 36.3):

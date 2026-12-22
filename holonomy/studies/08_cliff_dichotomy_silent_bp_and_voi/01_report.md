@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_08_experiments.py](experiments/study_08_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md) · [Study 04](../04_autonomous_meta_ascent/01_report.md) · [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) · [Study 06](../06_unified_lifelong_holon/01_report.md) · [Study 07](../07_meta_epistemics_scalability_and_continuous_worlds/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 Type II 절벽 불가시성은 지지 전체를 포함하지 않는 진부분 투영·차수 제한 수동 학습기에 한정됩니다. [정오 색인](../../ERRATA.md)의 `B08-01`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -49,6 +52,9 @@
 **이론적 결론**: "정보 절벽은 세계의 속성인가, 학습기의 속성인가?"에 대한 정확한 답은 **이분법**이다.
 - **Type I 절벽**은 학습기가 1차 모멘트(조건부 평균)에만 눈을 고정했기 때문에 생기는 **학습기 상대적 장벽**이며, 잔차 에너지(조건부 분산)를 객체화하는 순간 사전 경험 없이도 내부에서 스스로 녹아내린다.
 - **Type II 절벽**은 콤팩트 아벨군($\mathbb{Z}_2$의 $\oplus$, $\mathbb{R}/\mathbb{Z}$의 $+\bmod 1$)의 하르 측도(Haar measure) 이동 불변성 때문에 모든 진부분집합의 조건부 분포 자체가 균등분포로 잠기는 **세계 내재적 수동 장벽**이며, 어떤 수동적 분포 학습기도 넘을 수 없고 오직 **경험 이력(사전 청킹)** 또는 **$d \ge k-r$ 능동 개입(군 대칭 파괴)**만으로 돌파할 수 있다.
+
+> **[정오의 날 정정 · `B08-01` (신규 검산 채택)]** Type II 불가시성은 독립 Haar 입력에서 지지 전체를 포함하지 않는 진부분 투영을 통해 조사하는 학습기에 대한 결과다. 전체 입력의 동시 공동 관측·고차 분포 검정을 허용하는 모든 수동 학습기에 대한 불가능 정리로 해석하지 않는다.
+
 
 ---
 

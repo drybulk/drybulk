@@ -7,6 +7,9 @@
 - **Verified output**: [`experiments/results.txt`](experiments/results.txt)
 - **Trigger**: The Hallway Scholars' three independent discoveries on [Study 33](../33_borromean_arrow_of_time/01_report.md) (*PEREGRINUS MUNDI · XXXIV*), and the question: *"Can an observer who can never view two sensors simultaneously still uncover every hidden arrow of time by weaving single-sensor reads across time?"*
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 정리 34.5 평균률 $s_1=s_2$ 오류(`34-A1`, Study 35.1 수리), 반주기 행렬 분류(`34-A2`), Tier 3 예측분포 리셋(`34-A3`) 및 범위 축소(`34-B1`, `34-B2`)를 정정합니다. [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## Executive Summary
@@ -114,6 +117,9 @@ Let $S \subseteq \mathcal{X}_1 \times \dots \times \mathcal{X}_d$ be any finite 
    $$\pi_1^\top D_0 P_1 D_1 P_1 \cdots P_1 D_m \mathbf{1} = \pi_2^\top D_0 P_2 D_1 P_2 \cdots P_2 D_m \mathbf{1}$$
    for all $0 \le m \le 2N-1$ and all $D_0, \dots, D_m \in \mathcal{M}$, then **$P_1 = P_2$ and $\pi_1 = \pi_2$** (in particular, invertibility of $P_2$ and full support of $\pi_2$ follow automatically).
 2. **(Zero Sequential Stealth for Invertible Chains & CTMCs)** An invertible full-support Markov chain $(P, \pi)$ on $S$ is 1-coordinate-per-tick time-reversible ($P$ and $P^\dagger$ induce the same alternating 1-coordinate laws) **if and only if $P = P^\dagger$** ($\Sigma(P)=0$). In particular, for any CTMC $Q$ and any fixed sampling interval $\Delta > 0$ (no rapid scanning!), $e^{\Delta Q}$ is invertible, so a 1-bit-per-tick observer detects non-reversibility whenever $e^{\Delta Q} \ne (e^{\Delta Q})^\dagger$.
+
+> **[정오의 날 정정 · `34-B2` (Study 35 L39)]** 정리 34.2의 exact tomography는 알려진 product-embedded 상태공간과 정확한 경로법칙을 전제한다($\det P_1\ne 0$은 정칙성이지 상세 균형이 아니며, 유한 표본 균일 안정성 보장이 아님).
+
 3. **(Exact Minimal-Word & Affinity Breach Laws on All Study 33 Families)** On $\{0,1\}^d$:
    - *Rank-1 Reset Stealth* $Q_{r,\eta} = Q_0 + \eta r \chi_A \chi_B^\top$ ($A \ne B$, $A, B \ne \emptyset$): the minimal alternating 1-bit word length that deviates from $Q_0$ is exactly **$|A| + |B|$** (for $A=\{1,2,3\}, B=\{1\}$, minimal length is $4$ and $\mathbb{E}_Q[X_0 Z_a Y_{a+b} X_{a+b+c}] = 8\eta r c e^{-r(a+b+c)}$, reversing to $c \leftrightarrow a$; for $A=\{1,2,3\}, B=\{1,2\}$, all 81 4-point discrepancies vanish and the minimal length is $5$). Moreover, at fixed $r$ as $\eta \to (1/2^d)^-$, $\Sigma(Q_{r,\eta}) \to \infty$ while every fixed-word alternating correlator stays strictly bounded.
    - *Walsh-Sector Conjugation Stealth* $Q = -r(I-P_{\mathbf{1}}) + a U V^\top + b V U^\top$ ($U=\chi_A, V=\chi_B$, $A \sqcup B = [d]$, e.g. $U=X, V=YZ$): minimal alternating word length is $d$, and for all $t_1, t_2 > 0$,
@@ -177,6 +183,9 @@ Invertibility ($\det P \ne 0$) in Theorem 34.2 is **strictly necessary**. Allowi
   - `(0.5, 0.0, 0.5, 1.0)`: `min(P) = 0.0625`, $\Sigma = 0.307092$, `max|P_fwd - P_rev| = 0.0e+00`, yet $w_{-1} = -0.031250 < 0$ (Hallway–Jensen bound `0.063853 <= 0.307092`).
 - **Tier 3**: $d=3, k=1$ ($\Sigma = 1.210676$) and $d=4, k=2$ ($\Sigma = 1.210676$) both reset every adaptive $k$-bit posterior to $\pi$ with error **`0.00e+00`**.
 - **Persistence Bridge** ($d=3, A=\{0,1\}, B=\{0,2\}, \varepsilon=0.06$): $\mathbb{E}[X_0 Y_1 X_2 Z_3]$ matches $8\varepsilon\lambda^2$ to 8+ digits (`0.00000000, 0.00120000, 0.01920000, 0.07680000` for $\lambda=0, 0.05, 0.2, 0.4$) while the reversed word stays `<= 1.73e-18`.
+
+> **[정오의 날 정정 · `34-A3`, `34-B1` (Study 35 L40)]** (1) Tier 3에서 균일 초기화되는 것은 현재 사후분포가 아니라 다음 틱 예측분포 $\mu_t^\top P$이며, 지속성 다리에 엄격 양수성 $|\varepsilon|<(1-\lambda)/N$이 필요하다. (2) 세 Tier는 모든 rank-deficient 체인의 완전 분류가 아니라 구별되는 세 현상의 예시다.
+
 
 ---
 
@@ -242,6 +251,9 @@ $$Q_U = \begin{pmatrix} -a & a - 2q^+(U) \\ a - 2q^-(U) & -a \end{pmatrix}.$$
 Its traceless part $B_U = Q_U + a I$ satisfies $B_U^2 = (a - 2q^+(U))(a - 2q^-(U)) I$. For a non-symmetric block ($q^+(U) \ne q^-(U)$) to exponentiate to a symmetric positive-definite block at $\Delta > 0$, we must have $B_U^2 = -\omega_U^2 I$ with $\omega_U > 0$ and $\sin(\Delta \omega_U) = 0, \cos(\Delta \omega_U) = +1$, i.e., $(a - 2q^+(U))(a - 2q^-(U)) < 0$ and $\Delta \omega_U \in 2\pi\mathbb{Z}_{>0}$.
 
 Applying this to every chiral singleton $U = \{i\}$ ($q_i^+ \ne q_i^-$) requires either $q_i^+ > a/2$ or $q_i^- > a/2$. Since $\sum_i q_i^+ = \sum_i q_i^- = a$ with $q_i^\pm \ge 0$, each parity class can contain **at most one** coordinate exceeding $a/2$. Hence at most two coordinates can be chiral; since total exit rates agree, a non-reversible $Q$ must have **exactly two** chiral coordinates, with $q_1^+ = q_2^-, q_2^+ = q_1^-$.
+
+> **[정오의 날 정정 · `34-A1`, `34-A2` (Study 35 정리 35.1, L41)]** (1) 동일 이탈률에서 $s_1=s_2$는 따르지 않는다(반례 $q^+=(8,1,2), q^-=(3,6,2)$); 정확한 필요충분조건은 Study 35.1 참조. (2) 반주기 대칭 비-PSD 행렬은 정칙 가역 DTMC이지 rank-deficient Tier 2가 아니다(가역 CTMC 임베딩만 배제).
+
 
 For this family, blocks with $|U \cap \{1,2\}| \in \{0, 2\}$ have $q^+(U) = q^-(U)$ (already symmetric and fixed by $H = (I+F_{\{1,2\}})/2$), whereas blocks with $|U \cap \{1,2\}| = 1$ have $a - 2q^\pm(U) = \mp \delta + \sum_{j=3}^d \varepsilon_j \gamma_j$ ($\varepsilon_j = \pm 1$), giving $\omega_\varepsilon = \sqrt{\delta^2 - (\sum_{j=3}^d \varepsilon_j \gamma_j)^2}$. When all $\Delta \omega_\varepsilon \in 2\pi\mathbb{Z}_{>0}$, every coupled block satisfies $e^{\Delta Q_U} = e^{-a\Delta} I_2$, matching $Q_{\mathrm{eq}} = Q H - a(I-H)$ identically; expanding $Q H - a(I-H)$ in bit-flip operators gives the stated nonnegative rates (all involutions $\implies$ uniform detailed balance). $\blacksquare$
 

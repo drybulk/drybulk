@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_10_experiments.py](experiments/study_10_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md) · [Study 04](../04_autonomous_meta_ascent/01_report.md) · [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) · [Study 06](../06_unified_lifelong_holon/01_report.md) · [Study 07](../07_meta_epistemics_scalability_and_continuous_worlds/01_report.md) · [Study 08](../08_cliff_dichotomy_silent_bp_and_voi/01_report.md) · [Study 09](../09_minimal_kernel_and_irreducible_axioms/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서 §1.2의 "최소 3-체 모멘트 필요" 서술은 균형 패리티/XOR 사례에 한정됩니다(`AND` 반례). [정오 색인](../../ERRATA.md)의 `B10-01`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -58,6 +61,9 @@ Study 09의 두 결함(부분 상관 과신 `+7.8%p`, 맥락 충돌 안장점 `8
 
 처음 `MaxEntZhegalkinKernel`을 순수 2-체 쌍(`op(a,b)`)만으로 돌렸을 때, `1B`와 `1C`는 완벽히 풀렸지만 **3-변수 패리티 삼각형**(`W2 cliff: x4 = e1 ^ e2` 및 `T1: x_now = x_prev ^ a_prev`)에서는 모든 2-체 쌍의 $\Delta D_{\text{KL}}$이 정확히 0이어서 50%에 막혔다.
 동일한 $\Delta D_{\text{KL}}$ 기준으로 2-체 정체 시 **3-체 삼각형(2-simplex: `D(op(a,b), c)`)**을 확인하도록 하자 `W1→W2`, `T1`, `Lag-1 gap=1`이 모두 즉시 **100.0%**로 열렸다. 이는 Study 01(2-simplex 삼각형), Study 04(2-simplex 결합), Study 06($d \ge k-r$)의 결과가 MaxEnt 안에서도 **"임의의 이항 규칙을 발견하려면 최소 3-체(2-simplex) 모멘트 비교가 필요하다"**는 동일 원리로 수렴함을 보여 준다.
+
+> **[정오의 날 정정 · `B10-01` (신규 검산 채택)]** 최소 3-체 조건은 모든 2-변수 주변통계가 귀무와 일치하는 균형 패리티 사례 한정이다. 예컨대 `y = a AND b`는 $P(y=1\mid a=0)=0\ne 1/2$로 2-체 모멘트부터 드러난다. 임의의 이항 규칙 일반화 서술을 철회한다.
+
 
 ---
 

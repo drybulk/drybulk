@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_09_experiments.py](experiments/study_09_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md) · [Study 04](../04_autonomous_meta_ascent/01_report.md) · [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) · [Study 06](../06_unified_lifelong_holon/01_report.md) · [Study 07](../07_meta_epistemics_scalability_and_continuous_worlds/01_report.md) · [Study 08](../08_cliff_dichotomy_silent_bp_and_voi/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 공리 5a(표현·학습 별도 중복 소거) 기약성은 Study 10 공동 MaxEnt로 철회되었고(`A09-01`), $(\mathbb{F}_2,\oplus,\land)$와 $(\mathbb{R},-,\times)$의 "구조적 동형" 서술은 수학적 오류로 철회하며(`A09-02`), 5대 공리의 보편 최소성 주장을 축소합니다(`B09-01`). [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -97,6 +100,9 @@ Study 01–09 전체에서 발견한 모든 현상은 12개의 공학적 기능�
 | **4. 대칭 파괴 행동 (Active Symmetry-Breaking)** | $\mathrm{do}(S=c)$ ($d \ge k-r$) + VOI 비용 선택 | 사전 경험 없는 Type II 군-불변 절벽 돌파(Study 06–08) | 순진 Type II 절벽 영구 정지 (`Abl D`: 44–50%) |
 | **5. 전역 정합성·공동 보정 (Global Calibration & Cutset)** | 공동 최대-엔트로피/LOFO + 내부 절단-베테 감사 + $H^n$ 코호몰로지 | 부분 상관 순환 과신 제거, 좌절 BP 침묵 오수렴 적발·복구(Study 01–08) | 부분 상관 과신(`Abl E` +7.8%p), 침묵 오수렴(Study 08) |
 
+> **[정오의 날 정정 · `A09-01`, `B09-01` (Study 10 §§1,2,4)]** 공리 5a(표현·학습 별도 중복 소거)는 공동 MaxEnt(`+7.8%p→-0.2%p`, 맥락충돌 `10/10`)로 자체 반증·철회되었다(좌절 순환 BP 근사 계산 격차는 별도 잔존). 다섯 축은 당시 시험 구조의 설계 지도이지 보편 최소 공리계 증명이 아니다.
+
+
 ---
 
 ## 4. 인식론적 구분: 사실 · 증명 · 실험 · 남은 미개척 지평
@@ -104,5 +110,8 @@ Study 01–09 전체에서 발견한 모든 현상은 12개의 공학적 기능�
 | 구분 | 내용 | 근거 |
 |---|---|---|
 | **수학적으로 확인한 것** | (1) $(\mathbb{F}_2, \oplus, \land)$ Zhegalkin 환과 $(\mathbb{R}, -, \times)$ 실수 환의 구조적 동형(`Select(c; p1, p2) = p1 ^ (c & (p1^p2))` $\leftrightarrow$ `p1 + c*(p2-p1)`).<br>(2) 대칭 오차 $H(\Delta(c, e_1))$는 비대칭 적용 조건에서 구배 0 안장점을 만드는 반면, 조건부 엔트로피 $H(e_1 \mid c)$는 양의 구배를 가짐. | 본 보고서 1.1, 3절 |
+
+> **[정오의 날 정정 · `A09-02` (신규 검산 채택)]** $\mathbb{F}_2$(표수 2)와 $\mathbb{R}$(표수 0)은 환 동형일 수 없으며 실수 뺄셈은 결합법칙을 만족하지 않는다. "구조적 동형" 서술을 철회하고 $\{0,1\}$ 위 선택 항등식의 형식적 대응 및 기능적 유비로 정정한다.
+
 | **실험으로 검증한 것** | (1) Module 1: ~110줄 최소 핵 $\mathcal{K}_{\min}$으로 `OR`/`RES`/`LAW`/`Reset`/`Abduction` 코드 없이 W2(100%, 분리-합집합 자율 발명), W3(100%/100%, 25건 메아리 자동소거), W4(100%/100%), 비대칭 적용 조건(89%/87.7%/50.0%), 횡-세계 자동 휴면+절벽 돌파(100%) 재현.<br>(2) Module 2: 5개 기약 공리의 정량적 절제 분리(`Abl A` W2 `71.2%`, `Abl B` 전면 붕괴, `Abl C` 횡-세계 `44.2%`, `Abl D` 순진 절벽 `44.2%`, `Abl E` 부분 상관 과신 `+7.8%p`).<br>(3) Module 3: 연속 환 충돌 공식 MSE `1.1443 → 0.0104` (베이즈 하한 `0.0100`). | [study_09_experiments.py](experiments/study_09_experiments.py), [results.txt](experiments/results.txt) |
 | **아직 탐험하지 않은 진짜 미개척 지평** | (1) **시간 동역학과 잠재 상태 메모리 ($s_{t+1} = f(s_t, a_t)$)**: 지금까지 Study 01–09는 모두 정적 관측(또는 구간 내 i.i.d.)이었다. 시간 지연과 숨은 상태(POMDP)가 들어오면 제6의 기약 공리(**시간적 상태 전이 / 재귀 메모리**)가 등장하는가, 아니면 시간축 차이 $\Delta_t(x) = x_t \oplus x_{t-1}$로 공리 1–3에 흡수되는가?<br>(2) **다섯 기약 공리의 최소 단일 구현체**: 공학적 누적이 아니라 정확히 위 5개 공리만 깔끔하게 결합한 통합 학습기가 시간적·연속적·다중세계 환경에서 어떻게 성장하는지 검증. | — |

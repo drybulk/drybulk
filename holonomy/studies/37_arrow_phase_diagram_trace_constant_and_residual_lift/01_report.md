@@ -6,6 +6,9 @@
 **Verification Output**: [`experiments/results.txt`](experiments/results.txt)  
 **Initial Notes**: [`00_initial_thoughts.md`](00_initial_thoughts.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 `XYCCXY` 전역 최적 오서술(`37-A1`), L108 조건부 기댓값(`37-A2`), Module 2B·지평 범위(`37-B1`), PMI 필요충분(`37-A3`) 및 MaxEnt·원본 06 범위(`37-A4/B2`)를 정정합니다(Study 38 §1). [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## Executive Summary
@@ -99,6 +102,9 @@ At $T = 5$, squaring $D_5$ suggests $O(\lambda^4(1-\rho)^2)$ as $\rho \to 1$ and
 
 **Verification (Module 2A)**: Across all tested $\rho \in \{0.01, 0.50, 0.99, 0.995\}$ and $\lambda \in \{0.02, 0.04\}$, this formula matches exact 6-tick evaluation to `4.28e-09..2.69e-06` and sits within `2.07e-10..8.88e-07` of the **exact `T=6` Bellman adaptive maximum** (the tiny $\sim 10^{-8}$ adaptive gap comes from the no-jump branch $C_2 = C_3$ adjusting tick 4). Compared to the 6-tick endpoint bracket `CXYXYC` (`2.13e-14` at $\lambda=0.04, \rho=0.01$), `XYCCXY` (`1.53e-10`) is **`7,200x` larger**.
 
+> **[정오의 날 정정 · `37-A1` (Study 38 §1)]** `XYCCXY`는 소-$\lambda$ 점근 일정이며 전역 최적이 아니다($\lambda=0.30,\theta=0.40,\rho=0.50$에서 `CXYXYC`가 `26.76×` 우세).
+
+
 ### 3.2 Slow-Catalyst Regime ($\varepsilon := 1-\rho \le c\lambda$): Exact Minimax $\Theta\bigl(\varepsilon\lambda^4 T \min\{T, 1/\lambda\}^2\bigr)$
 Why do endpoint-only brackets `[C_0, X, Y, ..., C_R]` stall at $\Theta(T\varepsilon\lambda^4)$? Because when a single flip occurs at an unknown interior tick $t^* \in \{0, \dots, R-1\}$, shifting $P \to P^R$ simply shifts $t^* \mapsto t^* - 1$, causing **telescoping cancellation** across all interior flip locations and leaving only an $O(1/R)$ boundary residual.
 
@@ -106,6 +112,9 @@ Why do endpoint-only brackets `[C_0, X, Y, ..., C_R]` stall at $\Theta(T\varepsi
 1. Repeat the period-3 schedule $(C, X, Y)$ for $n = \Theta(\min\{T, 1/\lambda\})$ triples (plus closing $C$) — or stream period-4 $(X, Y, C, C)$ continuously. Put $D_i = X_{3i+1} Y_{3i+2}$ and $a(c) = \lambda + \theta c$.
 2. Conditional on the sampled catalyst record $\mathcal{C}$, for any $i < j$, shifting the paired increment product by one tick gives
    $$\mathbb{E}_P[D_i D_j \mid \mathcal{C}] - \mathbb{E}_{P^R}[D_i D_j \mid \mathcal{C}] = \lambda^2 \theta \rho (C_L - C_R)\,\mathbb{E}\!\left[\prod_{t=L}^R a(C_t)\,\middle|\,\mathcal{C}\right], \qquad L = 3i+3,\; R = 3j.$$
+
+> **[정오의 날 정정 · `37-A2` (Study 38 §1)]** 모든 표본 촉매 $\mathcal{C}$에 조건화할 때 올바른 항은 $\mathbb{E}[C_{L-1}\mid\mathcal{C}]-\mathbb{E}[C_{R+1}\mid\mathcal{C}]$이다(느린 단일 전환에서 $2-O(\varepsilon^2)$로 유지되어 장기 하한은 보존).
+
 3. With probability $\asymp n\varepsilon$, exactly one flip occurs in the middle third of the block (localized to a **3-step gap** under `[C, X, Y]`, or to an **exact 1-step gap** under `[X, Y, C, C]` with rate $\varepsilon/8$ per tick!). Across a 3-step odd-length bridge with opposite endpoints, two of the three interior single-flip positions give one sign and one gives the opposite sign, so the conditional product stays bounded away from zero without telescoping cancellation.
 4. Summing $\frac{1}{n}\sum_{i \in \text{left}, j \in \text{right}} \pm D_i D_j$ yields conditional mean gap $\gtrsim n\lambda^2$ and second moment $O(1)$ under both laws (diagonal $O(n^2)$, 1-shared-index $O(n^3\lambda^2)$, 4-distinct-index $O(n^4\lambda^4)$, all $O(n^2)$ after dividing by $n^2$ since $n \lesssim 1/\lambda$). By the Hellinger–Cauchy–Schwarz inequality, conditional squared Hellinger distance is $\gtrsim n^2\lambda^4$; multiplying by flip probability $\asymp n\varepsilon$ yields block KL $\gtrsim \varepsilon n^3 \lambda^4$. Taking $n \asymp \min\{T, 1/\lambda\}$ gives
    $$D_{\mathrm{KL}}\bigl(P^{\pi, T} \,\|\, (P^R)^{\pi, T}\bigr) = \Omega\!\left(\varepsilon\lambda^4 T \min\!\left\{T,\, \frac{1}{\lambda}\right\}^2\right), \qquad T_{\mathrm{arrow}}^* = O\!\left(\frac{1}{(1-\rho)\lambda^2}\right).$$
@@ -120,6 +129,9 @@ Augment the transcript with the full catalyst trajectory $C_{0:T}$ without chang
    $$\sup_\pi D_{\mathrm{KL}}\!\left(P^{\pi, T} \,\middle\|\, (P^R)^{\pi, T}\right) \;\le\; C\,\varepsilon\,\lambda^4\,T\,\min\!\left\{T,\, \frac{1}{\lambda}\right\}^2 \qquad (\varepsilon = 1-\rho \le c\lambda).$$
 
 **Verification (Module 2B)**: Streaming `[X, Y, C, C]` with $\varepsilon = 0.0005$ across $\lambda \in \{0.08, 0.04, 0.02, 0.01\}$ gives `KL_tick / (eps * lam^2) = 0.00115, 0.00118, 0.00104, 0.00113` (flat constant while `KL_tick / (eps * lam^4)` climbs `0.18 -> 0.74 -> 2.61 -> 11.33`).
+
+> **[정오의 날 정정 · `37-B1` (Study 38 §1 + 신규 범위 보강)]** Module 2B 수치는 중앙 전환 조건화×발생률 값이며, 비조건부 연속 스트림 검증은 Study 38 Module 1C에 있다. L90의 $T\le 4$ 정확 $\mathrm{KL}=0$과 본 절 점근 하한의 적용 지평을 구분한다.
+
 
 ### 3.3 Unified Comparison: Coupling ($P$ vs $P_0$) vs. Arrow of Time ($P$ vs $P^R$)
 | Regime in $(\lambda, \rho)$ | Coupling $T_{\mathrm{coup}}^*$ (Mulpure/Lumen) | Arrow $T_{\mathrm{arrow}}^*$ (Study 37) | Status of Arrow Converse |
@@ -175,6 +187,9 @@ For a residual tower $R_0 = Y \leftarrow U_0$, $R_\ell = \mathbf{1}[R_{\ell-1} \
 
 ### 5.3 Exact Repair for SEAM's `probe06.py` Isolated-Variable `AND` Bug
 In Study 06 `infer()` line 500, any derived atom touching an unobserved isolated raw variable was forcibly overwritten to `0.5`, causing `P(AND(a,b) = 1 | a = 0) = 0.5` instead of `0.0`. Replacing that blanket override with exact marginalization over isolated variables in the atom's support (`Module 4C`) restores `P(AND(a,b)=1 | a=0) = 0.0000` and `P(AND(a,b)=1 | a=1) = 0.5000`.
+
+> **[정오의 날 정정 · `37-A3`, `37-A4/B2`, `37-C1` (Study 38 §1)]** (1) 1층 이진 PMI 정확 필요충분조건은 3-항 로그-오즈 상호작용 소멸이다($U\perp Z\mid R$은 충분조건만). (2) 쌍별 MaxEnt/IPF는 균일 2-변수 주변의 패리티 반례를 구분하지 못하며, 원본 Study 06 코드는 미수정(Module 4C는 별도 수리안). (3) §4의 $G>3H$ 일반 자취 상수 $c_*=1$은 미해결 가설 유지.
+
 
 ---
 

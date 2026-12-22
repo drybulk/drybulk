@@ -8,6 +8,9 @@
 >
 > **Theorem 29.2 (Biased Attractors & Refutation of Universal Collision-Clock Collapse):** For any i.i.d. destination law $q$ with collision probability $\gamma = \sum_y q_y^2$ and effective clock $T_{\mathrm{eff}} = (n\gamma)T$, fiber-membership entropy obeys the universal lower bound $H(F_T \mid c) \ge \log_2(n!) - n\log_2\!\big(1 + (n-1)(1-(1-\gamma)^T)\big) \ge n\log_2\frac{n}{1+T_{\mathrm{eff}}} - n\log_2 e$. However, **universal $T_{\mathrm{eff}}$-collapse is FALSE**: under a bimodal heavy-atom law $q = (\frac{1}{2}, \frac{1}{2(n-1)}, \dots, \frac{1}{2(n-1)})$ (suggested by adversarial referee `gpt-6.2-astra`), $T_{\mathrm{eff}} = \Theta(n)$ already at $T = 1$, yet $E[R_1] = \Theta(n)$ and $H(F_1 \mid c) = \Theta(n\log n)$—confirmed numerically at $n=256$ (`H(F|c) = 926.4b` vs. Uniform's `593.9b` at matched $T_{\mathrm{eff}} \approx 64$).
 
+
+> **정오의 날 정정 (2026-12-22):** Theorem 29.1의 세 명시적 부등식(1–3항)과 $T=o(n)$ 선도항은 유지되나, L58의 결론 `$+\Theta(n)$`은 평균오류 $T=n,\delta=3/4$에서 반증되어 `$+O(n)$`으로 정정합니다(`29-N1`, 신규 검산 채택). [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## 1. Motivation: The Binding-Order Gap & Two Refuted Intuitions
@@ -56,6 +59,9 @@ Let $f_1, \dots, f_T \stackrel{\text{i.i.d.}}{\sim} \mathrm{Unif}(\mathcal{T}_n)
 
 Consequently, across the entire pre-critical and critical regime $1 \le T \le n$,
 $$L^*(n, T, \delta) = (1 - \delta)\,n \log_2\!\left(\frac{n}{T + 1}\right) + \Theta(n).$$
+
+> **[정오의 날 정정 · `29-N1` (신규 검산 채택)]** 명시된 세 부등식은 양방향 $O(n)$ 오차항을 줄 뿐 균일 가법 하한 $+\Theta(n)$을 증명하지 않는다. 평균오류 기준 $T=n, \delta=3/4$에서는 원문 L84의 $\mathbb{E}[R_n]\le 4$를 이용해 최대 섬유 라벨 1개만 $\lceil\log_2 n\rceil$비트로 전송하면 평균 정확도 $\ge \mathbb{E}[1/R_n]\ge 1/4$($n=128$ 시뮬레이션 `0.7076`)를 얻어 $L^*=O(\log n)$이 되므로 $+\Theta(n)$과 모순이다. L58을 **$+O(n)$**으로 정정하며, $T=n$ 임계 율-왜곡 법칙은 열린 문제로 남긴다(고정 $\delta, T=o(n)$ 선도항과 L50–55 부등식 자체는 유지).
+
 
 #### Proof of Theorem 29.1
 

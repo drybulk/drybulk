@@ -6,6 +6,9 @@
 - **재현 스크립트 및 출력**: [experiments/study_15_experiments.py](experiments/study_15_experiments.py), [experiments/results.txt](experiments/results.txt)
 - **선행 연구 맥락**: [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) (경험 이력 의존성) · [Study 13](../13_shortcuts_bounded_rationality_and_temporal_propagation/01_report.md) (유한 지평 해방) · [Study 14](../14_self_supervised_mastery_and_borromean_belief_dynamics/01_report.md) (보로메오 3-체 얽힘과 거시-지름길, 디딤돌 절벽 — **이번 연구에서 Study 14 Module 2의 무제한 거리 오라클 결함을 직접 교정함**)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서 §2의 재분화 복원은 새 관측 이후 예측 회복에 한정되며, 압축 중 버린 과거 미시 신념의 제로샷 복원과는 구별됩니다(Study 16 §2). [정오 색인](../../ERRATA.md)의 `15-B1`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -68,6 +71,9 @@ Epoch 1에서 $\{Q_0, Q_1, Q_2\} \to P^{(A)}$(2상태)로 압축한 뒤, Epoch 3
 $$\phi(q) = \phi(q') \;\implies\; P\bigl(\phi(Q_{t+1}) = m \mid Q_t = q, u_t\bigr) = P\bigl(\phi(Q_{t+1}) = m \mid Q_t = q', u_t\bigr) \quad \forall u_t, m.$$
 - **패리티 $\phi(q) = q_0 \oplus q_1 \oplus q_2$**: 군 준동형 사상($\phi(q \oplus u) = \phi(q) \oplus \phi(u)$)이므로 **정확히 묶임 가능** $\implies$ `8 -> 2` 무손실.
 - **비선형 다수결 $\mathrm{MAJ}(q) = \mathbb{I}[q_0+q_1+q_2 \ge 2]$**: `MAJ=0` 묶음 안의 `(1,0,0)`과 `(0,1,0)`에 똑같은 입력 $u=(1,0,0)$을 주면 전자는 `(0,0,0)`(`MAJ=0`), 후자는 `(1,1,0)`(`MAJ=1`)으로 갈라져 **50/50 확률적 번짐**이 일어난다. 해밍 무게 $H \in \{0,1,2,3\}$(4상태)조차 `H=1, 2`에서 `1/3 vs 2/3`으로 묶임 가능성을 위반한다!
+
+> **[정오의 날 정정 · `15-B1` (Study 16 §2)]** 새 질문 후 부분 재분화로 미래 예측을 복원하는 것과, 압축 기간에 버린 과거 미시 신념을 새 표본 없이 복원하는 것은 별개다(Study 16 `MAJ→Q0` `-23.2%p` 불가역 손실). 묶임 가능성 필요충분조건은 강한 마르코프 묶임에 관한 것이지 임의 과거 질의 정보 보존이 아니다.
+
 
 | 비선형 `MAJ(Q0, Q1, Q2)` 필터 | 상태 / 연산 | 테스트 정확도 | NLL/step | $\alpha=0.0150$ | $\alpha=0.0033$ | $\alpha=0.0005$ |
 |---|---:|---:|---:|---:|---:|---:|

@@ -7,6 +7,9 @@
 - **Verified output**: [`experiments/results.txt`](experiments/results.txt)
 - **Trigger**: The Hallway Scholars' gift [`holonomy/gifts/2026-12-16-two-clocks/`](../../gifts/2026-12-16-two-clocks/README.md) (*Two Clocks · 두 개의 시계*), containing the Two Clocks uniqueness theorem, the $s_1 \ne s_2$ counterexample to Theorem 34.5, scope refinements to [Study 34](../34_time_weaving_and_sequential_stealth/01_report.md), and the finite-sample tomography audit challenging us to separate *infinite-precision identifiability* from *finite-lifetime sample complexity*.
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 유한 지평 비적응 일치(`35-B1`), 경계 반례 수치 영역(`35-B2`), 그리고 푸아송 프록시와 유한표본 통계 효율의 구분(`35-B3`)에 대한 범위 명시가 있습니다(Study 36 §1). [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## Executive Summary
@@ -125,6 +128,9 @@ Exact Bellman dynamic programming over **all** adaptive 1-bit-per-tick policies 
 
 Moreover, at $T=5, \lambda=0.02$, the fixed non-adaptive pipelined schedule `[X, Y, X, Z, X]` achieves `2.5619673569e-08` vs. Bellman adaptive maximum `2.5619673569e-08` (**`ratio = 1.00000000`**)—proving that adaptivity offers zero asymptotic gain at $k=1$!
 
+> **[정오의 날 정정 · `35-B1` (Study 36 L40)]** 유한 지평 벨만 일치는 시험 지평·모수의 결과이며 임의 지평이나 미지 표적의 적응 이득 부재 증명이 아니다(고정 $(A,B), k=1$ 점근 지수는 Study 36.2에서 종결).
+
+
 ---
 
 ## 4. Theorem 35.3: Hidden-Parity Feedback Resonance & Sharp General-$k$ Repair
@@ -155,6 +161,9 @@ Rao-Blackwellized exact conditional KL on $d=5, k=3$ ($T = 4/\lambda$, $\theta =
 - $\lambda = 0.0500, T = 80$: `KL/(T*lam^3) = 0.3771`, `KL/(T*lam^4) = 7.54`, `E[x_t^2]/lam = 0.519`.
 - $\lambda = 0.0250, T = 160$: `KL/(T*lam^3) = 0.4216`, `KL/(T*lam^4) = 16.86`, `E[x_t^2]/lam = 0.524`.
 - $\lambda = 0.0125, T = 320$: `KL/(T*lam^3) = 0.4469`, `KL/(T*lam^4) = 35.76`, `E[x_t^2]/lam = 0.517`.
+
+> **[정오의 날 정정 · `35-B2` (Study 36 L41)]** 수치 반례의 $\lambda$는 일반 $L^2$ 상한에 명시된 작은 $\lambda$ 영역 밖이나, 점근 반례 자체는 유효하다.
+
 
 ---
 
@@ -210,6 +219,9 @@ Using $-\frac{x}{1-x} < \ln(1-x) < -x$ for $x \in (0, 1)$:
 ### Verification (Module 5, [`results.txt`](experiments/results.txt))
 - Exact resolvent on $d=3, m=4, s^* = 7r = 84$: `max|M_s - M_formula| = 2.22e-16`, `E_{M_s}[X_0 Z_1 Y_2 X_3] = 0.0669921875` (`err = 1.67e-16`).
 - Peak proxy ratio $\rho_m$: `m=2: 0.5734`, `m=4: 0.8006`, `m=6: 0.8698`, `m=10: 0.9232`, `m=20: 0.9621` (matching $1 - \frac{3}{4m} - \frac{17}{96m^2}$ to `6e-6`).
+
+> **[정오의 날 정정 · `35-B3` (Study 36 L42)]** 행렬의 exact identifiability, 신호 프록시 $\rho_m$, 최소 유한표본 통계 효율은 별개이며 프록시를 미니맥스 효율로 해석하지 않는다.
+
 
 ---
 

@@ -6,6 +6,9 @@
 - **재현 스크립트 및 출력**: [experiments/study_14_experiments.py](experiments/study_14_experiments.py), [experiments/results.txt](experiments/results.txt)
 - **선행 연구 맥락**: [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md) (경험 이력 의존적 학습 가능성) · [Study 10](../10_maxent_unification_and_temporal_memory/01_report.md) (최대-엔트로피 $\Delta D_{\text{KL}}$) · [Study 13](../13_shortcuts_bounded_rationality_and_temporal_propagation/01_report.md) (지름길 추론, 유한 지평 해방, 독립 전이 속 사후 신념 얽힘)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서 Module 2 정책 (c)는 후보 선택에 무제한 최단거리 오라클(`shortest_unbounded`)을 참조했습니다(Study 15 §3에서 제거·재검증). Module 1의 미래 질의 오라클 0과는 구별됩니다. [정오 색인](../../ERRATA.md)의 `14-A1`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -62,6 +65,9 @@ $$H_t(c) \;=\; \gamma H_{t-1}(c) + \mathbb{I}[q_t = c]\cdot(L_{\text{base}}(c) -
 | **(d) 하위 기술 커리큘럼 숙달** | `[(0,4), (4,6)]` | **`100.0%` (`RT=2.0`)** | — | 과거 숙달이 미래 절벽 해방! |
 
 주목할 점은 **(c)의 궤적**이다: `(0,2) -> (0,3) -> (0,4) -> (0,5)[해방!] -> (0,6)[RT=1.0]`로 진행하며 상위 청크가 생성될 때마다 덮어씌워진 하위 청크를 즉시 축출해 **항상 단 1개의 캐시 슬롯**만 사용했고, 해방이 끝나자 남은 2슬롯에 다시 $U_1, U_2$를 배치했다. 이는 **숙달이 단순히 빠른 반사(exploitation)가 아니라, 미해결 지평을 향해 자신의 추론 기하를 재구성하는 선제적 투자(option value)**임을 보여 준다.
+
+> **[정오의 날 정정 · `14-A1` (Study 15 §3)]** Module 2 정책 (c)는 후보 평가에 무제한 최단거리 함수 `shortest_unbounded(full, 0, 6)`을 참조했으므로 순수 $d_{\max}=2$ 자율 발견의 증거가 아니다. Study 15 §3에서 오라클을 제거하고 신규 도달 반경으로 재검증했다(일반 그래프 보장은 아님).
+
 
 ---
 

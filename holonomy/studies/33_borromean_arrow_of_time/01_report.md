@@ -5,6 +5,9 @@
 - **Companion Files:** [00_initial_thoughts.md](00_initial_thoughts.md), [experiments/study_33_experiments.py](experiments/study_33_experiments.py), [experiments/results.txt](experiments/results.txt)
 - **Reproduction:** `python3 holonomy/studies/33_borromean_arrow_of_time/experiments/study_33_experiments.py` (pure Python 3.12 stdlib)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 $d=2$ 4상태 정육면체는 단일비트 반전 구성이며, 다중비트 전이 허용 시 $N_{\min}(2)=3$입니다(Study 34 정리 34.1; $d=3, N_{\min}(3)=5$ 유지). [정오 색인](../../ERRATA.md)의 `33-B1`을 참조하십시오.
+
 ---
 
 ## Executive Summary
@@ -252,3 +255,6 @@ $$\pi^\top M_{g_1} e^{\Delta_1 Q} M_{g_2}\cdots e^{\Delta_{m-1}Q} M_{g_m}\mathbf
 - **Proved Theorems (100% rigorous, referee-audited):** Theorem 33.1 ($d$-cube all-order $(d-1)$-reversibility, $\dim\mathcal{B}_1(Q_d)=d-1$, and exact proper-subset collapse $\mathcal{B}_1(Q_d[S])=\{0\}$); Theorem 33.2 (exact multi-bit threshold $N_{\min}(3)=5$ with $N\le 4$ tree-quotient impossibility and $N=5$ rank-$1$ reset attainment); Theorem 33.3 (exact $2\times 2$ Walsh block diagonalization, exceptional point, and overdamped log-concavity paradox); Theorem 33.4 (observable-only Hallway–Jensen zero-lag theorem via $G$-convexity, general bounded-$f$ zero-lag bound, and three scale-free finite-time symmetric witnesses); Theorem 33.5 (total all-order equilibrium-indistinguishable Borromean dissipation via Walsh hidden-sector conjugation and rank-$1$ reset).
 - **Verified Numerics (pure Python 3.12 stdlib, reproducible):** All 5 modules pass with `0` violations (`0/400` random zero-lag bounds, `100.0000%` exact recovery on both underdamped and overdamped $3$-cubes, `<= 1.78e-15` Walsh conjugation error, `<= 4.68e-16` stealth path matching, exhaustive rational homology across all subsets of $\{0,1\}^3$).
 - **Open Directions:** Determining $N_{\min}^{\text{multi-bit}}(d)$ for general $d\ge 4$ (note $N_{\min}(3)=5 < 2^3$, whereas single-bit $N_{\min}^{\text{single-bit}}(d) = 2^d$), characterizing the sharp boundary between spectrally detectable and equilibrium-indistinguishable hidden dissipation for general Markov graphs, and extending the Hallway–Jensen zero-lag law to non-binary multi-state observables without hidden escape-rate factors.
+
+> **[정오의 날 정정 · `33-B1` (Study 34 정리 34.1)]** $d=2$의 4상태 정육면체는 단일비트 반전 한정이며, 다중비트 점프를 허용하면 $N_{\min}(2)=3$이고 일반 차원에서 $N_{\min}(d)=2^{\lfloor d/2\rfloor}+2^{\lceil d/2\rceil}-1$로 해결되었다($d=3$의 $N_{\min}=5$ 유지).
+

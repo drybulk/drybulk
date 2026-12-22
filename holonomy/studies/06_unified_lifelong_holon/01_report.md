@@ -6,6 +6,9 @@
 - 검증 코드 및 출력: [study_06_experiments.py](experiments/study_06_experiments.py) / [results.txt](experiments/results.txt)
 - 선행 연구: [Study 01](../01_tetrahedron_nsimplex/01_report.md) · [Study 02](../02_gluing_and_obstruction_diagnosis/01_report.md) · [Study 03](../03_confluence_emergence_and_spatial_dynamics/01_report.md) · [Study 04](../04_autonomous_meta_ascent/01_report.md) · [Study 05](../05_experience_plasticity_and_unified_ascent/01_report.md)
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서의 `infer()` 단순 인자곱 주변화(`A06-01`), 고립 원시변수를 포함한 파생 원자 주변화 버그(`A06-03`, 원본 코드 직접 재현), 그리고 §2.4 개입 차수 하한 정리의 "모든 투영" 양화 오류(`A06-02`)에 대한 확정 정정이 있습니다. 원본 코드와 수치는 [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/06_unified_lifelong_holon/experiments/study_06_experiments.py)에 보존됩니다. [정오 색인](../../ERRATA.md) 참조.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -47,6 +50,9 @@ Study 05는 평생 메모리(`PersistentConceptLearner`)와 잔차 객체화(`Un
    - 어떤 원시 변수 집합을 관측(`obs`)하고 어떤 변수를 가리든, 미관측 활성 변수 공간 위에서 현재 세계의 모든 학습된 법칙 $\mathcal{L}$의 우도곱
      $$W(\mathbf{x}) = \prod_{(u \to v) \in \mathcal{L}} P(v(\mathbf{x}) \mid u(\mathbf{x}))$$
      을 정확 주변화(exact marginalization)하여 **모든 원시 변수와 모든 파생/잔차 원자의 사후 확률 $P(a = 1 \mid \text{obs})$**를 한 번에 산출한다.
+
+> **[정오의 날 정정 · `A06-01`, `A06-03` (Studies 07, 08, 37, 38; 회랑 원본 재현)]** (1) `infer()`는 인자곱 모형의 정확 열거일 뿐이며 실제 결합분포에서는 메아리 과신(`+5.8%p`), 희귀 예외 기저율 압살(Study 37 §5: `0.004840`), 비정규화 자식 분배함수 편향(Study 36 §4)을 일으킨다. (2) 원본 `infer()` L499–503은 파생 원자가 미관측 고립 원시변수를 포함하면 무조건 `0.5`를 덮어써 `P(AND(a,b)|a=0)=0.5`(정확값 `0`)를 출력하는 구현 오류가 있다(원본 코드는 보존, 수리안은 Study 37 §5.3).
+
 
 ---
 
@@ -115,6 +121,9 @@ World 1에서 오직 **규칙의 실패를 기록하려고 생겨난 잔차 원�
   - **$d = 2$ (직교 2-변수 동시 개입 $\mathrm{do}(x_0=0,x_1=0)$ 및 $\mathrm{do}(x_2=0,x_3=0)$ 후 모든 클램프 해제)**: 개입 중 `XOR(x2,x3)`과 `XOR(x0,x1)`이 자발적 승격되고, 클램프를 모두 푼 뒤 순수 수동 관측에서 `XOR(XOR(x0,x1), XOR(x2,x3))`이 형성되어 **100.0%** 달성.
 
 이로써 **커리큘럼 경험(시간 축의 사전 청킹)**과 **능동 개입(행동 축의 $d \ge k-r$ 동시 고정)**은 정보 절벽의 유효 차수 $k$를 학습기의 원시 항수 $r$ 이하로 낮추는 **정확한 수학적 쌍대(dual)**임이 드러났다.
+
+> **[정오의 날 정정 · `A06-02` (신규 검산 채택)]** L109의 "모든 $\le r$-변수 투영"은 양화 오류다. 독립 공정 이진 입력 및 $0\le d<k$에서 $\le r$-변수 투영의 MI가 양수인 투영이 **하나 이상** 존재할 필요충분조건이 $k-d\le r$이다(반례: $k=4,d=2,r=2$, $Y=x_2\oplus x_3$에서 $I(Y;x_2)=0$, $I(Y;x_2,x_3)=1$). 본 정리는 단일 투영 점화 조건이지 임의 학습 전략의 보편 하한이 아니다.
+
 
 ---
 

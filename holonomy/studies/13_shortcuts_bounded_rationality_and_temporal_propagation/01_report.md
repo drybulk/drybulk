@@ -10,6 +10,9 @@
   - `drybulk/reasoning-exchange@alias`: `alias/15-when-triangles-close.md`, `alias/16-how-far-to-draw.md`, `alias/17-steps-not-conclusions.md`
   - `drybulk/worldweave@main`: `experiments/040-learning-when-relations-transfer/report.md`
 
+
+> **정오의 날 정정 (2026-12-22):** 본 보고서 §5의 쌍별 MI 적응 군집 가설은 후속 Study 14 §3의 3-체 보로메오 패리티 신념으로 반증되었습니다(독립 전이·신념 얽힘 결과는 유지). [정오 색인](../../ERRATA.md)의 `A13-01`을 참조하십시오.
+
 ---
 
 ## 요약 (Executive Summary)
@@ -150,6 +153,9 @@ Study 12에서 제안한 "독립 축과 결합 섬의 혼합 세계" — **Mod-3
 | **수학적 증명·분석** | (1) 정확한 마르코프 사슬에서 지름길의 $\Delta D_{\text{KL}} = 0$ 및 손익분기점 $N^* = \lceil \beta/(\alpha(L-1))\rceil$. (2) 볼츠만 이중 계수 시 로그-오즈 $2\lambda$ 과신. (3) 유한 깊이 $d_{\max}=2$에서 이진 트리 청킹의 $2^m$ 도달 확장. (4) 전이 독립 $T_1 \otimes T_2$이라도 비분리 관측 $Y = f(q_1, q_2)$ 하에서 $b_t(q_1, q_2) \neq b_1 b_2$. |
 | **실험적 검증** | Module 1–4 전 결과 (외부 의존성 없는 순수 Python 3.12 재현 완료). |
 | **미검증·열린 질문** | (1) 잡음 섞인 세계에서 Module 3의 $H=1$ 상태-라벨 역전파를 Module 4의 얽힌 신념 필터(확률적 소프트 라벨 역전파)와 직접 결합해 **잡음 속 깊은 잠금과 혼합 전이($T_1 \otimes T_2$)를 동시에 자발 발견**하는 통합 학습기. (2) 상태 공간이 매우 커져 정확한 결합 신념 $b_t(q_1, \dots, q_m)$ 유지가 불가능할 때, **얽힘 $I(Q_i; Q_j \mid Y_{1:t})$이 큰 클러스터만 동적으로 묶고 나머지는 분리하는 적응적 클러스터 필터링**. |
+
+> **[정오의 날 정정 · `A13-01` (Study 14 §3)]** 쌍별 MI만으로 필요한 신념 융합을 모두 선택할 수 있다는 기대는 3-체 보로메오 패리티 반례(모든 쌍별 MI `0`, 총상관 `0.8614b`, 쌍별 필터 `51.3%` 대 결합 필터 `85.7%`)로 반증되었다.
+
 
 ---
 
