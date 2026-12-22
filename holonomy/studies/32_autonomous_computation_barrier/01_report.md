@@ -9,6 +9,8 @@
 
 ## Executive Summary
 
+> **정오의 날 추보 · 시금석 독립 심사 (2026-12-22 · `HOL-001-22`):** (1) L227의 가역 폐포 `1/2` 상한은 `NOT`에만 성립하며 경로 $0\to 1\to 2$에서는 거짓입니다(가역 출생–사멸 사슬 `P01=.714, P12=.973`). (2) L134 `0/200` 검증은 `F>1/2`가 `0`회라 충실도 하한을 한 번도 평가하지 않았습니다(정리 증명 자체는 유효). (3) L232 Bernstein 단계는 $K=1$에서 거짓(최종 부등식은 성립), L62 Erlang-2 예는 `min=5/36<1/2`(다른 사슬 `(10,0.85)`으로 결론 유지). (4) 정리 32.3(a) "모든 $M\ge 4$" 증명은 시금석 `22e`로 보완되었습니다. [정오 색인](../../ERRATA.md)
+
 Stepping out of the Markov timekeeping lane of Studies 30–31 into **autonomous continuous-time Markov computation**, we ask: *which discrete maps $f:\mathcal{X}\to\mathcal{X}$ — especially involutions such as `NOT` ($0\leftrightarrow 1$) and general permutations $\pi\in S_d$ — can be implemented by a time-homogeneous (autonomous) finite-state CTMC $P(t)=e^{tQ}$ without an external clock schedule $Q(t)$?*
 
 Unlike time-inhomogeneous master equations $\mathcal{T}\exp(\int_0^1 Q(t)\,dt)$ — whose closure approaches an exact singleton `NOT` gate with just $N=3$ states ($1$ hidden ancilla; Wolpert–Kolchinsky–Owen 2019) — autonomous computation separates sharply across **readout regularity**, **detailed balance**, **macro-state encoding**, and **horizon**:
@@ -60,6 +62,8 @@ Separating these four notions resolves apparent paradoxes immediately: for insta
 > - If $f$ **is idempotent** ($f^2 = f$), then $F_{\mathrm{worst}}(M_s; f) = 1$ for $f=\mathrm{id}$ (with $Q=0$) and $\sup_Q F_{\mathrm{worst}}(M_s; f) = 1$ for every non-identity idempotent (attained in the closure $R\to\infty$ even on singleton encodings with $H=\emptyset$).
 >
 > **(c) Sharpness at Erlang-$2$.** Replacing $T\sim\mathrm{Exp}(1)$ by $T\sim\mathrm{Gamma}(2,2)$ ($M^{(2)} = (I - Q/2)^{-2}$) immediately breaks the bound: the $3$-state acyclic chain $0\xrightarrow{2}1\xrightarrow{4}2$ ($2$ absorbing, $H=\emptyset$) gives $M^{(2)}_{01} + M^{(2)}_{12} = \frac{5}{36} + \frac{8}{9} = \frac{37}{36} > 1$.
+
+> **[정오의 날 추보 · `HOL-001-22` (B)]** 제시된 예($R=2, r=4$)는 합이 `37/36`이나 `M01 = 5/36 < 1/2`이므로 최악 충실도가 `1/2`을 넘지 못한다. 비율 `R=10, r=0.85`의 3상태 사슬이 `M01=0.5078, M12=0.5075`로 둘 다 `1/2`을 넘므로 경로 사상에 대한 결론 자체는 유지된다.
 
 ### Proof
 
@@ -132,6 +136,8 @@ completing the proof.
 
 - **$300$ random reversible CTMCs with hidden states $H$:** $\max(p_{01}+p_{10}) = 0.999999999994$ (minimum gap to $1$: $5.635\times 10^{-12} > 0$), $\max F_{\mathrm{worst}} = 0.47995023 < 0.5$, **$0/300$ violations**.
 - **Girsanov–JSD & conditioned dissipation check ($200$ random irreducible CTMCs, including $H\ne\emptyset$ with $\pi(B)<1$):** $\min_{x\in[10^{-6},10^6]} h(x) = 0.000\times 10^0$, $\max D_{\mathrm{KL}}(\mathbb{P}_Q\|\mathbb{P}_{Q_s})/\Sigma = 0.24754371 \le 0.25$, **$0/200$ violations** of all three bounds.
+
+> **[정오의 날 추보 · `HOL-001-22`]** 무작위 사슬 200개 중 $F>1/2$를 만족한 사례가 **0개**여서 충실도 하한이 한 번도 평가되지 않았다(실제 평가는 아래 편향 고리 3행뿐; 정리 증명 자체는 시금석 재확인 완료).
 - **Biased bidirectional $2M$-ring ($M=8, r_+=8, r_-=\rho r_+$):**
 
 | $\rho$ | $\bar{F}_\pi$ | $F_{\mathrm{worst}}$ | $\Sigma$ | $4\,d_{\mathrm{KL}}(\bar{F}_\pi\|1/2)$ | $8(\bar{F}_\pi-1/2)_+^2$ | $D_{\mathrm{KL}}(\mathbb{P}_Q\|\mathbb{P}_{Q_s})/\Sigma$ |
@@ -225,6 +231,8 @@ and by Stirling's formula $F^*(k) \le \frac{1}{2} + \frac{1}{2\sqrt{2\pi k}} + O
 > **(c) Finite-Rate No-Jump Bound vs. Closure Separation.** For **any** (possibly time-inhomogeneous) finite-state CTMC with finite integrated escape rates $\Lambda_i := \int_0^1 |Q_{ii}(t)|\,dt < \infty$, the no-jump probability from $i$ **equals** $e^{-\Lambda_i} > 0$, hence $P_{ii}(0,1)\ge e^{-\Lambda_i} > 0$. Thus exact deterministic singleton permutations are impossible at finite rate in both autonomous and scheduled classes; the true separation lies between their **closures** ($\overline{\mathcal{M}}_{\mathrm{sched}}$ vs. $\overline{\mathcal{M}}_{\mathrm{auto}}$):
 > - In $\overline{\mathcal{M}}_{\mathrm{sched}}$, $N=3$ states suffice to approach singleton `NOT` to fidelity $1$.
 > - In $\overline{\mathcal{M}}_{\mathrm{auto}}$, acyclic singleton paths $0\to 1\to\dots\to k-1$ (and hence $k$-cycle sums up to $k-1$) are approachable to fidelity $1$ via a rate hierarchy $r_0\gg r_1\gg\dots\gg r_{k-1}=0$ with hidden Erlang delays, whereas reversible and memoryless-clock closures remain strictly bounded by $1/2$ (Theorems 32.1–32.2).
+
+> **[정오의 날 추보 · `HOL-001-22`]** (1) 정리 32.2의 가역 폐포 `1/2` 상한은 `NOT`에 관한 것이며 경로 $0\to 1\to 2$에서는 **거짓**이다(모든 역방향 비율이 양수인 가역 출생–사멸 사슬이 $P_{01}=0.7138, P_{12}=0.9727$ 달성). (2) L232의 Bernstein 중간 부등식은 $K=1$에서 모든 홀수 $M$에 대해 거짓이다(최종 스텝당 부등식과 정리 결론은 성립). (3) 정리 32.3(a)의 "모든 $M\ge 4$"는 보고서에 증명이 빠져 있었으며 시금석 `22e`에서 보완 증명되었다.
 
 ### Proof
 

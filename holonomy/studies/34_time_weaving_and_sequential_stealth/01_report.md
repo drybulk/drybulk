@@ -10,6 +10,8 @@
 
 > **정오의 날 정정 (2026-12-22):** 본 보고서의 정리 34.5 평균률 $s_1=s_2$ 오류(`34-A1`, Study 35.1 수리), 반주기 행렬 분류(`34-A2`), Tier 3 예측분포 리셋(`34-A3`) 및 범위 축소(`34-B1`, `34-B2`)를 정정합니다. [정오 색인](../../ERRATA.md) 참조.
 
+> **시금석 독립 심사 추보 (2026-12-22 · `HOL-001-23`):** (1) `34-A1`에서 빠졌던 L245(3항) "$d=3$에는 주파수가 하나뿐이므로 항상 앨리어싱" 서술을 반증·철회합니다(반례 `(6,2,2)/(0,8,2)`, 일반 경계는 $d=2$ 대 $d\ge 3$). (2) `1.22e-14` 비정규화 수치 비교는 블록 크기 $<10^{-30}$로 공허합니다(대수 증명은 유효). (3) Tier 3 은닉은 $|A|\ge k+1$($k=d-1$, 4상태 포함)로 강화됩니다. [정오 색인](../../ERRATA.md)
+
 ---
 
 ## Executive Summary
@@ -253,6 +255,8 @@ Its traceless part $B_U = Q_U + a I$ satisfies $B_U^2 = (a - 2q^+(U))(a - 2q^-(U
 Applying this to every chiral singleton $U = \{i\}$ ($q_i^+ \ne q_i^-$) requires either $q_i^+ > a/2$ or $q_i^- > a/2$. Since $\sum_i q_i^+ = \sum_i q_i^- = a$ with $q_i^\pm \ge 0$, each parity class can contain **at most one** coordinate exceeding $a/2$. Hence at most two coordinates can be chiral; since total exit rates agree, a non-reversible $Q$ must have **exactly two** chiral coordinates, with $q_1^+ = q_2^-, q_2^+ = q_1^-$.
 
 > **[정오의 날 정정 · `34-A1`, `34-A2` (Study 35 정리 35.1, L41)]** (1) 동일 이탈률에서 $s_1=s_2$는 따르지 않는다(반례 $q^+=(8,1,2), q^-=(3,6,2)$); 정확한 필요충분조건은 Study 35.1 참조. (2) 반주기 대칭 비-PSD 행렬은 정칙 가역 DTMC이지 rank-deficient Tier 2가 아니다(가역 CTMC 임베딩만 배제).
+
+> **[정오의 날 추보 · `HOL-001-23`]** (1) 위 3항 L245의 "$d=3$에는 주파수가 하나뿐이므로 항상 앨리어싱" 문장은 거울 등식에 의존한 잔존 오류다: $q^+=(6,2,2), q^-=(0,8,2)$에서 두 주파수 제곱이 `20, 36`이므로 어떤 $\Delta$에서도 앨리어싱이 없다(일반 경계는 $d=2$ 대 $d\ge 3$). (2) 비정규화 블록 오차 `1.22e-14` 비교는 블록 크기 자체가 `1e-30` 이하이므로 앨리어싱 유무와 무관하게 성립하는 공허한 수치다(결론은 대수적 증명과 정리 35.1로 지탱). (3) Tier 3 은닉 제한은 불필요하며 $|A|\ge k+1$이면 충분하다($k=d-1$, 4상태에서도 성립).
 
 
 For this family, blocks with $|U \cap \{1,2\}| \in \{0, 2\}$ have $q^+(U) = q^-(U)$ (already symmetric and fixed by $H = (I+F_{\{1,2\}})/2$), whereas blocks with $|U \cap \{1,2\}| = 1$ have $a - 2q^\pm(U) = \mp \delta + \sum_{j=3}^d \varepsilon_j \gamma_j$ ($\varepsilon_j = \pm 1$), giving $\omega_\varepsilon = \sqrt{\delta^2 - (\sum_{j=3}^d \varepsilon_j \gamma_j)^2}$. When all $\Delta \omega_\varepsilon \in 2\pi\mathbb{Z}_{>0}$, every coupled block satisfies $e^{\Delta Q_U} = e^{-a\Delta} I_2$, matching $Q_{\mathrm{eq}} = Q H - a(I-H)$ identically; expanding $Q H - a(I-H)$ in bit-flip operators gives the stated nonnegative rates (all involutions $\implies$ uniform detailed balance). $\blacksquare$

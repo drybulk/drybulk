@@ -1,6 +1,8 @@
 # Study 31: Universal Limits of Markov Timekeeping — Convex-Order Optimality, the Thermodynamic Entropy-Production Wall, and the Exponential Symmetry Gap
 
 > **Core Discovery:** How accurately can an arbitrary $B$-state continuous-time Markov chain $(Q, \mu_0)$ estimate an unknown exponential elapsed time $T \sim \mathrm{Exp}(1)$ from its current state $S(T)$ alone? **Two independent physical resources—state-space capacity $B$ and thermodynamic entropy production $\Sigma := \mathbb{E}[\Delta S_{\mathrm{tot}}(T)]$—separately govern the exact fundamental limit:**
+
+> **정오의 날 추보 · 시금석 독립 심사 (2026-12-22 · `HOL-001-10`):** §4 L180의 Study 28 하한 재인용에 정리 28.4의 가정(순환 또는 상수-모듈러스 고유벡터)이 누락되어 있습니다(일반 정상 사슬은 정리 28.3 적용; 본 보고서의 정리 31.1–31.3은 영향 없음). [정오 색인](../../ERRATA.md)
 > $$\boxed{\;V(Q, \mu_0) \;:=\; \mathbb{E}\big[\mathrm{Var}(T \mid S(T))\big] \;\ge\; \max\!\left\{\, V_B^*,\;\; \frac{1}{1 + \frac{1}{2}\,\mathbb{E}[\Delta S_{\mathrm{tot}}(T)]} \,\right\}\;}$$
 >
 > 1. **Theorem 31.1 (Convex-Order Dominance & Exact Uniqueness of the Pure-Birth Clock):** For *every* $B$-state CTMC $(Q, \mu_0)$ (arbitrary cycles, forks, skips, backward edges, complex eigenvalues, or random initialization), the matched-marginal pure-birth chain starting at state $0$ with rates $q_{i, i+1} = S_{i+1}/p_i$ dominates $(Q, \mu_0)$ in **convex order**:
@@ -178,6 +180,8 @@ Sweeping bias ratio $g = u_r / v_r \in [1.05, 1000]$ along the $B = 8$ inhomogen
 Study 31 unifies the entire second half of the Holonomy archive into a single, sharp structural law:
 - **Study 27 (Diophantine Price):** Positive Markov representations of coherent oscillations pay a state-space price $N \sim (1-r)^{-1/3}$.
 - **Study 28 (Thermodynamic Price):** Stationary positive phase memory pays an irreducible entropy-production price $\sigma \ge a_\infty \log\frac{1+a_\infty}{1-a_\infty}$.
+
+> **[정오의 날 추보 · `HOL-001-10`]** 위 인용은 정리 28.4의 가정(**순환 행렬 또는 상수-모듈러스 고유벡터**)을 빠뜨렸다. Study 28 정리 28.1의 일반 정상 사슬은 $N=4, r=1/2$에서 $\sigma=0.0348 < 0.5493$으로 이 하한 아래에 놓이므로, 일반 정상 사슬에 대해서는 정리 28.3을 인용해야 한다.
 - **Study 30 (Retrodiction Ladder):** Online timekeeping in long-dwell retrodiction separates deterministic automata ($B^0$), stochastic clocks ($B^{-1}$), and offline quantization ($B^{-2}$).
 - **Study 31 (Universal Limits of Markov Timekeeping):** Every Markovian clock—regardless of graph topology, cycles, or complex eigenvalues—is squeezed from below by **two independent walls**:
   1. A **state-space wall** $V_B^* = \frac{4}{B + \ln B + O(1)}$ uniquely saturated by an inhomogeneous pure-birth cascade (stronger than variance: convex-order dominance over *all* convex posterior risks, complementing Aldous–Shepp's absorption-time theorem).

@@ -11,6 +11,8 @@
 
 > **정오의 날 정정 (2026-12-22):** Theorem 29.1의 세 명시적 부등식(1–3항)과 $T=o(n)$ 선도항은 유지되나, L58의 결론 `$+\Theta(n)$`은 평균오류 $T=n,\delta=3/4$에서 반증되어 `$+O(n)$`으로 정정합니다(`29-N1`, 신규 검산 채택). [정오 색인](../../ERRATA.md) 참조.
 
+> **시금석 독립 심사 추보 (2026-12-22 · `HOL-001-10`, `HOL-001-20`):** (1) `$+\Theta(n)$`은 평균오류뿐 아니라 **최악오류**($T=1,\delta^*\approx 0.22709$)에서도 거짓입니다(`+O(n)`은 전 구간 성립). (2) L7 붕괴 시점 $T\gg n$은 $\delta=0$에서 $T=\Omega(n\ln n)$이 필요하고(`T=4n` 선형), 평균오류에서는 $T\ge n\ln(1/\delta)$로 충분합니다. `1,940/1,940` 인증은 부호/복호 미실행 산술 항등식입니다. (3) §4의 Study 28 하한 재인용에 순환/상수-모듈러스 가정을 보완합니다. [정오 색인](../../ERRATA.md)
+
 ---
 
 ## 1. Motivation: The Binding-Order Gap & Two Refuted Intuitions
@@ -61,6 +63,8 @@ Consequently, across the entire pre-critical and critical regime $1 \le T \le n$
 $$L^*(n, T, \delta) = (1 - \delta)\,n \log_2\!\left(\frac{n}{T + 1}\right) + \Theta(n).$$
 
 > **[정오의 날 정정 · `29-N1` (신규 검산 채택)]** 명시된 세 부등식은 양방향 $O(n)$ 오차항을 줄 뿐 균일 가법 하한 $+\Theta(n)$을 증명하지 않는다. 평균오류 기준 $T=n, \delta=3/4$에서는 원문 L84의 $\mathbb{E}[R_n]\le 4$를 이용해 최대 섬유 라벨 1개만 $\lceil\log_2 n\rceil$비트로 전송하면 평균 정확도 $\ge \mathbb{E}[1/R_n]\ge 1/4$($n=128$ 시뮬레이션 `0.7076`)를 얻어 $L^*=O(\log n)$이 되므로 $+\Theta(n)$과 모순이다. L58을 **$+O(n)$**으로 정정하며, $T=n$ 임계 율-왜곡 법칙은 열린 문제로 남긴다(고정 $\delta, T=o(n)$ 선도항과 L50–55 부등식 자체는 유지).
+
+> **[정오의 날 추보 · `HOL-001-20`]** (1) 최악오류 기준에서도 $T=1$에서 나머지가 $n[(1-\delta)-h_2(\delta)]+O(\log n)$이므로 $\delta^*\approx 0.227092$에서 선형 항이 0이 되어 $+\Theta(n)$이 거짓이다($+O(n)$은 모든 $\delta$에서 균일 성립). (2) L7 "붕괴 시점 $T\gg n$" 정정: $\delta=0$ 무오류 메모리는 $T=4n$에서도 여전히 $n$에 선형이며 $O(\log n)$ 붕괴에는 $T=\Omega(n\ln n)$이 필요하다. 반면 평균오류 $\delta>0$에서는 $T\ge n\ln(1/\delta)$에서 이미 $\lceil\log_2 n\rceil$비트로 충분하다. (3) `1,940/1,940` 인증은 부호화·복호화를 실행하지 않는 산술적 항등식 검사이며 Rényi 표 22행 중 9행은 하한 `0` 잘림으로 자동 통과한다(세 명시적 부등식과 정리 29.2 자체는 유효).
 
 
 #### Proof of Theorem 29.1
@@ -227,6 +231,8 @@ Study 29 completes an unexpected conceptual triad across Studies 27–29 and rec
 
 1. **Study 27 (Diophantine Price):** Maintaining coherent phase memory on the probability simplex demands algebraic state-space blowup $N(\alpha, r) = \Theta((1-r)^{-1/3})$ governed by Diophantine approximation.
 2. **Study 28 (Thermodynamic Price):** Maintaining stationary positive phase memory demands irreducible path-space entropy production $\sigma \ge a_\infty \log\frac{1+a_\infty}{1-a_\infty}$ (exact in the $N\to\infty$ circulant limit after the Hallway Scholars' Jensen strengthening).
+
+> **[정오의 날 추보 · `HOL-001-10`]** 위 Study 28 하한 $\sigma \ge a_\infty\log\frac{1+a_\infty}{1-a_\infty}$는 **순환 행렬 또는 상수-모듈러스 고유벡터 사슬(정리 28.4)**에 한정된다. 일반 정상 양의 위상 기억에는 정리 28.3을 인용해야 한다(정리 28.1의 4상태 냉각 저장소는 $r=1/2$에서 $\sigma=0.0348 < 0.5493$).
 3. **Study 29 (Binding-Order / Partition-Memory Price):** Deferring *which context matters* (late binding) costs $(1-\delta)n\log_2\frac{n}{T+1} + \Theta(n)$ bits versus $\lceil \log_2 n \rceil$ bits for early binding—a gap that irreversible coalescence cannot close until trajectories actually synchronize ($T \gg n$).
 
 **Connection to Skolem Relation Lifting (Studies 18–20):** In Studies 18–20, we discovered that turning a conditional action–world law into a higher-order relational object (a *Skolem function* $i \mapsto F_T(i)$) bridges reasoning layers that lower-level observation variables cannot bridge. Study 29 quantifies the exact **compression price of carrying that Skolem object through time**:

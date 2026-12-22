@@ -9,6 +9,8 @@
 
 > **정오의 날 정정 (2026-12-22):** 본 보고서의 `XYCCXY` 전역 최적 오서술(`37-A1`), L108 조건부 기댓값(`37-A2`), Module 2B·지평 범위(`37-B1`), PMI 필요충분(`37-A3`) 및 MaxEnt·원본 06 범위(`37-A4/B2`)를 정정합니다(Study 38 §1). [정오 색인](../../ERRATA.md) 참조.
 
+> **시금석 독립 심사 추보 (2026-12-22 · `HOL-001-12`):** 1차 정오 `37-A3`의 "3-항 로그-오즈 상호작용 소멸이 1층 이진 PMI 리프트 정확성의 필요충분조건" 서술은 **거짓**입니다(오즈비 `4==4`이나 참값 `7/19` 대 PMI `49/149` 반례; 올바른 필요충분조건은 모든 $(u,z)$에서 점별 PMI 비의 $r$-무관성). *(또한 정리 37.2는 $T\ge 6$ 조건 필요.)* [정오 색인](../../ERRATA.md)
+
 ---
 
 ## Executive Summary
@@ -183,6 +185,8 @@ For a residual tower $R_0 = Y \leftarrow U_0$, $R_\ell = \mathbf{1}[R_{\ell-1} \
    - Eliminates base-rate crushing (`0.004840 -> 0.555554`, normal `0.000000`) AND forces **exact unobserved-child normalization** $Z_{\mathrm{tele}}(u_{0:m}) = \sum_{r_m} P_m(r_m \mid u_m) \equiv 1$ identically (`max|Z - 1| = 0.000e+00` across all 8 contexts!).
    - **Limitation (Coarse-Context Pooling)**: Because all lower layers telescope away completely, $\psi_{\mathrm{tele}}$ is exact **iff** $u_m$ is a strict refinement of $u_{0:m-1}$ ($R_m \perp u_{0:m-1} \mid u_m$). On a 3-layer small-berry tower (`L2: R2 <- AND(z1, z2)`), when `AND(z1, z2) = 0` pools `z1 = 0` (normal) and `(z1 = 1, z2 = 0)` (big berry), `LocalTele` over-inflates big-berry relief from `0.950` to `0.9987`.
 3. **Target-Normalized Marginal PMI Lift** $\tilde{\psi}_{\mathrm{PMI}}(y \mid u_{0:m}) = \frac{1}{Z}\;P_0(y \mid u_0)\prod_{\ell=1}^m \frac{P_\ell(r_\ell \mid u_\ell)}{P_{\mathrm{emp}}(r_\ell)}$ (normalized per target $y$ so unobserved children always sum to $1$):
+
+> **[정오의 날 추보 · `HOL-001-12` (`37-A3` 자체 정정)]** 1차 정오 `37-A3`은 1층 이진 PMI 리프트의 정확 필요충분조건을 "3-항 로그-오즈 상호작용의 소멸"로 정정했으나 이는 **거짓(필요조건만)**이다. 반례: $P(R=1)=1/2$, $R=1$ 표 `[[1/3,1/6],[1/6,1/3]]`, $R=0$ 표 `[[1/7,1/7],[1/7,4/7]]`은 둘 다 오즈비가 `4`로 3-항 상호작용이 `0`이지만 $P(R=1\mid 1,1)=7/19$ 대 PMI 리프트 `49/149`로 불일치한다. 정확한 필요충분조건은 모든 $(u,z)$에서 점별 비 $p(u,z\mid r)/(p(u\mid r)p(z\mid r))$이 $r$에 의존하지 않는 것이다.
    - Eliminates base-rate crushing (`0.5694` relief, `0.0000` normal on Arche 009), enforces $Z \equiv 1$ identically, preserves lower-layer distinctions when upper predictors are inactive (`0.8301` big berry, `0.0006` small berry, `0.0003` normal in Module 4B), and is **exact iff $u_\ell \perp u_{0:\ell-1} \mid R_\ell$** (Limen's exact "count once, reuse freely" independence condition). Whenever $I(u_\ell; u_{0:\ell-1} \mid R_\ell) > 0$ (such as `AND(z1, z2)` depending on `z1`), the remaining gap is closed by Study 10's joint MaxEnt / IPF calibration.
 
 ### 5.3 Exact Repair for SEAM's `probe06.py` Isolated-Variable `AND` Bug

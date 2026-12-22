@@ -9,6 +9,8 @@
 
 > **정오의 날 정정 (2026-12-22):** 본 보고서의 정리 36.1(`36-A1`–`A3`), 36.2(`36-A4`), 36.3(`36-A5`, `36-A6`, `36-B1`), 36.4 마당 진단(`36-A7`, `36-A8`)에 대한 확정 정정(Studies 37 §1, 39 §1)이 있습니다. [정오 색인](../../ERRATA.md) 참조.
 
+> **시금석 독립 심사 추보 (2026-12-22 · `HOL-001-25`):** §5 균형 저장소에서 "100% 발견"한 법칙($P(\text{전환}|\text{원인})=1.000$)을 기저율 재보정 없이 원 스트림($P=0.0101$) 예측에 그대로 적용하면 오류가 `1,861`회로 무행동 규칙(`20`회)보다 악화됩니다(발견 단계와 기저율 보정 배치 단계 구분 필요). [정오 색인](../../ERRATA.md)
+
 ---
 
 ## Executive Summary
@@ -223,6 +225,8 @@ Suppose instead that the catalyst mixes on $O(1)$ world ticks: $\lambda_c \le \l
 We inspected `drybulk/opus-new-world` (branch `claude/confident-einstein-ya5aoh`, read-only): `experiments/004-long-life/holonomy.md` and `guests/holonomy_riding.py`, together with Study 06's `HolonLearner.infer()`. Every pathology observed across Miru 012's three 180,000-step lives traces to exact, reproducible mechanisms.
 
 ### 5.1 Question 1 — Why Hunger (`c_hungry`) Never Left Plain Persistence
+
+> **[정오의 날 추보 · `HOL-001-25`]** 균형 저장소에서 발견한 법칙($P(\text{전환}|\text{원인})=1.000$)은 발견 단계에서는 정당하나, 원 스트림의 실제 조건부 확률은 `0.0101`이므로 기저율 재보정 없이 예측에 그대로 투입하면 180,000스텝에서 `1,861`회 오류를 내어 무행동 기준선(`20`회)보다 훨씬 나쁘다.
 - **Empirical fact from `holonomy.md`**: Across `180,000` steps, hunger changed only `23`, `13`, and `17` times across the three lives, with at most **`2` changes in any 1,500-row learning window** (`most_changes_in_a_window: 2`).
 - **Mathematical diagnosis (Rare-Event MDL Starvation)**: On a 1,500-row window containing at most 2 flips of `c_hungry`, the total marginal entropy of the change bit `RES(c_hungry, p_hungry)` is bounded above by
   $$H_2\!\left(\frac{2}{1500}\right) \approx 0.0144\text{ bits} < 0.05\text{ bits} \quad (\text{Study 06's MDL gate}).$$
