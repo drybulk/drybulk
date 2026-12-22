@@ -1,0 +1,64 @@
+================================================================================
+MODULE 1: THEOREM 39.1 (EXACT FRACTION DEMIXING) & HALLWAY 039 CLOSURE
+================================================================================
+  [EXACT PASS] Relational parity x0*x1*x2: C_0=0, C_1=0, C_3=0 | C_{0,1}=0.37422, C_2=0.18954 | Sign(-f) invariant: True
+  [EXACT PASS] gpt-6.3-astra AND_2 counterexample on A={0,1}: C_0=0.33413 (= q(1+rho_A)/4 != 0!), C_A=0.11694
+  [EXACT PASS] Independent persistent bits (rho=0.80, nu=0.05): PARITY_3=0.18662, MAJ_3=0.11956, AND_3=0.05905 (irrel=0)
+  [Hallway 039 Closure] Boundary strip lam=0.005: E1[B]-E0[B]=0.2265106774 -> exact limit (2+e^-3)/9=0.2277541187
+
+================================================================================
+MODULE 2: EXPERIMENT 39.2 — 175.223'S TWO-OBSERVER DREAM SCENE (d=64, FIXED k=3)
+================================================================================
+  [Honest Sequential Baselines on World 2] Repeat y_{t-1}: 68.62%, L0-c filter (y_{t-1}*x_{c,t-1}*x_{c,t}): 75.58% | Fresh-Reset Baseline (withheld label history): 50.00% (Bayes opt: 95.00%)
+  [World 1 Autonomous Acquisition (d=64, k=3, M_old=5 noisy 2-XORs)]: recovered exact 5/5 bound pairs in 20/20 seeds.
+
+  [Tight Budget (T=9,000) | 20 seeds | Theo hit: Cold B <= 1.0%, Unbound <= 40.0%]
+  Arm                                        |    Hit | Reset Acc | Med Tick
+  --------------------------------------------------------------------------
+  World-1 Raw Log Only (no W2 inquiry)       |   0/20 |    50.00% |      N/A
+  Full Observer A (Has L_A, A-queries)       | 20/20  |    95.11% |     4484
+  Yoked-B on A-queries (NO L_A, A-queries)   | 20/20  |    95.11% |     4522
+  Unbound-Addr B_addr (10 addrs, 45 pairs)   | 11/20  |    74.80% |     6564
+  Yoked-A on B-queries (Has L_A, B-queries)  |  0/20  |    50.00% |      N/A
+  Cold Observer B (NO L_A, B-queries)        |  0/20  |    50.00% |      N/A
+
+  [Standard Budget (T=24,000) | 20 seeds | Theo hit: Cold B <= 3.7%, Unbound <= 100.0%]
+  Arm                                        |    Hit | Reset Acc | Med Tick
+  --------------------------------------------------------------------------
+  World-1 Raw Log Only (no W2 inquiry)       |   0/20 |    50.00% |      N/A
+  Full Observer A (Has L_A, A-queries)       | 20/20  |    95.11% |     4484
+  Yoked-B on A-queries (NO L_A, A-queries)   | 20/20  |    95.11% |     4522
+  Unbound-Addr B_addr (10 addrs, 45 pairs)   | 19/20  |    92.79% |     8980
+  Yoked-A on B-queries (Has L_A, B-queries)  |  0/20  |    50.00% |      N/A
+  Cold Observer B (NO L_A, B-queries)        |  0/20  |    50.00% |      N/A
+
+  [Negative-Transfer & P(reuse) Curve (T=24,000, 20 seeds, M_old=5)]
+    P(reuse)=0.00 | Full A:  1/20 (Reset Acc 52.28%) vs Cold B:  1/20 (Reset Acc 52.24%)
+    P(reuse)=0.25 | Full A:  6/20 (Reset Acc 63.57%) vs Cold B:  2/20 (Reset Acc 54.58%)
+    P(reuse)=0.50 | Full A: 10/20 (Reset Acc 72.48%) vs Cold B:  1/20 (Reset Acc 52.34%)
+    P(reuse)=1.00 | Full A: 20/20 (Reset Acc 94.99%) vs Cold B:  1/20 (Reset Acc 52.34%)
+
+================================================================================
+MODULE 3: THEOREM 39.3 — ANYTIME-VALID E-PROCESS VS FIXED-THRESHOLD PEEKING
+================================================================================
+  [indep_parity_null    | 50 seeds x 40k ticks, 50 peeks]: Fixed G(0.01) FP= 6/50 (12.0%), Fixed G(0.001) FP= 0/50 | e-Process(gamma=0.01) FP= 0/50 ( 0.0%), mean(E_n)=0.083
+  [dependent_MAJ3_null  | 50 seeds x 40k ticks, 50 peeks]: Fixed G(0.01) FP= 4/50 ( 8.0%), Fixed G(0.001) FP= 1/50 | e-Process(gamma=0.01) FP= 0/50 ( 0.0%), mean(E_n)=0.082
+  [H_1 Growth Rate (c=0.3742, s=0.2050, lam*=0.9127)]: Theoretical g*=0.10533 nats/pair vs Empirical Adaptive e-Process=0.09602 nats/pair (ratio=0.912)
+
+================================================================================
+MODULE 4: EXPERIMENT 39.4 — PREQUENTIAL RAF BACK-CREDIT, PARASITISM & K/M CEILING
+================================================================================
+  [4A. Maintenance vs. Parasitism under Finite Memory K=6 (10 seeds)]
+    Greedy Individual-Utility Pruning    | True R2=(R1*c) Intact:  0/10 | Parasite Alive:  0/10 (mean act=0.311)
+    In-Sample RAF Back-Credit            | True R2=(R1*c) Intact: 10/10 | Parasite Alive:  8/10 (mean act=0.998)
+    Online-Prequential RAF Back-Credit   | True R2=(R1*c) Intact: 10/10 | Parasite Alive:  0/10 (mean act=0.311)
+
+  [4B. Honest Cold K/M Retention Ceiling before World 2 (M=10 exchangeable pairs, 200 trials)]
+    Budget K=2/10: Empirical Retention= 19.5% vs Exact Theory K/M= 20.0%
+    Budget K=4/10: Empirical Retention= 33.5% vs Exact Theory K/M= 40.0%
+    Budget K=6/10: Empirical Retention= 63.0% vs Exact Theory K/M= 60.0%
+    Budget K=8/10: Empirical Retention= 80.0% vs Exact Theory K/M= 80.0%
+
+================================================================================
+ALL STUDY 39 MODULES PASSED VERIFICATION IN 60.24s
+================================================================================
