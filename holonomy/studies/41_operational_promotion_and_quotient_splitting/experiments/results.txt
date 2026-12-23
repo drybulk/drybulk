@@ -1,0 +1,69 @@
+==========================================================================================
+MODULE 1: EXACT RATIONAL (Fraction) VERIFICATION OF THEOREMS 41.1 - 41.4
+==========================================================================================
+[1A] Exact rational resetting-barrier hitting time & TV bound: PASS (d=4, T=10: exact P(hit)=111/512=0.216797 <= (T-d)*2^-d=3/8=0.375000)
+[1B] Exact rational Rank-1 vs Rank-2 barrier (Q=HG, det(H_split)=1, deterministic Rank-1 cap<=1/2 on u~Unif, exogenous constant=1/2): PASS
+[1C] Exact rational 2-stage cascade Markov solver (Thm 41.3): PASS (d1=6,d2=4 exact ticks: open_lb=3937, open_iid=43307, rank1_lb=217, rank1_iid=2387, dual_split=35)
+[1D] Exact rational anytime defensive-product e-process (Thm 41.4, n=8, 2 cells): interior (1/5,4/5),(1/2,1/2) exact E[Z_n]=1; boundary (0,1/2) supermartingale E[Z_n]=73/128<=1; E_n<=Z_n -> PASS
+
+==========================================================================================
+MODULE 2: DRIFT-BLINDNESS & LABEL-PERMUTATION INVARIANCE CERTIFICATE
+==========================================================================================
+[Drift-Blindness & Label-Permutation Certificate] Part A (hidden t_drift=1200 vs 99999 prefix): 1200/1200 bit-identical (mismatches=0); Part B (10 distinct random bit/action permutations on same world): Rank-2 split=10/10, W3 identified=10/10 -> PASS
+
+==========================================================================================
+MODULE 3: CONTINUOUS-LIFETIME ONTOLOGY-FREE BENCHMARK (20 SEEDS PER WORLD)
+==========================================================================================
+
+--- WORLD 1 (W1_clean): 2-Stage Recursive Cascade + Chirality Split + W3 ID (N=20, d1=6, d2=4, eta=0.0, T=4000; times capped at T) ---
+  Agent                    |  T_L1  | Split | L2Mat | min(T_L3,T) +/- SE | L3Vis | min(T_ID,T) | W3_ID
+  -----------------------------------------------------------------------------------------------------------
+  DualPromote-Split-Revise |   53.5 |  100% | 65.1% |    918.3 +/-  80.2 |  81.0 |      1594.2 | 19/20
+  Promote-NoSplit          |   53.5 |    0% | 25.7% |   1630.0 +/- 270.7 |   2.1 |      4000.0 |  0/20
+  Flat-RunLen-Active       |  624.1 |    0% | 22.7% |   3145.7 +/- 234.0 |   0.8 |      3909.7 |  1/20
+  Flat-Curiosity-M2        |  102.3 |    0% | 24.8% |   3692.5 +/- 207.7 |   0.1 |      4000.0 |  0/20
+  OpenLoop-Rand            |  156.8 |    0% | 25.7% |   3846.7 +/- 133.0 |   0.1 |      4000.0 |  0/20
+  Oracle                   |    7.0 |    0% | 80.0% |     35.0 +/-   0.0 | 114.0 |       140.0 | 20/20
+
+--- WORLD 2 (W2_noisy): Stochastic Noise (eta=0.10) on Level 2 & Level 3 (N=20, d1=6, d2=4, eta=0.1, T=5000; times capped at T) ---
+  Agent                    |  T_L1  | Split | L2Mat | min(T_L3,T) +/- SE | L3Vis | min(T_ID,T) | W3_ID
+  -----------------------------------------------------------------------------------------------------------
+  DualPromote-Split-Revise |   61.4 |   95% | 56.0% |   1405.7 +/- 142.0 |  81.3 |      2658.4 | 18/20
+  Promote-NoSplit          |   61.4 |    0% | 24.3% |   2070.7 +/- 341.3 |   2.2 |      5000.0 |  0/20
+  Flat-RunLen-Active       |  424.8 |    0% | 25.3% |   2625.8 +/- 390.4 |   1.4 |      4893.2 |  1/20
+  Flat-Curiosity-M2        |  111.0 |    0% | 26.2% |   4752.9 +/- 152.1 |   0.1 |      5000.0 |  0/20
+  OpenLoop-Rand            |  128.0 |    0% | 26.4% |   4574.1 +/- 249.7 |   0.1 |      5000.0 |  0/20
+  Oracle                   |    7.0 |    0% | 80.1% |     35.0 +/-   0.0 | 142.0 |       176.8 | 20/20
+
+--- WORLD 3 (W3_drift): Silent Mid-Lifetime Drift at t=2200 (ZERO Context ID) (N=20, d1=5, d2=4, eta=0.05, T=5500; times capped at T) ---
+  Agent                    |  T_L1  | Split | Revs | min(T_L3,T) +/- SE | PostL2 | PostDrL3 | PostID
+  ------------------------------------------------------------------------------------------------------
+  DualPromote-Split-Revise |   34.5 |  100% |  1.0 |    947.9 +/-  76.5 |  60.8% |     70.8 | 20/20
+  Promote-Split-NoRevise   |   34.5 |  100% |  0.0 |    947.9 +/-  76.5 |   0.0% |      0.0 |  0/20
+  Promote-NoSplit          |   34.5 |    0% |  1.2 |   2247.9 +/- 394.9 |  24.2% |      1.7 |  0/20
+  Flat-RunLen-Active       |  191.8 |    0% |  0.0 |   2992.7 +/- 458.7 |  23.4% |      0.6 |  0/20
+  Oracle                   |    6.0 |    0% |  0.0 |     30.0 +/-   0.0 |  80.0% |    110.0 | 20/20
+
+--- WORLD 4 (W4_exogenous): Specificity Control (Exogenous x; True Rank=1) (N=20, d1=6, d2=4, eta=0.0, T=4000; times capped at T) ---
+  Agent                    |  T_L1  | FalseSplit | PrepRank | L2Match | min(T_L3,T) +/- SE | L3Vis
+  --------------------------------------------------------------------------------------------------
+  DualPromote-Split-Revise |   59.2 |    0/20    |     1.00 |   23.6% |   1716.0 +/- 247.2 |   1.8
+  Promote-NoSplit          |   59.2 |    0/20    |     1.00 |   23.6% |   1716.0 +/- 247.2 |   1.8
+  Flat-RunLen-Active       |  525.1 |    0/20    |     1.00 |   25.6% |   2976.7 +/- 255.5 |   0.8
+
+--- WORLD 5 (W5_decoy): Honest Decoy Tax (+Controllable Decoy & Noise Bits, C=7) (N=20, d1=6, d2=4, eta=0.05, T=5000; times capped at T) ---
+  Agent                    |  T_L1  | Split | L2Mat | min(T_L3,T) +/- SE | L3Vis | min(T_ID,T) | W3_ID | DecoyT
+  --------------------------------------------------------------------------------------------------------------------
+  DualPromote-Split-Revise |   77.5 |  100% | 64.1% |   1145.5 +/- 129.3 |  99.7 |      2006.1 | 20/20 |  841.8
+  Promote-NoSplit          |   77.5 |    0% | 24.6% |   2191.8 +/- 375.7 |   1.9 |      5000.0 |  0/20 |  285.6
+  Flat-RunLen-Active       |  128.9 |    0% | 25.9% |   4919.1 +/-  80.9 |   0.1 |      5000.0 |  0/20 |    0.0
+  Oracle                   |    7.0 |    0% | 80.1% |     35.0 +/-   0.0 | 142.0 |       148.8 | 20/20 |    0.0
+
+--- WORLD 6 (W6_scaling): Depth Scaling Sweep (N=20, eta=0.0, T=6000) ---
+  (d1,d2) | DualPromote T_L3 (W3_ID) | NoSplit T_L3 (W3_ID) | FlatRunLen T_L3 (W3_ID) | OpenLoop T_L3 | Oracle T_L3
+  ----------------------------------------------------------------------------------------------------------------
+  ( 4, 3) |   461.2 ( 95%)           |   515.8 (  0%)       |  1043.0 ( 90%)          |        2367.7 |        20.0
+  ( 6, 4) |  1137.2 ( 95%)           |  1757.3 (  0%)       |  2658.6 ( 10%)          |        5025.9 |        35.0
+  ( 8, 5) |  1473.0 (100%)           |  4707.8 (  0%)       |  5257.1 (  0%)          |        5997.6 |        54.0
+
+Total runtime: 78.68s
