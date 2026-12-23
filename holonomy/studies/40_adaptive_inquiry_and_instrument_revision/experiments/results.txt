@@ -1,0 +1,107 @@
+========================================================================================
+MODULE 1: EXACT RATIONAL (Fraction) & FLOATING-POINT VERIFICATION OF THEOREMS 40.1 & 40.2
+========================================================================================
+[1A] Exact rational signed triangle & inversion: PASS (s0^2=16/25, r01*r02/r12=16/25, Z2 gauge & boundary check exact)
+[1B] Exact rational orientation-anchor symmetry (k=5 unanchored views, 32 outcomes): max|P(+s)-P(-s)| = 0 -> PASS
+[1C] Exact rational correlated-disturbance equivalence (multiplicative & gated-blanking M=3): max diff = 0 -> PASS
+[1D] Exact rational gated match covariance: exact=27/625 == (1/4)p(1-p)s1*s2=27/625 -> PASS
+[1E] IEEE-754 float log-loss identity check: E[l_cold - l_mod]=0.18267251 == I(Y2;X1)=0.18267251 (err=2.8e-17) -> PASS
+[1F] Exact rational L-state wasted-tick threshold: L=2:0, L=3:1/2, L=4:1, L=5:3/2, L=6:2 (strict audit win for L>=5) -> PASS
+
+==========================================================================================================
+MODULE 2: PHASE-BLIND LIFELONG OBSERVER BENCHMARK (20 SEEDS 4000..4019, K=8, L=5, M=6, T=360)
+==========================================================================================================
+[Phase-Blindness & Context-Label-Invariance Replay Certificate] Part A (scrambled IDs (0, 1, 2, 3, 4, 5)->(91, 17, 42, 8, 703, 55)): 120/120 identical; Part B (hidden t_novel=60 vs 999 prefix): 60/60 identical (mismatches=0) -> PASS
+
+--- WORLD A: Instrument State Shift (a* shifts X=0 -> unseen X_new; unseen (a*,b*) optimal) ---
+  Agent                | Cn LL(all) +/- SE | Cn LL(1..25) |  FullLL |  NewTgt | TailAcc | OptPrb | CnAud
+  ------------------------------------------------------------------------------------------------------
+  Comp-VOI             |  0.3217 +/-0.0138 |       0.5114 |  0.4383 |  0.3360 |   92.9% | 100.0% |  9.25
+  Comp-RandAudit       |  0.4786 +/-0.0376 |       0.6541 |  0.4998 |  0.4711 |   78.6% |  60.2% | 11.90
+  Comp-NoAudit-Post    |  0.5012 +/-0.0341 |       0.6436 |  0.5082 |  0.5350 |   82.5% |  69.5% |  0.00
+  Comp-NoAudit         |  0.6818 +/-0.0024 |       0.6814 |  0.6836 |  0.7046 |   60.1% |   5.0% |  0.00
+  Direct-LeverGrouped  |  0.4403 +/-0.0300 |       0.6639 |  0.5254 |  0.4783 |   88.4% |  86.3% |  0.00
+  Direct-Joint-Pooled  |  0.4229 +/-0.0234 |       0.6861 |  0.5176 |  0.4828 |   91.4% |  93.7% |  0.00
+  Direct-PerTarget     |  0.5435 +/-0.0288 |       0.6801 |  0.5978 |  0.5720 |   72.2% |  52.0% |  0.00
+  Frozen-R1            |  0.7209 +/-0.0022 |       0.8155 |  0.5947 |  0.6925 |   50.0% |   0.0% |  0.00
+  Target-Blaming       |  0.7083 +/-0.0007 |       0.7556 |  0.5899 |  0.6920 |   50.0% |   0.0% |  0.00
+  Fixed-Policy-RevR1   |  0.6952 +/-0.0004 |       0.7012 |  0.5841 |  0.6921 |   50.4% |   0.0% |  0.00
+  Oracle               |  0.2475 +/-0.0058 |       0.2511 |  0.2554 |  0.2155 |   93.7% | 100.0% |  0.00
+
+--- WORLD B: Instrument Breakdown to Noise (a* -> Unif; must abandon a* for a_bak) ---
+  Agent                | Cn LL(all) +/- SE | Cn LL(1..25) |  FullLL |  NewTgt | TailAcc | OptPrb | CnAud
+  ------------------------------------------------------------------------------------------------------
+  Comp-VOI             |  0.3492 +/-0.0206 |       0.5901 |  0.4486 |  0.3508 |   91.4% |  96.8% | 12.95
+  Comp-RandAudit       |  0.4058 +/-0.0190 |       0.5868 |  0.4706 |  0.5096 |   89.4% |  92.3% | 11.95
+  Comp-NoAudit-Post    |  0.4555 +/-0.0304 |       0.6673 |  0.4875 |  0.5299 |   86.5% |  81.2% |  0.00
+  Comp-NoAudit         |  0.6772 +/-0.0020 |       0.6813 |  0.6816 |  0.6835 |   60.4% |   5.3% |  0.00
+  Direct-LeverGrouped  |  0.4530 +/-0.0340 |       0.6371 |  0.5297 |  0.5327 |   89.8% |  89.3% |  0.00
+  Direct-Joint-Pooled  |  0.4223 +/-0.0265 |       0.6555 |  0.5174 |  0.4348 |   90.1% |  94.2% |  0.00
+  Direct-PerTarget     |  0.5650 +/-0.0264 |       0.7285 |  0.6051 |  0.6508 |   79.4% |  66.3% |  0.00
+  Frozen-R1            |  0.7208 +/-0.0042 |       0.8103 |  0.5933 |  0.7067 |   58.9% |   0.0% |  0.00
+  Target-Blaming       |  0.7038 +/-0.0024 |       0.7495 |  0.5868 |  0.6994 |   58.9% |   0.0% |  0.00
+  Fixed-Policy-RevR1   |  0.6826 +/-0.0017 |       0.6917 |  0.5782 |  0.7037 |   58.6% |   0.0% |  0.00
+  Oracle               |  0.2574 +/-0.0059 |       0.2681 |  0.2583 |  0.2282 |   93.4% | 100.0% |  0.00
+
+--- WORLD C: Isolated Target Fault (only Y^(0) breaks, R1 healthy; specificity control) ---
+  Agent                | Cn LL(all) +/- SE | Cn LL(1..25) |  FullLL |  NewTgt | TailAcc | OptPrb | CnAud
+  ------------------------------------------------------------------------------------------------------
+  Comp-VOI             |  0.3387 +/-0.0070 |       0.4003 |  0.4439 |  0.3044 |   87.4% | 100.0% |  1.90
+  Comp-RandAudit       |  0.3755 +/-0.0102 |       0.4210 |  0.4585 |  0.3957 |   84.5% |  92.0% | 11.85
+  Comp-NoAudit-Post    |  0.3481 +/-0.0184 |       0.3892 |  0.4487 |  0.3034 |   85.5% |  95.0% |  0.00
+  Comp-NoAudit         |  0.6826 +/-0.0014 |       0.6843 |  0.6833 |  0.6873 |   59.2% |   4.8% |  0.00
+  Direct-LeverGrouped  |  0.3831 +/-0.0240 |       0.4606 |  0.5023 |  0.3765 |   85.5% |  95.0% |  0.00
+  Direct-Joint-Pooled  |  0.3443 +/-0.0081 |       0.4279 |  0.4858 |  0.2884 |   86.8% | 100.0% |  0.00
+  Direct-PerTarget     |  0.6879 +/-0.0090 |       0.7153 |  0.6515 |  0.6948 |   57.4% |  21.2% |  0.00
+  Frozen-R1            |  0.3605 +/-0.0201 |       0.3725 |  0.4536 |  0.3099 |   82.9% |  90.0% |  0.00
+  Target-Blaming       |  0.3614 +/-0.0199 |       0.3766 |  0.4539 |  0.3106 |   82.9% |  90.0% |  0.00
+  Fixed-Policy-RevR1   |  0.3503 +/-0.0188 |       0.3822 |  0.4496 |  0.2897 |   84.9% |  95.0% |  0.00
+  Oracle               |  0.3249 +/-0.0043 |       0.3193 |  0.2847 |  0.2664 |   86.7% | 100.0% |  0.00
+
+--- WORLD D: Sham Context Change (new context ID, physics identical; false-alarm control) ---
+  Agent                | Cn LL(all) +/- SE | Cn LL(1..25) |  FullLL |  NewTgt | TailAcc | OptPrb | CnAud
+  ------------------------------------------------------------------------------------------------------
+  Comp-VOI             |  0.2698 +/-0.0076 |       0.3349 |  0.4169 |  0.2402 |   93.4% | 100.0% |  1.80
+  Comp-RandAudit       |  0.3107 +/-0.0085 |       0.3537 |  0.4335 |  0.3842 |   89.8% |  92.0% | 11.85
+  Comp-NoAudit-Post    |  0.2844 +/-0.0218 |       0.3075 |  0.4237 |  0.2761 |   91.7% |  95.0% |  0.00
+  Comp-NoAudit         |  0.6804 +/-0.0025 |       0.6834 |  0.6823 |  0.6882 |   60.0% |   6.3% |  0.00
+  Direct-LeverGrouped  |  0.3036 +/-0.0177 |       0.4057 |  0.4710 |  0.3413 |   93.5% | 100.0% |  0.00
+  Direct-Joint-Pooled  |  0.2915 +/-0.0162 |       0.3723 |  0.4653 |  0.2906 |   91.8% |  95.0% |  0.00
+  Direct-PerTarget     |  0.5679 +/-0.0235 |       0.6928 |  0.6046 |  0.6070 |   72.4% |  49.7% |  0.00
+  Frozen-R1            |  0.2981 +/-0.0237 |       0.2968 |  0.4296 |  0.2870 |   88.5% |  90.0% |  0.00
+  Target-Blaming       |  0.2999 +/-0.0235 |       0.3059 |  0.4303 |  0.2876 |   88.5% |  90.0% |  0.00
+  Fixed-Policy-RevR1   |  0.2857 +/-0.0223 |       0.3064 |  0.4247 |  0.2683 |   90.8% |  95.0% |  0.00
+  Oracle               |  0.2571 +/-0.0051 |       0.2358 |  0.2584 |  0.2664 |   93.5% | 100.0% |  0.00
+
+==========================================================================================================
+MODULE 3: HONEST BOUNDARY, SCALING & IMPOSSIBILITY CONTROLS (3A: 5000..5019, 3B: 6000..6019, 3C: 7000..7019)
+==========================================================================================================
+--- Control 3A: Correlated Downstream Disturbance D_t (d=0.65, R1 stays healthy! seeds 5000..5019) ---
+  Comp-VOI             | Cn LL=0.6679+/-0.0044 | OptPrb= 79.3% | CnAud=16.90 | P(a* healthy)=0.956 | E[d]=0.600 (true 0.65)
+  Comp-RandAudit       | Cn LL=0.6912+/-0.0023 | OptPrb= 25.8% | CnAud=11.75 | P(a* healthy)=0.346 | E[d]=0.488 (true 0.65)
+  Comp-NoAudit-Post    | Cn LL=0.6918+/-0.0013 | OptPrb= 21.8% | CnAud= 0.00 | P(a* healthy)=0.174 | E[d]=0.408 (true 0.65)
+  Comp-NoAudit         | Cn LL=0.6934+/-0.0009 | OptPrb=  4.2% | CnAud= 0.00 | P(a* healthy)=0.100 | E[d]=0.145 (true 0.65)
+  Direct-LeverGrouped  | Cn LL=0.7132+/-0.0020 | OptPrb=  1.8% | CnAud= 0.00 | P(a* healthy)=nan | E[d]=nan (true 0.65)
+  Direct-Joint-Pooled  | Cn LL=0.7100+/-0.0017 | OptPrb= 14.2% | CnAud= 0.00 | P(a* healthy)=nan | E[d]=nan (true 0.65)
+  Oracle               | Cn LL=0.6452+/-0.0045 | OptPrb=100.0% | CnAud= 0.00 | P(a* healthy)=nan | E[d]=nan (true 0.65)
+
+--- Control 3B: Scaling Sweep on World A (seeds 6000..6019; independent from Mod 2 seeds 4000..4019) ---
+  (K, M)   |  Comp-VOI | NoAudPost |   LevGrp | Dir-Joint |  Oracle | Gain vs Joint (SE) | CnAud
+  ----------------------------------------------------------------------------------------------
+  ( 2, 1)  |    0.4721 |    0.7012 |   0.6632 |    0.6609 |  0.2639 | +0.1888+/-0.0323   |  3.30
+  ( 4, 1)  |    0.5663 |    0.7032 |   0.6892 |    0.7016 |  0.2690 | +0.1353+/-0.0314   |  7.60
+  ( 4, 6)  |    0.4163 |    0.5994 |   0.6400 |    0.6225 |  0.2435 | +0.2062+/-0.0401   |  5.45
+  ( 8, 6)  |    0.5133 |    0.6836 |   0.6560 |    0.6687 |  0.2341 | +0.1553+/-0.0381   | 10.30
+  (12, 6)  |    0.4907 |    0.6531 |   0.6703 |    0.6765 |  0.2316 | +0.1857+/-0.0358   | 11.90
+  (16, 6)  |    0.5039 |    0.6650 |   0.6619 |    0.6702 |  0.2341 | +0.1663+/-0.0428   | 12.55
+
+--- Control 3C: Composition Gate Break (World E: G[0,:] shifts, R1 healthy; seeds 7000..7019) ---
+  Comp-VOI             | Cn LL=0.3433+/-0.0114 | LL25=0.6439 | OptPrb=100.0% | CnAud=11.85 | RevGate=19/20 (t=26.4t)
+  Comp-RandAudit       | Cn LL=0.4720+/-0.0281 | LL25=0.6521 | OptPrb= 76.5% | CnAud=11.95 | RevGate=9/20  (t=55.1t)
+  Comp-NoAudit-Post    | Cn LL=0.4659+/-0.0377 | LL25=0.6314 | OptPrb= 70.2% | CnAud= 0.00 | RevGate=4/20  (t=73.8t)
+  Direct-LeverGrouped  | Cn LL=0.3899+/-0.0343 | LL25=0.5877 | OptPrb= 85.0% | CnAud= 0.00 | RevGate=N/A   (t=N/A)
+  Direct-Joint-Pooled  | Cn LL=0.3736+/-0.0177 | LL25=0.6194 | OptPrb=100.0% | CnAud= 0.00 | RevGate=N/A   (t=N/A)
+  Frozen-R1            | Cn LL=0.7185+/-0.0014 | LL25=0.8118 | OptPrb=  0.0% | CnAud= 0.00 | RevGate=0/20  (t=N/A)
+  Oracle               | Cn LL=0.2399+/-0.0052 | LL25=0.2353 | OptPrb=100.0% | CnAud= 0.00 | RevGate=N/A   (t=N/A)
+
+Total runtime: 289.77s
