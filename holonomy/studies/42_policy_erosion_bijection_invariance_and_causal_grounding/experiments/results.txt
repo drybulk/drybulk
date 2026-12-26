@@ -1,0 +1,98 @@
+==============================================================================================
+MODULE 1: EXACT RATIONAL (Fraction) VERIFICATION OF THEOREMS 42.1 - 42.4
+==============================================================================================
+[1A] Thm 42.1 policy conflation & counterfactual starvation: PASS (P_pi0=17/20, arm-cond proxy=16/25, uncond-pi1 true=9/100, eps=0 TV=0)
+[1B] Thm 42.2 Lifetime-alpha ub=64/63125=0.001014; SR exact martingale (n=8, A=5, 256 paths): E[S_8]=8, E[tau^8]=E[S_{tau^8}]=4.85006 >= A*P(tau<=8)=3.63755 -> PASS
+[1C] Thm 42.3 S_32 population equivariance (id==m^s==rand: 4 modes), persistent-nuisance fragmentation k=0..3 -> [2, 4, 8, 16] modes, 3-bit post-parity entanglement exact, norm-erasure gap=0.271026 bits -> PASS
+[1D] Thm 42.4 Hallway marginal-null exact e-values (n=12: 53617/512=104.7207, n=18: 147760409/32768=4509.2898); randomized do(V) null E[Z_8^do]=1, E_8^do<=Z_8^do -> PASS
+
+==============================================================================================
+MODULE 2: EXACT S_32 BIJECTION EQUIVARIANCE REPLAY CERTIFICATE
+==============================================================================================
+[Exact S_32 Bijection Equivariance Certificate] Coupled physical replay across (id, m->m^s, 3 distinct random nonlinear Phi in S_32): 4000/4000 actions BIT-IDENTICAL across all 5 encodings (mismatches=0), all 5 identify W3 -> PASS
+
+==================================================================================================
+EXPERIMENT 1: PLUMBLINE SELF-EROSION & COUNTERFACTUAL MONITORING TRADEOFF (N=20 SEEDS)
+==================================================================================================
+
+--- 1A. Stationary Control (NO drift, NO proxy break; T=2400) [Simple-Baseline-Wins Check] ---
+  Learner                          | Mean Regret +/- SE | EndAlive | TotFA(Runs)/NullPrb | Bytes
+  ------------------------------------------------------------------------------------------------
+  ArmCond-SuffStat-Greedy (eps=0)  |      20.43 +/- 0.55 |     100% |     0( 0/20) /    0 |  8422
+  Simple-Uncond-Window (W=150)     |     644.79 +/- 4.11 |       0% |     0( 0/20) /    0 |  8919
+  ArmCond-Window-Greedy (W=150)    |     605.00 +/- 4.16 |       0% |     0( 0/20) /    0 |  9476
+  ArmCond-SR-Probe (eps=0.02)      |      32.64 +/- 0.75 |     100% |     1( 1/20) /  444 |  8491
+  ArmCond-SR-Probe (eps=0.05)      |      52.85 +/- 1.03 |     100% |     1( 1/20) / 1179 |  8491
+  Periodic-SR-Probe (P=20)         |      51.40 +/- 0.58 |     100% |     2( 2/20) / 1126 |  8492
+  Adaptive-Burst-SR (P=50)         |      37.81 +/- 0.59 |     100% |     0( 0/20) /  632 |  8492
+
+--- 1B. Proxy Break (t=400) + Noisy Release (t=1800, 0.85->0.15; T=3600; delay cap=1800) ---
+  Learner                          | TotReg | PreReg | Det(k/N)  | min(Del,1800) | TotFA(Runs)/NullPrb
+  ------------------------------------------------------------------------------------------------------
+  Simple-Uncond-Window (W=150)     |  479.1 |  383.3 | N/A(nodet) |           N/A |                 N/A
+  ArmCond-Window-Greedy (W=150)    |  439.3 |  383.3 | N/A(nodet) |           N/A |                 N/A
+  ArmCond-SuffStat-Greedy (eps=0)  |  197.3 |   41.2 | N/A(nodet) |           N/A |                 N/A
+  ArmCond-LifetimeAlpha (decay)    |  197.4 |   39.9 |  0/20     |        1800.0 |     0( 0/20) /   98
+  ArmCond-NonResetE (eps=0.05)     |  153.9 |   42.1 | 16/20     |        1229.3 |     2( 2/20) /  848
+  ArmCond-SR-Probe (eps=0.02)      |   84.6 |   36.7 | 20/20     |         351.2 |     1( 1/20) /  320
+  ArmCond-SR-Probe (eps=0.05)      |   79.2 |   42.1 | 20/20     |         179.9 |     2( 2/20) /  848
+  ArmCond-SR-Probe (eps=0.10)      |   90.2 |   54.6 | 20/20     |         101.8 |     2( 2/20) / 1757
+  Periodic-SR-Probe (P=20)         |   72.4 |   36.3 | 20/20     |         168.2 |     1( 1/20) /  840
+  Adaptive-Burst-SR (P=50)         |   61.9 |   34.2 | 20/20     |          82.7 |     2( 2/20) /  521
+
+==================================================================================================
+EXPERIMENT 2: S_32 BIJECTION INVARIANCE & PERSISTENT-NUISANCE FRAGMENTATION (N=20)
+==================================================================================================
+
+--- 2A. Invertible Sensory Re-encoding on W1_clean (d1=6, d2=4, eta=0, T=4000) ---
+  Observer           | Encoding | L3 Discharges | W3 Identified | LiveStateBytes
+  ------------------------------------------------------------------------------
+  Study41-Coord      | id       |         80.95 | 19/20         |         155221
+  Study41-Coord      | m_xor_s  |          0.15 |  0/20         |           6252
+  Study41-Coord      | rand_bij |          0.25 |  0/20         |         110438
+  SymbolQuotient-S32 | id       |         63.10 | 18/20         |          17518
+  SymbolQuotient-S32 | m_xor_s  |         63.10 | 18/20         |          17502
+  SymbolQuotient-S32 | rand_bij |         63.10 | 18/20         |          17498
+  [All-Seed Equivariance Check] SymbolQuotient-S32 across ALL 20 seeds x 3 encodings (80000 coupled ticks): mismatches=0 -> PASS
+
+--- 2B. Persistent-Nuisance Fragmentation (rand_bij over |O|=2^(5+k_extra), d1=2, N=10) ---
+  Regime (k persist) | |O| | Fixed(360t) Modes | Scaled(Ticks) Modes (Exact/10) | Theory | Bytes
+  ------------------------------------------------------------------------------------------------
+  k=0 (resampled u)  |  32 |               1.2 |             1.2 ( 360t,  2/10) |      2 |  7474
+  k=1 (persistent u) |  32 |               3.9 |             3.9 ( 360t,  9/10) |      4 |  7469
+  k=2 (+1 persist)   |  64 |               7.6 |             7.9 ( 800t,  7/10) |      8 |  9512
+  k=3 (+2 persist)   | 128 |              12.1 |            15.8 (2000t,  5/10) |     16 | 13759
+
+==================================================================================================
+EXPERIMENT 3: MEANING-ONLY DRIFT (m=1 INTACT, x FLIPS IN s=0 ONLY AT t=2200; N=20)
+==================================================================================================
+  Observer                  | Revs(Pre/L0/L1) | ClaimRk | TrueRk | PostL2 | PostL3 | min(T_rec,3300) | PostID
+  ----------------------------------------------------------------------------------------------------------
+  Study41-BottomUp          | 0.00/0.00/1.10  |    2.00 |   1.00 |  24.1% |    2.7 |          3300.0 |  0/20
+  TopDown-SR-FullReset      | 0.00/1.00/0.00  |    1.90 |   1.90 |  57.9% |   63.2 |          1801.0 | 18/20
+  TopDown-SR-MeaningResplit | 0.00/0.00/1.00  |    2.00 |   2.00 |  61.9% |   73.0 |          1572.0 | 20/20
+  [Restricted Mean Diff (all 20 seeds, capped 3300): FullReset - MeaningResplit] = +228.9 +/- 117.6 ticks (faster on 13/20 seeds; 95% CI includes 0)
+  [Jointly-Recovered Descriptive Diff (18/20 seeds)] = +72.3 +/- 52.3 ticks
+
+==================================================================================================
+EXPERIMENT 4: COLLIDER TRAP VS RANDOMIZED do(V) VERIFICATION (N_null=200, N_causal=20)
+==================================================================================================
+  Collider Null (C=U^X, R=X, causal=0, N=200, alpha=0.05, T=120):
+    Obs-EValue-Only (collider-conditioned) : 200/200 (100.0%) FALSE CAUSAL CERTIFICATIONS
+    PreCond-DoVerify (randomized do(V))    :   1/200 (  0.5%) false certifications (target <= 5.0%)
+  True Causal Chirality (eta=0.10, N=20, alpha=0.05, T=120):
+    PreCond-DoVerify (randomized do(V))    :  20/20 (100.0%) certified (mean 15.5 samples)
+
+--- 4C. Honest 1-Pass Online Live State Resource Ledger (Endpoint Live State; Excludes Eval Logs) ---
+  Learner / Regime                           | Python Obj Bytes | Minimal Fixed-Width / Asymptotic Spec
+  ------------------------------------------------------------------------------------------------------
+  Exp1:ArmCond-SuffStat-Greedy (eps=0)       |             8422 | 16 int32 counters = 64 B (exact unbounded: O(log T) bits)
+  Exp1:ArmCond-SR-Probe (eps=0.05)           |             8491 | 64 B counters + 1 float64 SR scalar = 72 B
+  Exp1:Periodic-SR-Probe (P=20)              |             8492 | 64 B counters + 1 float64 SR + 1 int32 = 76 B
+  Exp1:Adaptive-Burst-SR (P=50)              |             8492 | 64 B counters + 1 float64 SR + 1 int32 = 76 B
+  Exp1:Simple-Uncond-Window (W=150)          |             8919 | 150-bit ring (19 B packed) + ptr/counters (~40-84 B)
+  Exp2:Study41-Coord(id)                     |           155221 | O(C^2*|A|) bit-cond tables + e-proc stats (~2-4 KiB C-struct)
+  Exp2:SymbolQuotient-S32(rand_bij)          |            17498 | Sparse O(|O_vis|*|A|*d_out)=O(2^k*|A|); dense table O(4^k*|A|)
+  Exp3:TopDown-SR-MeaningResplit             |           185892 | Study41 tables + 1 float64 SR scalar (+8 B incremental)
+
+Total runtime: 20.13s
