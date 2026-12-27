@@ -1,0 +1,121 @@
+Holonomy Study 45: How to Bind Relations — Complete Verification Suite
+Python 3.12.16 (stdlib only)
+
+==============================================================================
+MODULE 1: EXACT FRACTION & ALGEBRAIC VERIFICATION (THEOREMS 45.1 - 45.3)
+==============================================================================
+[1A] Thm 45.1 Exact Gauge Quotient (eta=1/10, all 27 len-3 schedules):
+     S3 (dim Hom=1): max TV(gauge-shifted) = 0, TV(non-gauge loop g1^3) = 16/25 (0.640000)
+     F2^2 (dim Hom=2): max TV(gauge-shifted) = 0, TV(non-gauge tri) = 16/25 (0.640000)
+     Zero-gauge groups: |Hom(Z5,F2)|=1 (dim 0), |Hom(A4,F2)|=1 (dim 0); S3 open-path Pr[diff=1]=1/2 exact.
+[1B] Thm 45.2 Exact Chain Attenuation (eta=1/10, rho=4/5, M=5):
+     Contiguous Order-4 S=(0,1,2,3): b(S)=2, exact E[(-1)^sum X] = 16/25 (0.640000) == rho^2
+     Scattered  Order-3 S=(0,2,4)  : b(S)=6, exact E[(-1)^sum X] = 4096/15625 (0.262144) == rho^6
+     Open subset        S=(0,2)    : b(S)=4, exact E[(-1)^sum X] = 0
+[1C] Thm 45.3 Exact Full-State Sum (F2^8, N=256, non-contiguous triple B=(0,1,2,3,4,5)):
+     Regime Q (linear)       : Pr[XOR iota(z_i)=0] = 1 (1.000000)  [pooling intact]
+     Regime NL-Partial (z0z1): Pr[XOR iota(z_i)=0] = 1 (1.000000)  [nonlinearity alone != collapse!]
+     Regime NL-Full (randbij): Pr[XOR iota(z_i)=0] = 1/32 (0.031250)  [pooling collapses; contiguous=1]
+[1D] Planted-Relation Oracle Bound: M=6, k=3 (N=20), q=4 queries => Pr[success] <= 1/4 (0.2500)
+[1E] Purely-Involutive S3 Cyclic Rotations (16 pairs): Unordered drop-x closes 4/16 (boundary-only), Ordered Van Kampen closes 16/16
+
+==============================================================================
+MODULE 2: PILLAR 1 — ONE PATH-CONGRUENCE PRINCIPLE ACROSS 4 ALGEBRAS
+==============================================================================
+
+--- [2A] Genuine Uniform Random Permutation phi & Simple-Baseline-Wins Control ---
+  Affine _phi (Study 44 bug):
+    CongruenceAgent (eq) : ID 20/20 [0.832, 1.000], W1=528.0, W2=416.3
+    Affine-XOR Shortcut  : ID 20/20 [0.832, 1.000], W1=16.0, W2=59.4
+  Random Bijection _phi (Study 45):
+    CongruenceAgent (eq) : ID 20/20 [0.832, 1.000], W1=528.0, W2=416.3
+    Affine-XOR Shortcut  : ID 0/20 [0.000, 0.168], W1=16.0, W2=11.6
+  Simple-Baseline-Wins (h == 0, no barrier):
+    Simple-1Action       : ID 20/20 [0.832, 1.000], TotalActs=134.8, PeakBytes=1159 B
+    CongruenceAgent      : ID 20/20 [0.832, 1.000], TotalActs=934.2, PeakBytes=38833 B
+
+--- [2B] Four Incompatible Algebras (ONE Agent, 0 Flags) vs Fixed-Tri Baseline ---
+  F2^12 Arity-3 Triangles:
+    CongruenceAgent : ID 20/20 [0.832, 1.000] (oracle_closed=20/20) | W1=528.0, W2=411.8 | struct=53.3, fibVis=7.2, high=4.1 | AgentMem=38842B, EnvMem=153192B
+    Study44-FixedTri: ID 20/20 [0.832, 1.000] (oracle_closed=20/20, fp_open=0) | W1=256.0, W2=56.7
+    Learned 1-Step  : W1-True p_hat=0.4982 (acc=0.4933) vs W1-Blocked p_hat=0.4956 (acc=0.4984) [empirical, not hardcoded!]
+  F2^12 Arity-4 Squares (A3=0):
+    CongruenceAgent : ID 20/20 [0.832, 1.000] (oracle_closed=20/20) | W1=528.0, W2=133.2 | struct=28.0, fibVis=2.0, high=2.0 | AgentMem=33592B, EnvMem=153158B
+    Study44-FixedTri: ID 0/20 [0.000, 0.168] (oracle_closed=0/20, fp_open=0) | W1=256.0, W2=0.0
+  Z4^3xF2^6 Non-Involutive:
+    CongruenceAgent : ID 20/20 [0.832, 1.000] (oracle_closed=20/20) | W1=448.0, W2=330.8 | struct=41.5, fibVis=7.5, high=3.1 | AgentMem=34412B, EnvMem=154709B
+    Study44-FixedTri: ID 1/20 [0.001, 0.249] (oracle_closed=0/20, fp_open=1) | W1=196.0, W2=1642.8
+  S3xZ4xF2^7 Non-Abelian (ord 3/4):
+    CongruenceAgent : ID 20/20 [0.832, 1.000] (oracle_closed=20/20) | W1=470.6, W2=602.5 | struct=45.5, fibVis=9.7, high=4.7 | AgentMem=41982B, EnvMem=116922B
+    Study44-FixedTri: ID 1/20 [0.001, 0.249] (oracle_closed=0/20, fp_open=1) | W1=196.0, W2=757.8
+
+--- [2C] Non-Abelian Shared-Edge Drift (S3xZ4xF2^8 Squares -> Len-6 VK) & Chained Drift (F2^12) ---
+  S3xZ4xF2^8 Shared-Edge Drift (2 Order-4 Squares -> Unseen Len-6 Loop):
+    Ordered Van Kampen Agent   : Rescued 20/20 [0.832, 1.000] (oracle_closed_gamma1=20/20), len=6.00, W3 acts=1809.6
+    Sign-Correct Order-Blind   : Rescued 4/20 [0.057, 0.437] (Abelian Z4xF2^8==0: 20/20, full S3 closed: 4/20)
+    Study44 Unordered Glue     : Rescued 0/20 [0.000, 0.168] (fails on Z4 projection=2!=0)
+  F2^12 Chained 2-Step Drift (T0 -> T0^T1 -> Unseen Len-5 T0^T1^T2):
+    Stage-1 Survive: 20/20 [0.832, 1.000] | Stage-2 Recursive VK Rescue: 20/20 [0.832, 1.000] (len=5.00, elim_e4_from_stage1=9/20) | Duplicate Re-synth: 0
+
+==============================================================================
+MODULE 3: PILLAR 2 — RESIDUAL META-BINDING vs ACTION-RREF & BOUNDARIES
+==============================================================================
+
+--- [3A] Noiseless Regime Q (eta=0, K=20, m=16) on Hallway Gift II (Disjoint Triangles, 3-Rel Drift) ---
+  Action-Level RREF (0 W1!) : ID 20/20 [0.832, 1.000] | W3 acts=612.2, reads=525.6, mem=2413B
+  Level-2 Residual RREF     : ID 19/20 [0.751, 0.999] | W3 acts=272.4 (+W1=820), W3 reads=104.0, mem=48306B
+  Syntactic Van Kampen Only : ID 0/20 [0.000, 0.168]  [disjoint triangles -> zero shared edges]
+
+--- [3B] Noisy Regime Q (eta=0.05, K=20, m=16) on Hallway Gift II (Weight-9 Irreducible Closure) ---
+  Action-Level RREF         : ID 0/20 [0.000, 0.168] | W3 acts=942.9 [noise breaks exact RREF]
+  Action-Pooled-Triple (3)  : ID 1/20 [0.001, 0.249] (oracle_closed=0/20, fp_open=1) | W3 acts=2566.5
+  Syntactic Van Kampen Only : ID 0/20 [0.000, 0.168]
+  Level-2 Residual Binder   : ID 20/20 [0.832, 1.000] (oracle_closed=20/20) | W3 acts=1366.7 (+W1=820), W3 reads=537.0
+
+--- [3C] Order |S| vs Boundary Count b(S) Separation (eta=0.08, rho=0.84, M=6) ---
+  Contiguous Order-4 (|S|=4, b=2, rho^2=0.706) @ n= 60: Top-1 Discovery 20/20 [0.832, 1.000]
+  Contiguous Order-4 (|S|=4, b=2, rho^2=0.706) @ n=120: Top-1 Discovery 20/20 [0.832, 1.000]
+  Scattered  Order-3 (|S|=3, b=6, rho^6=0.351) @ n= 60: Top-1 Discovery 9/20 [0.231, 0.685]
+  Scattered  Order-3 (|S|=3, b=6, rho^6=0.351) @ n=120: Top-1 Discovery 18/20 [0.683, 0.988]
+  Scattered  Order-3 (|S|=3, b=6, rho^6=0.351) @ n=480: Top-1 Discovery 20/20 [0.832, 1.000]
+
+--- [3D] Readout Geometry Separation: Q vs NL-Partial vs NL-Full (K=20, m=16, eta=0.05) ---
+    [Note: Level-2 NonContig & Contig arms are controlled readout tests using supplied fixed ordered bank [T0,T3,T1,T2], W1 bypassed]
+  Regime Q (linear iota):
+    CongruenceAgent (W1->W2, end-to-end)    : 20/20 [0.832, 1.000]
+    Action-Pooled-Triple (W2, end-to-end)   : 20/20 [0.832, 1.000]
+    Level-2 NonContig Top-1 (supplied bank) : 20/20 [0.832, 1.000]
+    Level-2 Contig Search (supplied M=4)    : 20/20 [0.832, 1.000]
+  Regime NL-Partial (z0*z1 invariant):
+    CongruenceAgent (W1->W2, end-to-end)    : 20/20 [0.832, 1.000]
+    Action-Pooled-Triple (W2, end-to-end)   : 20/20 [0.832, 1.000]
+    Level-2 NonContig Top-1 (supplied bank) : 20/20 [0.832, 1.000]
+    Level-2 Contig Search (supplied M=4)    : 20/20 [0.832, 1.000]
+  Regime NL-Full (random bijection iota):
+    CongruenceAgent (W1->W2, end-to-end)    : 20/20 [0.832, 1.000]
+    Action-Pooled-Triple (W2, end-to-end)   : 0/20 [0.000, 0.168]
+    Level-2 NonContig Top-1 (supplied bank) : 2/20 [0.012, 0.317]
+    Level-2 Contig Search (supplied M=4)    : 20/20 [0.832, 1.000]
+
+==============================================================================
+MODULE 4: PILLAR 3 — UNIFIED LIFECYCLE, BOUNDED MEMORY & AST ISOLATION
+==============================================================================
+[4A] Initial theta=0 -> 1 Spontaneous Emergence:
+     Pre-switch FP: 0/20 [0.000, 0.168] | Post-switch Wakeup: 20/20 [0.832, 1.000], mean latency=56.6 ticks
+[4B] Recovery Regressions (formerly 0/20 in Study 44):
+     HolonomyCancel Restoration : 20/20 [0.832, 1.000]
+     Partial Recovery in Hold   : 20/20 [0.832, 1.000]
+[4C] High-Noise eta=0.15 PureLawDrift (N=100):
+     Calibrated=100/100 | PureLawOK=100/100 | Hold/Inconclusive=0/100 | FalseEdgeAttribution=0/100 [0.000, 0.036]
+[4D] 100-Cycle Collapse/Restore Memory Audit (deep_bytes incl. locals):
+     cycle   0: eps=   102, log_len= 3, probes= 7, cur_bytes= 20596 B, sampled_peak= 38542 B
+     cycle  25: eps= 20179, log_len=53, probes= 7, cur_bytes= 32901 B, sampled_peak= 38542 B
+     cycle  50: eps= 38394, log_len=64, probes= 7, cur_bytes= 34766 B, sampled_peak= 38542 B
+     cycle  75: eps= 56224, log_len=64, probes= 7, cur_bytes= 34870 B, sampled_peak= 38542 B
+     cycle 100: eps= 74849, log_len=64, probes= 7, cur_bytes= 34870 B, sampled_peak= 38542 B
+     Steady-state growth after ring buffer fills (cycle 50 -> 100): +0.30% | SampledPeakLive constant at 38542 B
+[4E] AST Information-Isolation Audit: 6 observer/baseline classes scanned -> 0 forbidden attribute accesses.
+
+==============================================================================
+ALL MODULES COMPLETED CLEANLY in 36.82s
+==============================================================================
