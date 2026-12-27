@@ -1,0 +1,148 @@
+==============================================================================
+MODULE 1: EXACT FRACTION & MOMENT-ORACLE VERIFICATION (THEOREMS 46.1 - 46.3)
+==============================================================================
+
+[1A] Theorem 46.1(a-b): Contrast Identities, f_s=f_u=1 Self-Sandwich, Hard-Sandwich TV=0, iota=0 Leak
+  Template A (s_hard, u_stab):    E_th1=-81/100, E_th0=81/100 (exact -/+rho^2 = 81/100)
+  Template A (s_hard, u_der):     E_th1=0 (exact 0)
+  Template B (f_s=f_u=1 cancel):  u-sandwich=81/100, self-sandwich=-81/100 (rescued!)
+  Hard-Sandwich (s_hard, u·s_h):  E_th0=81/100, E_th1=81/100, exact 2-read TV=0
+  iota(1)=0 single-read leakage:  E_th0=9/10, E_th1=-9/10 (why iota != 0 required)
+
+[1B] Theorem 46.1(c): Bipartite-Coboundary 2-Read Exhaustive TV=0 vs 3-Cycle Power & 3-Read Syzygy
+  Bipartite-Coboundary exhaustive 2-read (520 schedules, |p|<=2,|w|<=3): max exact TV = 0
+  Pre-erasure return ((u,), (e,)): uniform q0 TV=0 vs deterministic q0=0 TV=81/200 (sharp hypothesis!)
+  Bipartite 3-read syzygy (0,1,2): 1&2-read moments = 0; 3-read E_th0=729/1000, E_th1=-729/1000, TV=729/1000
+  3-cycle derangement escape (s, u^3): E_th0=81/100, E_th1=-81/100 (breaks 2-read null!)
+
+[1C] Theorem 46.2: 3 Contextual Equivalences (Strict Nesting) & Non-Minimal Quotient Split
+  3-state non-invertible strict nesting verified: immediate(a,b) > ~_{x0}(a,c) > two-sided == (split by b)
+  Non-minimal aliased quotient sync (e_q, u_star): quotient closes, physical E_th0=0, E_th1=0, exact 2-read TV=0
+
+[1D] Theorem 46.3: Exact Stationary E[L] & E[R_t] at eta=0.15 (p=149/200=0.745)
+  Study45_miscal (0.78): E_0.745[L] = 907/858 (1.057110), E[R_50] = 278.94, E[R_100] = 4761.31
+  Study46_calib  (0.70): E_0.745[L] = 67/70 (0.957143), E[R_50] = 19.83, E[R_100] = 22.05
+
+[MODULE 1 SUMMARY] All exact Fraction assertions PASSED (0 discrepancies).
+
+==============================================================================
+MODULE 2: IRREVERSIBLE SYNCHRONIZATION-ERASURE REGIMES & COMPETITIVE BASELINES
+==============================================================================
+
+[2A] Simple-Baseline-Wins Controls (N=20 seeds, eta=0.05)
+  -- Regime: NoMask_Direct --
+  Direct-ShortPower          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a:   0.0 W2a:  157.2 W2r: 314.4 Ep:157.2 | RetB:  2351 PkB:   2351
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 167.3 W2a: 3563.7 W2r:1402.5 Ep:701.2 | RetB:  7976 PkB:  22616
+  Blind-RandomPrefix         | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a:   0.0 W2a: 1463.7 W2r: 538.5 Ep:269.2 | RetB:  3231 PkB:   3231
+  -- Regime: OddCycle_ShortPower --
+  Direct-ShortPower          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a:   0.0 W2a: 1625.0 W2r:1917.1 Ep:958.5 | RetB:  3991 PkB:   3991
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 167.7 W2a: 3512.7 W2r:1216.6 Ep:608.3 | RetB:  7865 PkB:  97751
+  Blind-RandomPrefix         | Valid: 9/20 [23.1%, 68.5%] Wr: 0 Ab:11 | W1a:   0.0 W2a:12313.4 W2r:4621.2 Ep:2310.6 | RetB:  7172 PkB:   7172
+
+[2B] Five Irreversible Regimes (N=20 seeds, eta=0.05; ONE QuotientSyncAgent, ZERO harness dispatch)
+
+  -- Regime: R1_ErasingSync_Stabilizer  --
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 169.4 W2a:  208.9 W2r: 139.3 Ep: 69.7 | RetB:  7863 PkB:  10100  schemas={'Reset-Then-Primitive': 20}
+  TemplateA-Only             | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 169.4 W2a:  208.9 W2r: 139.3 Ep: 69.7 | RetB:  7863 PkB:  10100  schemas={'Reset-Then-Primitive': 20}
+  TemplateB-Only             | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 169.4 W2a:10334.0 W2r:1902.2 Ep:951.1 | RetB:  7863 PkB: 312744
+  Direct-ShortPower          | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 2482.2 W2r:2486.5 Ep:1243.2 | RetB:  4562 PkB:   4562
+  Blind-RandomPrefix         | Valid:14/20 [45.7%, 88.1%] Wr: 1 Ab: 5 | W1a:   0.0 W2a: 8822.0 W2r:3227.6 Ep:1613.8 | RetB:  5220 PkB:   5220
+  RepeatedRead-ParityScreen  | Valid: 9/20 [23.1%, 68.5%] Wr: 1 Ab:10 | W1a:   0.0 W2a: 7551.2 W2r:5141.2 Ep:1733.8 | RetB:  3203 PkB:   3203
+  Study45-GroupAgent         | Valid:17/20 [62.1%, 96.8%] Wr: 0 Ab: 3 | W1a: 264.3 W2a: 1134.8 W2r:1057.6 Ep:528.8 | RetB:  3146 PkB:   3146
+
+  -- Regime: R2_PreservingSync_EvenDerang  --
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 168.7 W2a:  947.4 W2r: 338.9 Ep:169.4 | RetB:  7862 PkB:  29524  schemas={'Reset-Sandwich-U': 16, 'Reset-Sandwich-Self': 4}
+  TemplateA-Only             | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 168.7 W2a: 1430.6 W2r: 531.8 Ep:265.9 | RetB:  7862 PkB: 328263
+  TemplateB-Only             | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 168.7 W2a:  638.8 W2r: 189.2 Ep: 94.6 | RetB:  7862 PkB:  29524  schemas={'Reset-Sandwich-U': 16, 'Reset-Sandwich-Self': 4}
+  Direct-ShortPower          | Valid: 1/20 [ 0.1%, 24.9%] Wr: 0 Ab:19 | W1a:   0.0 W2a: 2425.8 W2r:2448.1 Ep:1224.0 | RetB:  4569 PkB:   4569
+  Blind-RandomPrefix         | Valid:12/20 [36.1%, 80.9%] Wr: 0 Ab: 8 | W1a:   0.0 W2a:10043.4 W2r:3697.6 Ep:1848.8 | RetB:  5824 PkB:   5824
+  RepeatedRead-ParityScreen  | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 9738.0 W2r:6600.0 Ep:2220.0 | RetB:  3021 PkB:   3021
+  Study45-GroupAgent         | Valid: 4/20 [ 5.7%, 43.7%] Wr: 0 Ab:16 | W1a: 308.1 W2a: 3377.3 W2r:2869.5 Ep:1434.8 | RetB:  4365 PkB:   4365
+
+  -- Regime: R3a_SamenessTrap_Disjoint  --
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 168.7 W2a: 2708.4 W2r:1017.7 Ep:508.9 | RetB:  7862 PkB:  17803  schemas={'Reset-Sandwich-U': 20}
+  FullSupportBan             | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 168.7 W2a: 2811.1 W2r:1068.2 Ep:534.1 | RetB:  7862 PkB:  17326  schemas={'Reset-Sandwich-U': 20}
+  Model-Enum-SameBudget      | Valid:16/20 [56.3%, 94.3%] Wr: 0 Ab: 4 | W1a: 168.7 W2a: 5309.1 W2r:1839.7 Ep:919.9 | RetB:  7862 PkB:  45974  schemas={'Reset-Sandwich-U': 16}
+  Dedup-1Witness-Sync        | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 168.7 W2a: 1077.2 W2r: 478.4 Ep:239.2 | RetB:   254 PkB:  11251
+  Direct-ShortPower          | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 2500.7 W2r:2499.8 Ep:1249.9 | RetB:  4548 PkB:   4548
+  Blind-RandomPrefix         | Valid:11/20 [31.5%, 76.9%] Wr: 0 Ab: 9 | W1a:   0.0 W2a:10886.4 W2r:4242.0 Ep:2121.0 | RetB:  7134 PkB:   7134
+  Study45-GroupAgent         | Valid: 2/20 [ 1.2%, 31.7%] Wr: 0 Ab:18 | W1a: 515.5 W2a: 3695.4 W2r:3052.8 Ep:1526.4 | RetB:  4032 PkB:   4032
+
+  -- Regime: R3b_SamenessTrap_SharedAction  --
+  QuotientSyncAgent          | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 193.2 W2a: 3564.9 W2r:1400.1 Ep:700.0 | RetB:  7890 PkB:  11763  schemas={'Reset-Sandwich-U': 20}
+  FullSupportBan             | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 193.2 W2a: 1148.1 W2r: 525.7 Ep:262.9 | RetB:  7890 PkB:  83984
+  Model-Enum-SameBudget      | Valid:17/20 [62.1%, 96.8%] Wr: 0 Ab: 3 | W1a: 193.2 W2a: 5294.6 W2r:1952.4 Ep:976.2 | RetB:  7890 PkB:  57384  schemas={'Reset-Sandwich-U': 17}
+  Dedup-1Witness-Sync        | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 193.2 W2a: 1148.1 W2r: 525.7 Ep:262.9 | RetB:   254 PkB:   8400
+  Direct-ShortPower          | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 2373.5 W2r:2411.2 Ep:1205.6 | RetB:  4608 PkB:   4608
+  Blind-RandomPrefix         | Valid:15/20 [50.9%, 91.3%] Wr: 0 Ab: 5 | W1a:   0.0 W2a: 8679.6 W2r:3322.7 Ep:1661.3 | RetB:  5843 PkB:   5843
+  RepeatedRead-ParityScreen  | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 9738.0 W2r:6600.0 Ep:2220.0 | RetB:  3021 PkB:   3021
+  Study45-GroupAgent         | Valid:16/20 [56.3%, 94.3%] Wr: 0 Ab: 4 | W1a: 328.1 W2a: 2119.8 W2r:1955.9 Ep:978.0 | RetB:  3523 PkB:   3523
+
+  -- Regime: R4_Bipartite_2ReadNull (CERTIFIED 2-READ NULL: theta=1, exact 2-read TV=0) --
+  QuotientSyncAgent          | FP: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 162.4 W2a: 9654.6 W2r:1932.6 Ep:966.3 | RetB:  7855 PkB: 294784
+  Direct-ShortPower          | FP: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 2496.1 W2r:2492.3 Ep:1246.2 | RetB:  4557 PkB:   4557
+  Blind-RandomPrefix         | FP: 1/20 [ 0.1%, 24.9%] Wr: 1 Ab:19 | W1a:   0.0 W2a:15595.0 W2r:5787.8 Ep:2893.9 | RetB:  8623 PkB:   8623
+  RepeatedRead-ParityScreen  | FP: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a:   0.0 W2a: 9738.0 W2r:6600.0 Ep:2220.0 | RetB:  3021 PkB:   3021
+
+  -- Regime: R4_3ReadSyzygy  --
+  QuotientSyncAgent          | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 162.4 W2a:10122.5 W2r:1995.7 Ep:997.9 | RetB:  7855 PkB: 294784
+  RepeatedRead-AfterSync     | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 162.4 W2a: 2073.0 W2r:1674.8 Ep:578.2 | RetB:  7855 PkB:  10521  schemas={'Order-3': 20}
+  RepeatedRead-ParityScreen  | Valid: 7/20 [15.4%, 59.2%] Wr: 0 Ab:13 | W1a:   0.0 W2a: 7600.0 W2r:5211.8 Ep:1757.2 | RetB:  3148 PkB:   3148
+
+  -- Specificity Control: R3b_SamenessTrap_SharedAction with theta=0 (N=20 seeds) --
+  QuotientSyncAgent (th=0)   | FP: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 193.2 W2a: 8947.7 W2r:2925.0 Ep:1462.5 | RetB:  7890 PkB:  83984
+
+==============================================================================
+MODULE 3: ANCHORLESS BIJECTIVE PAST & MINIMAL VS NON-MINIMAL ALIASED QUOTIENTS
+==============================================================================
+
+[3A] Anchorless Random-Start Bijective World 1 (R3b_SamenessTrap_SharedAction, N=20 seeds)
+  Anchorless QuotientSync    | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a: 196.1 W2a: 3470.2 W2r:1371.7 Ep:685.9 | RetB:  7013 PkB:  12402
+  Anchorless Dedup-1Wit      | Valid: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 196.1 W2a: 1142.8 W2r: 521.7 Ep:260.9 | RetB:   254 PkB:   8307
+
+  -- Anchorless Unanimous-Endpoint False-Accept Bound Check (non-sync word, N=10, 2000 trials) --
+    m= 3: emp_false_accept=0.7280, exact(9-1 split)=0.7300 <= bound (1-1/N)^(m-1)=0.8100
+    m= 5: emp_false_accept=0.5895, exact(9-1 split)=0.5905 <= bound (1-1/N)^(m-1)=0.6561
+    m=10: emp_false_accept=0.3490, exact(9-1 split)=0.3487 <= bound (1-1/N)^(m-1)=0.3874
+    m=20: emp_false_accept=0.1185, exact(9-1 split)=0.1216 <= bound (1-1/N)^(m-1)=0.1351
+
+[3B-i] Coarse/Aliased World 1 — Nerode-Minimal (N=6, |O1|=3, identifiable, N=20 seeds)
+  Instantaneous-Equality     | Valid: 8/20 [19.1%, 63.9%] Wr: 1 Ab:11 | W1a:  30.0 W2a: 7140.6 W2r:5653.5 Ep:2826.8 | RetB:  2665 PkB:   2123
+  Contextual-Refinement      | Valid:20/20 [83.2%,100.0%] Wr: 0 Ab: 0 | W1a:5694.0 W2a: 2830.9 W2r:1172.0 Ep:586.0 | RetB:  4489 PkB:   6936
+
+[3B-ii] Coarse/Aliased World 1 — Non-Minimal Boundary (N=6, |O1|=3, states 0&1 unidentifiable)
+  Contextual-Ref (NonMin)    | FP: 0/20 [ 0.0%, 16.8%] Wr: 0 Ab:20 | W1a: 740.0 W2a: 4217.0 W2r:2156.5 Ep:1078.2 | RetB:  2241 PkB:   2308
+
+==============================================================================
+MODULE 4: HIGH-NOISE STATIONARY NULL (SEUMIM 09), AUTONOMOUS DRIFT & AUDITS
+==============================================================================
+
+[4A] Stationary Null 1,000 Ticks (N=100 seeds, A=300.0 => boundary E[F_T] <= 3.33, live re-audit)
+  eta=0.05 (p=0.905) | Study45_miscal (c_hi=0.78): seeds>=1=  2/100, total_alarms=   2 (mean= 0.02/seed, med_first_cond= 865), live_audit_eps=    65, false_degrade=0
+  eta=0.05 (p=0.905) | Study46_calib  (c_hi=0.70): seeds>=1=  0/100, total_alarms=   0 (mean= 0.00/seed, med_first_cond=  -1), live_audit_eps=     0, false_degrade=0
+  eta=0.15 (p=0.745) | Study45_miscal (c_hi=0.78): seeds>=1= 99/100, total_alarms= 507 (mean= 5.07/seed, med_first_cond= 122), live_audit_eps= 29139, false_degrade=0
+  eta=0.15 (p=0.745) | Study46_calib  (c_hi=0.70): seeds>=1= 51/100, total_alarms=  64 (mean= 0.64/seed, med_first_cond= 463), live_audit_eps=  3436, false_degrade=0
+
+[4A] Stationary Null 1,000 Ticks (N=100 seeds, A=1000.0 => boundary E[F_T] <= 1.00, live re-audit)
+  eta=0.05 (p=0.905) | Study45_miscal (c_hi=0.78): seeds>=1=  0/100, total_alarms=   0 (mean= 0.00/seed, med_first_cond=  -1), live_audit_eps=     0, false_degrade=0
+  eta=0.05 (p=0.905) | Study46_calib  (c_hi=0.70): seeds>=1=  0/100, total_alarms=   0 (mean= 0.00/seed, med_first_cond=  -1), live_audit_eps=     0, false_degrade=0
+  eta=0.15 (p=0.745) | Study45_miscal (c_hi=0.78): seeds>=1= 87/100, total_alarms= 195 (mean= 1.95/seed, med_first_cond= 341), live_audit_eps= 11472, false_degrade=0
+  eta=0.15 (p=0.745) | Study46_calib  (c_hi=0.70): seeds>=1= 14/100, total_alarms=  14 (mean= 0.14/seed, med_first_cond= 594), live_audit_eps=   651, false_degrade=0
+
+[4B] Autonomous Witness-Drift Re-Synthesis (N=20 seeds, A=1000.0, mandatory intermediate asserts)
+  Fiber-erasure witness drift -> autonomous re-synthesis: 20/20 (mean det tick=14.2)
+  Base-closure witness drift  -> autonomous re-synthesis: 20/20 (pre_lost_closure=19/20, mean det tick=47.0)
+  Pure theta 1->0 honest abstention (law_est=None, health=dropped_to_low): 20/20
+  Global erasure honest abstention  (law_est=None, health=dropped_to_low): 20/20
+  Single-pass cache invariants: duplicate_verifications=0 (assert 0), dropped_highs=0 (assert 0)
+
+[4C] 50-Cycle Repeated Drift/Recovery Memory Stabilization (retained model vs peak search bytes)
+  Cycles 1..50 live agent deep_bytes: c1=13515 B, c10=13515 B, c25=13515 B, c50=13515 B | retained_model=7901 B, peak_search=12752 B
+  Post-warmup growth (cycle 10 -> 50): +0.00%
+
+[4D] Static AST Isolation Audit (forbidden world._* / world.oracle_* access in observers)
+  Checked observer/baseline units: 8, violations: 0
+
+==============================================================================
+STUDY 46 COMPLETE — Total runtime: 14.12s (Python 3.12.16, stdlib only)
+==============================================================================
