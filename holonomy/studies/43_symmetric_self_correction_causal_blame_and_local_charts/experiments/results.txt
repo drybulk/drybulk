@@ -1,0 +1,132 @@
+==================================================================================================
+MODULE 1: EXACT RATIONAL (Fraction) VERIFICATION OF THEOREMS 43.1 - 43.3 & HALLWAY GIFTS
+==================================================================================================
+[1A] Thm 43.1 Gift-1 restarted SR (12t, A=20): fixed E[F]=0.06126<=E[N]/A=0.20000, adapt E[F]=0.07812<=E[N]/A=0.24281; unknown-null E[Lam|L=7/10]=6/7<=1 vs L=9/10:11/9>1; reverse-SR exact UB E[tau_back|p0=17/20,A=2000]<=6.632 stay-ticks (surv@16=0.00298) -> PASS
+[1B] Thm 43.2 Gift-3 exact margin dominance (12528 tuples, n<=32); nonstationary baseline q_t in [0,1] exact E_0[Z_8]=1; causal blame |det H_true(V)|: B2Only=1 vs MeaningDrift=0 -> PASS
+[1C] Thm 43.3 Gift-2 exact equality P(o'=o*|w=0)=1/4 vs w=1:0; entangled-fiber k=8 (K=256): P(0 revisits in 16)=0.6197, exact match UB over 64 disch=0.5568 -> PASS
+
+==================================================================================================
+EXPERIMENT 1: ORACLE-FREE SYMMETRIC CLOSED-LOOP SR & UNKNOWN-NULL LEDGER (N=20 SEEDS)
+==================================================================================================
+
+--- 1A. Stationary Control (NO drift, NO proxy break; T=2400, warmup=160, N=20) [Simple-Wins Check] ---
+  Learner                             | Mean Regret +/- SE | EndAvoid | RelSw/RevBack | L>p0 | MeanEndB
+  -----------------------------------------------------------------------------------------------------
+  ArmCond-SuffStat-Greedy (eps=0)     |      27.72 +/- 0.57 |     100% |     0/0       |  0/20|     6554
+  Blind-Stop-SR (P=50)                |      57.01 +/-14.61 |      95% |     1/0       |  0/20|     6642
+  SymClosedLoop-FixedRate (eps=0.05)  |      59.37 +/- 1.03 |     100% |     0/0       |  0/20|     6683
+  SymClosedLoop-Burst (known, P=50)   |      42.65 +/- 0.74 |     100% |     1/1       |  0/20|     6647
+  SymClosedLoop-Unknown (beta=0.02)   |      42.38 +/- 0.70 |     100% |     0/0       |  0/20|     6650
+  SymClosedLoop-Unknown (n0=12,b=.25) |      42.82 +/- 0.79 |     100% |     0/0       |  2/20|     6676
+
+--- 1B. Oracle-Free Single-Transition: Proxy Break (t=400) + Release (t=1800; T=3600, N=20) ---
+  Learner                             | PreReg | PostReg | Tot(400..3600) | EndStay | DetDel/ActDel | PreSw/Back
+  --------------------------------------------------------------------------------------------------------------
+  ArmCond-SuffStat-Greedy (eps=0)    |  38.75 |  135.72 |         174.47 |  0/20   | 1800.0/1800.0 |    0/0    
+  Monitor-Only-SR (P=50)             |  31.46 |  125.78 |         157.25 |  0/20   |  107.6/1800.0 |    0/0    
+  Blind-Stop-SR (P=50)               |  31.46 |    7.25 |          38.72 | 20/20   |  107.6/107.6  |    0/0    
+  SymClosedLoop-FixedRate (eps=0.05) |  38.01 |   17.02 |          55.03 | 20/20   |  185.2/185.2  |    2/2    
+  SymClosedLoop-Burst (known, P=50)  |  31.46 |    9.33 |          40.79 | 20/20   |  107.6/107.6  |    0/0    
+  SymClosedLoop-Unknown (beta=0.02)  |  31.30 |    9.70 |          41.00 | 20/20   |  146.6/146.6  |    0/0    
+  SymClosedLoop-Unknown (n0=12,b=.25) |  31.46 |    9.07 |          40.53 | 20/20   |  137.2/137.2  |    0/0    
+  [1B Audit — SymClosedLoop-Burst over 20 seeds]: release_oracle_calls=0, same_sample_cue_switch_leaks=0, pre_switch_proxy_SR_updates=53 (2.65/seed during [400, t_switch))
+
+--- 1C. True 1-Pass Incremental Reverse-Martingale Under Nonstationary Baseline (N=200, T=120) ---
+  Nonstationary Null (fair  ): Incremental-Forward=  0/200 (2270 B) vs Incremental-Reverse=  1/200 (1234 B) [0 raw records!]
+  Nonstationary Null (biased): Incremental-Forward=200/200 (2270 B) vs Incremental-Reverse=  0/200 (1290 B) [0 raw records!]
+
+--- 1D. Double-Regime Relapse World (t_proxy=400, t_rel=1400, t_relapse=2400; T=3600, N=20) ---
+  Learner                             | PreReg | RelReg | RelapseReg | Tot(400..3600) | EndAvoid | RelapseDel
+  --------------------------------------------------------------------------------------------------------------
+  ArmCond-SuffStat-Greedy (eps=0)    |  34.44 |  75.47 |      19.07 |         128.98 | 20/20    |        1.0
+  Blind-Stop-SR (P=50)               |  27.76 |   7.90 |     331.38 |         367.03 |  0/20    |     1200.0
+  SymClosedLoop-FixedRate (eps=0.05) |  32.21 |  12.72 |      20.35 |          65.28 | 20/20    |       10.6
+  SymClosedLoop-Burst (known, P=50)  |  27.76 |   8.56 |      11.44 |          47.76 | 20/20    |       10.6
+  SymClosedLoop-Unknown (beta=0.02)  |  27.65 |  11.48 |      14.05 |          53.18 | 20/20    |       22.7
+
+==================================================================================================
+EXPERIMENT 2: 1-PASS CAUSAL BLAME LOCALIZATION (4 DRIFT WORLDS, N=20) & 20K-TICK AUDIT
+==================================================================================================
+
+--- 2A. Cross-Drift Blame Localization (d1=5, d2=4, eta=0.05, t_drift=2200, T=5500, N=20) ---
+  World             | Policy          | PostID | min(T_rec,3300) | |det H_true| | DiagOK | PostL0Splits
+  ------------------------------------------------------------------------------------------------------
+  MeaningDrift      | upper_only      |  0/20  |          3300.0 |        0.000 |  0/20  |            0
+  MeaningDrift      | meaning_resplit | 18/20  |          1606.3 |        1.000 | 20/20  |           20
+  MeaningDrift      | full_reset      | 19/20  |          1738.5 |        0.950 |  0/20  |           19
+  MeaningDrift      | causal_blame    | 18/20  |          2069.4 |        0.900 | 18/20  |           18
+  ------------------------------------------------------------------------------------------------------
+  B2OnlyDrift       | upper_only      | 20/20  |           843.4 |        1.000 | 20/20  |            0
+  B2OnlyDrift       | meaning_resplit | 20/20  |          1507.0 |        1.000 |  0/20  |           20
+  B2OnlyDrift       | full_reset      | 17/20  |          1834.3 |        1.000 |  0/20  |           20
+  B2OnlyDrift       | causal_blame    | 18/20  |          1293.7 |        1.000 | 19/20  |            0
+  ------------------------------------------------------------------------------------------------------
+  Level0Drift       | upper_only      | 19/20  |          1584.0 |        0.950 | 20/20  |           19
+  Level0Drift       | meaning_resplit | 19/20  |          1584.0 |        0.950 | 20/20  |           19
+  Level0Drift       | full_reset      | 19/20  |          1584.0 |        0.950 | 20/20  |           19
+  Level0Drift       | causal_blame    | 19/20  |          1584.0 |        0.950 | 20/20  |           19
+  ------------------------------------------------------------------------------------------------------
+  ExogenousCollapse | upper_only      |  N/A   |             N/A |        0.000 |  0/20  |            0
+  ExogenousCollapse | meaning_resplit |  N/A   |             N/A |        0.000 |  0/20  |            0
+  ExogenousCollapse | full_reset      |  N/A   |             N/A |        0.000 |  0/20  |            0
+  ExogenousCollapse | causal_blame    |  N/A   |             N/A |        0.000 | 19/20  |            0
+  ------------------------------------------------------------------------------------------------------
+
+  [2A Confusion Matrix — `causal_blame` First Post-Drift Diagnosis (N=20/world)]
+  World             | meaning_resplit | upper_only | level0_broken | exogenous_hold | no_alarm
+  ----------------------------------------------------------------------------------------------
+  MeaningDrift      |              18 |          0 |             0 |              2 |        0
+  B2OnlyDrift       |               0 |         19 |             0 |              1 |        0
+  Level0Drift       |               0 |          0 |            20 |              0 |        0
+  ExogenousCollapse |               0 |          1 |             0 |             19 |        0
+
+--- 2B. Long-Horizon 20,000-Tick Stability & True 1-Pass Memory Audit (Seeds 6100..6104 incl. 6102, N=5) ---
+  Completed 20,000 ticks without StopIteration crash: 5/5 seeds (seed 6102 PASS!)
+  Tick  4000: mean live bytes =  90451.8 B (min=88043, max=93003) | raw split_records = 0
+  Tick  8000: mean live bytes = 101432.6 B (min=97319, max=105939) | raw split_records = 0
+  Tick 16000: mean live bytes = 104941.4 B (min=100407, max=107983) | raw split_records = 0
+  Tick 20000: mean live bytes = 106098.2 B (min=101859, max=109151) | raw split_records = 0
+
+==================================================================================================
+EXPERIMENT 3: EPHEMERAL LOCAL-CHART DICHOTOMY ACROSS k=1,2,5,8 (|O|=32..4096, N=10)
+==================================================================================================
+
+--- 3A. Positive Boundary: Ephemeral 4-Symbol Chart (rand_bij, d1=6, NO 2^k global table; N=10) ---
+  k persist |  |O| | EquivMismatch | PairOK | L0ClimbOK | Ticks/Fiber | Gift2-L3(n=20) | MeanPeakB
+  ------------------------------------------------------------------------------------------------
+  k=1       |   32 |             0 | 10/10  |  94/100   |        43.8 | 10/10          |      9723
+  k=2       |   64 |             0 | 10/10  |  94/100   |        43.8 | 10/10          |      9657
+  k=5       |  512 |             0 | 10/10  |  94/100   |        44.0 | 10/10          |      9744
+  k=8       | 4096 |             0 | 10/10  |  94/100   |        44.0 | 10/10          |      9840
+
+--- 3B. Negative Boundary: Entangled-Fiber Level-2 Barrier (M=64 IID Discharges, N=20) ---
+  k | Fibers | RealUnseen | ExactMemo (ThmExpUB) | 1stVisit / Revisit | BisimMerge-L0 | MemoEntries
+  ---------------------------------------------------------------------------------------------------
+  1 |      2 |       3.1% |   98.4% ( 98.4%)      |   47.5% /  100.0%  |         50.6% |         2.0
+  2 |      4 |       6.2% |   96.7% ( 96.9%)      |   47.5% /  100.0%  |         53.5% |         4.0
+  4 |     16 |      24.5% |   86.4% ( 87.7%)      |   44.4% /  100.0%  |         52.9% |        15.7
+  6 |     64 |      62.0% |   69.8% ( 68.2%)      |   51.3% /  100.0%  |         50.8% |        39.7
+  8 |    256 |      87.7% |   54.8% ( 55.7%)      |   48.5% /  100.0%  |         50.5% |        56.1
+
+==================================================================================================
+CONSOLIDATED 1-PASS ONLINE RESOURCE LEDGER (EXCLUDES EVALUATOR LOGS; ZERO RAW RECORD LISTS)
+==================================================================================================
+  Learner / Configuration                      |     Bytes | Metric Type, Horizon, N
+  ----------------------------------------------------------------------------------------------
+  Exp1:ArmCond-SuffStat-Greedy (eps=0)         |    6554 B | MeanEndLive, T=2400, N=20
+  Exp1:Blind-Stop-SR (P=50)                    |    6642 B | MeanEndLive, T=2400, N=20
+  Exp1:SymClosedLoop-FixedRate (eps=0.05)      |    6683 B | MeanEndLive, T=2400, N=20
+  Exp1:SymClosedLoop-Burst (known, P=50)       |    6647 B | MeanEndLive, T=2400, N=20
+  Exp1:SymClosedLoop-Unknown (beta=0.02)       |    6650 B | MeanEndLive, T=2400, N=20
+  Exp1:SymClosedLoop-Unknown (n0=12,b=.25)     |    6676 B | MeanEndLive, T=2400, N=20
+  Exp2:upper_only                              |   15134 B | MeanEndLive, T=5500, N=20
+  Exp2:meaning_resplit                         |   86617 B | MeanEndLive, T=5500, N=20
+  Exp2:full_reset                              |   89180 B | MeanEndLive, T=5500, N=20
+  Exp2:causal_blame                            |   81562 B | MeanEndLive, T=5500, N=20
+  Exp2:CausalBlame@20k                         |  106098 B | MeanEndLive, T=20000, N=5
+  Exp3:EphemeralChart(k=1,|O|=32)              |    9723 B | MeanPeakLive, 10fibers, N=10
+  Exp3:EphemeralChart(k=2,|O|=64)              |    9657 B | MeanPeakLive, 10fibers, N=10
+  Exp3:EphemeralChart(k=5,|O|=512)             |    9744 B | MeanPeakLive, 10fibers, N=10
+  Exp3:EphemeralChart(k=8,|O|=4096)            |    9840 B | MeanPeakLive, 10fibers, N=10
+
+Total runtime: 23.10s
