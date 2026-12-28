@@ -1,0 +1,112 @@
+==============================================================================
+MODULE 1: EXACT FRACTION VERIFICATION OF THEOREMS 47.1 - 47.3
+==============================================================================
+
+[1A] Theorem 47.1(a): Reset-Free Block-Partition Law, a-a-b-b 4-Read, & Gift III (e,u,v)
+  a,a,b,b 4-read exact moment: 531441/1000000 == rho^4*(1-lam)^2 (531441/1000000) != rho^4*(1-lam)^3 (4782969/10000000)
+  Gift III mixed (e,u,v) reset-free: E_th0=59049/100000, E_th1=-59049/100000 == +/-rho^3*(1-lam)^2; same-action = 0
+  Reset-free span ratio (Delta=1 vs Delta=5 at lam=1/10): (1-lam)^(-4) = 10000/6561 (1.5242x)
+
+[1B] Theorem 47.1(b-c): Exact Finite-Horizon Markov Fraction DP (K=8 windows, thresh A=5, Ville UB=0.2000)
+  lam=0   : Naive(g=0, null=1/2, maxE=14.76) exact FP = 0.4216 | AdjNull-Spaced(g=20, p_null=0.9050, maxE= 1.00) exact FP = 0.0000 (<= 0.2000)
+  lam=1/50: Naive(g=0, null=1/2, maxE=14.76) exact FP = 0.4000 | AdjNull-Spaced(g=20, p_null=0.7704, maxE= 2.65) exact FP = 0.0000 (<= 0.2000)
+  lam=1/10: Naive(g=0, null=1/2, maxE=14.76) exact FP = 0.3218 | AdjNull-Spaced(g=20, p_null=0.5492, maxE=20.26) exact FP = 0.0647 (<= 0.2000)
+
+[1C] Theorems 47.2 - 47.3: Persistent-Mask Gauge Shift, Harmonic Sum, Trap Bound, & LCB-SR
+  All-order gauge shift t*=12: <t*,iota(x)> == side(x) all x; mixed 3-read exact diff = 0
+  Harmonic budget sum_{k=1..50} 1/(k(k+1)) = 50/51 < 1; Trap bound (b=2,K=5) = 2/5
+  LCB-SR at p=0.662: fixed c_mon=0.70 E[L]=544/525 (1.0362>1) vs c_mon=0.60 E[L]=1169/1200 (0.9742<1)
+
+[1D] Adversarial Filtration & Scaling Regressions (Fresh-Read Barrier, Singleton Guard, Large-k Wake)
+  1-state permanent-mask null (N=40, A_1=50): FP=0/40, empty-sync=[], overlapping-read errors=0
+  Large-k wake stress (k=10,001, A_k=5.00e9): 10/10 woke (mean samples=84.4 under O(log k) quota)
+
+[MODULE 1 SUMMARY] All exact Fraction & adversarial regression assertions PASSED (0 discrepancies).
+
+==============================================================================
+MODULE 2: PERSISTENT-MASK MIRAGE & RESET-FREE SPAN TRADE-OFF (EQUAL TICKS)
+==============================================================================
+
+[2A] Verifier Comparison on Single Unbroken Stream (N=40 seeds, T_life=1600 ticks, A=50.0 => Ville UB 2.0%)
+  lam_r=0.00 (PERMANENT MASK: unclosed spacing impossible; closed still works) (spaced gap=60, p_null=0.9050):
+    Naive-Consec (g=0, null=0.50)  | Null FP:15/40 [22.7%, 54.2%] | Sig TP:40/40
+    AdjNull-Spaced (g=60)         | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP: 0/40 (ticks all/succ=1600.0/   n/a)
+    Closure-Cert (map-closed, g=0) | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ=  28.0/  28.0)
+  lam_r=0.02 (spaced gap=60, p_null=0.6205):
+    Naive-Consec (g=0, null=0.50)  | Null FP:25/40 [45.8%, 77.3%] | Sig TP:40/40
+    AdjNull-Spaced (g=60)         | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:14/40 (ticks all/succ=1520.5/1372.9)
+    Closure-Cert (map-closed, g=0) | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ=  32.0/  32.0)
+  lam_r=0.08 (spaced gap=31, p_null=0.5305):
+    Naive-Consec (g=0, null=0.50)  | Null FP:20/40 [33.8%, 66.2%] | Sig TP:40/40
+    AdjNull-Spaced (g=31)         | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ= 632.8/ 632.8)
+    Closure-Cert (map-closed, g=0) | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ=  37.6/  37.6)
+  lam_r=0.25 (spaced gap=9, p_null=0.5304):
+    Naive-Consec (g=0, null=0.50)  | Null FP: 5/40 [ 4.2%, 26.8%] | Sig TP:40/40
+    AdjNull-Spaced (g= 9)         | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ= 296.7/ 296.7)
+    Closure-Cert (map-closed, g=0) | Null FP: 0/40 [ 0.0%,  8.8%] | Sig TP:40/40 (ticks all/succ=  39.8/  39.8)
+
+[2B] NoMask Memory/Latency Control & Reset-Free Span Trade-Off (N=20 seeds, T_life=1600 ticks)
+  [NoMask 2-Act Control] Simple-Blind-1Action: 20/20 (ticks=53.1, B=156) vs LivingRelationAgent: 20/20 (ticks=71.4, B=6427)
+  [NoMask 4-Act Control] Simple-Blind-1Action: 20/20 (ticks=89.3) vs LivingRelationAgent: 20/20 (ticks=95.8)
+  lam_r=0.02 | Local-Loop LivingAgent: 20/20 [83.2%,100.0%] (mean ticks=  98.2) | Global-Sync-Only: 20/20 [83.2%,100.0%] (mean ticks= 364.9)
+  lam_r=0.08 | Local-Loop LivingAgent: 20/20 [83.2%,100.0%] (mean ticks= 100.5) | Global-Sync-Only: 20/20 [83.2%,100.0%] (mean ticks= 487.4)
+  lam_r=0.15 | Local-Loop LivingAgent: 20/20 [83.2%,100.0%] (mean ticks= 108.8) | Global-Sync-Only: 15/20 [50.9%, 91.3%] (mean ticks= 766.1)
+
+==============================================================================
+MODULE 3: SINGLE RESET-FREE OBSERVER — MIXED 3-READ, LIVING MAP & ANTI-DEAFNESS
+==============================================================================
+
+[3A] Autonomous Mixed-Action 3-Read (Gift III), theta=0 Null, & All-Order Gauge Null
+     (N=40 seeds, lam_r=0.08, T_life=7500 ticks, harmonic A0=50.0 => theoretical lifetime FWER <= 2.0%)
+  -- GiftIII_Mixed3Read (theta=1) --
+    LivingRelationAgent        | Valid:40/40 [91.2%,100.0%] Wr: 0 | MeanTicks(all/succ):2931.7/2931.7 | Motifs: 6.9 | AgentB:  5979
+    MatchedSet-ReversedOrder   | Valid:36/40 [76.3%, 97.2%] Wr: 0 | MeanTicks(all/succ):3722.9/3303.2 | Motifs: 3.9 | AgentB:  5922
+    SingleEntry-Lexicographic  | Valid:15/40 [22.7%, 54.2%] Wr: 0 | MeanTicks(all/succ):6577.0/5038.6 | Motifs: 7.6 | AgentB:  5746
+    SamePrimitive-Only         | Valid: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):5115.3/   n/a | Motifs: 6.0 | AgentB:  5691
+    Oracle-Motif               | Valid:40/40 [91.2%,100.0%] Wr: 0 | MeanTicks(all/succ):1093.7/1093.7 | Motifs: 1.0 | AgentB:     0
+  -- GiftIII_Mixed3Read (theta=0 Null) --
+    LivingRelationAgent        | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):7352.0/   n/a | Motifs:14.2 | AgentB:  5870
+    MatchedSet-ReversedOrder   | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):7315.2/   n/a | Motifs: 9.9 | AgentB:  5857
+    SingleEntry-Lexicographic  | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):7447.8/   n/a | Motifs:10.1 | AgentB:  5772
+    SamePrimitive-Only         | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):4620.0/   n/a | Motifs: 6.0 | AgentB:  5686
+    Oracle-Motif               | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ): 511.2/   n/a | Motifs: 1.0 | AgentB:     0
+  -- AllOrderGauge_Null (TV=0 all orders) --
+    LivingRelationAgent        | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):7395.2/   n/a | Motifs:12.7 | AgentB:  5861
+    MatchedSet-ReversedOrder   | FP: 1/40 [ 0.1%, 13.2%] Wr: 0 | MeanTicks(all/succ):7232.4/   n/a | Motifs: 8.7 | AgentB:  5849
+    SingleEntry-Lexicographic  | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):7500.0/   n/a | Motifs: 8.9 | AgentB:  5763
+    SamePrimitive-Only         | FP: 0/40 [ 0.0%,  8.8%] Wr: 0 | MeanTicks(all/succ):5215.7/   n/a | Motifs: 6.0 | AgentB:  5695
+    Oracle-Motif               | FP: 1/40 [ 0.1%, 13.2%] Wr: 0 | MeanTicks(all/succ): 949.3/   n/a | Motifs: 1.0 | AgentB:     0
+
+[3B] Single-Lifetime Dynamic Revision, Suffix Drift, 3-Alias, & Anti-Deafness (N=20 seeds)
+  [3B-1 Base-Map Revision] LivingAgent: 20/20 (stale edges 3.0 -> 0.0, correct=24.0/24, unknown=0.0) | FrozenMap-Control: 0/20
+  [3B-2 Suffix-Only Drift on Unique Sync s] LivingAgent recovery: 20/20 (Study 46 was 0/20)
+  [3B-3 Three-Erasing-Alias Fixed-Order World] LivingAgent: 20/20 (Study 46 was 0/20)
+  [3B-4 Anti-Deafness theta:1->0->1] LivingAgent wake: 20/20 (mean latency=126.1 ticks) | Deaf-Control: 0/20 | Perm-theta0 Sentinel FP: 0/20 (mean wake checks=15.0)
+
+==============================================================================
+MODULE 4: LCB-SR ALIGNMENT (HALLWAY SEC 4), TRUE 50-CYCLE DRIFT & AUDITS
+==============================================================================
+
+[4A] Standalone i.i.d. Bernoulli LCB-SR Component Test (NOT yet embedded in LivingRelationAgent)
+     (N=100 attempts, n_cal=120 fresh split, T=1000 stationary + 200t post-drift, A=1000, beta=0.01; Thm 47.3 UB <= 10.99/attempt)
+  -- Partial-Overlap p=0.662 (Hallway 47 Sec 4) (drift target p_drift=0.500) --
+    Fixed-0.70-SR (Study 46)     | Inst:100/100 (c_mon=0.700) | StatAlarms: 259 (2.59/att, 2.59/inst; 95/100 seeds) | DriftDet:100/100 att (100/100 inst, delay= 46.8t)
+    FreshSplit-LCB-SR (Study 47) | Inst: 50/100 (c_mon=0.592 badLCB=3/100) | StatAlarms:   6 (0.06/att, 0.12/inst;  4/ 50 seeds) | DriftDet: 38/100 att ( 38/ 50 inst, delay=109.2t)
+  -- High-Noise eta=0.20 p=0.680 (Hallway 47 Sec 4) (drift target p_drift=0.320) --
+    Fixed-0.70-SR (Study 46)     | Inst:100/100 (c_mon=0.700) | StatAlarms: 161 (1.61/att, 1.61/inst; 78/100 seeds) | DriftDet:100/100 att (100/100 inst, delay= 22.2t)
+    FreshSplit-LCB-SR (Study 47) | Inst: 72/100 (c_mon=0.603 badLCB=3/100) | StatAlarms:   7 (0.07/att, 0.10/inst;  6/ 72 seeds) | DriftDet: 72/100 att ( 72/ 72 inst, delay= 49.3t)
+  -- Standard High p=0.745 (eta=0.15) (drift target p_drift=0.255) --
+    Fixed-0.70-SR (Study 46)     | Inst:100/100 (c_mon=0.700) | StatAlarms:  10 (0.10/att, 0.10/inst;  9/100 seeds) | DriftDet:100/100 att (100/100 inst, delay= 19.1t)
+    FreshSplit-LCB-SR (Study 47) | Inst: 99/100 (c_mon=0.641 badLCB=0/100) | StatAlarms:   3 (0.03/att, 0.03/inst;  3/ 99 seeds) | DriftDet: 99/100 att ( 99/ 99 inst, delay= 31.1t)
+
+[4B] True 50-Cycle Alternating Drift Stress Test (Unbroken Monotonic Harmonic Budget, Explicit Ledger)
+  Ledger: scheduled=50, actual_deployed_drops=50, alarms=50, replacements=50, oracle_valid_recoveries=50/50
+  Monotonic harmonic launches: k=1..152 (final A_k=232,560, 0 resets) | Total ticks: 8980
+  Whole-agent deep_bytes c1/c10/c25/c50: 6055/6231/6231/6231 B | Map-only: 3341 B | Peak-workspace: 3460 B
+
+[4C] Static AST Direct-Syntax Smoke Test (checks direct world._* / world.oracle_* attributes)
+  Matched observer/baseline AST defs: 5, direct attribute violations: 0
+
+==============================================================================
+STUDY 47 COMPLETE — Total runtime: 10.86s (Python 3.12.16, stdlib only)
+==============================================================================
