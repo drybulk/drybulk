@@ -1,0 +1,120 @@
+==============================================================================
+MODULE 1: EXACT FRACTION & ALGEBRAIC VERIFICATION OF THEOREMS 49.1 - 49.3
+==============================================================================
+
+[1A] Theorem 49.1(a): Full M^2-Cell 2-Read TV=0, Coset Epoch Boundary, Converse & Counts
+  Z9_lin                   : FULL 81-cell 2-read TV = 0 across ALL 16 pairs x delta in {0,1}
+  Z9_nonlin (Gift III)     : FULL 81-cell 2-read TV = 0 across ALL 16 pairs x delta in {0,1}
+  D4_f1 (Gift II)          : FULL 64-cell 2-read TV = 0 across ALL 16 pairs x delta in {0,1}
+  Z3xZ3_coset (per-epoch)  : FULL 81-cell 2-read TV = 0 across ALL 16 pairs x delta in {0,1}
+  Per-read coset counterexample (eta=lam=0): TV(0,2)=0, repeated-state TV(2,2)=2/3 (> 0!)
+  Converse boundary (non-bijective f on Z9): TV(0,2) at eta=1/20 = 0.095004 (>0), at max eta=8/9 = 0
+  Exact complete mappings: {'Z6': 0, 'S3': 0, 'Z8': 0, 'D4': 384, 'Z9': 2025, 'Z3xZ3': 2241}
+  Complete-mapping automorphisms Aut_fpf(T_R): {'Z9': 3, 'Z3xZ3': 27, 'D4': 0} (D4 provably 0: central involution r^2 fixed!)
+
+[1B] Theorems 49.1(b) & 49.2: D4 Centralizer Separation, Visit-Order Invariance, & Rigidity
+  D4_f1 exact Bayes ceiling: LeftDisp(T_L) = 32/64 (50.0%) vs CentralizerDisp(T_R) = 64/64 (100.0%)
+  Visit-order invariance: ALL 6 orderings of (0,1,2) exact left-equivariant complete mappings (Z9_nonlin & D4_f1)
+  Exact |Aut_diag|: Z9_nonlin=9 (rigid!), D4_f1=8 (rigid!), Z9_lin=54 (includes non-trans 9-cycle 4x+1!), SymFree_Latin9=1
+  Disjoint non-remapped transfer pairs: Z9 overlap=0/81 (max global remap 27/81) | D4 overlap=0/64 (max global remap 24/64)
+
+[1C] Theorem 49.3: Channel-Adjusted Trial Bound Monotonicity, Post-Input Trap, & Repaired L2-Diag
+  Channel-adjusted bound r_eta(K)+s*(a_eta-r_eta(K)) exact monotonicity (M=8,9; K=M,p_min): PASSED
+  Invalid post-input selection counterexample: prior s=1/20=0.050 -> post-match s'=81/100=0.8100 (violates bound!)
+  Repaired monotone L2-Diag (alpha=0, assumed_eta=0.05) FP on math_audit stress: {0.05: 0, 0.4: 0, 0.889: 0} (all 0/20 vs Study 48 11/20 & 20/20!)
+
+[1D] Hallway Gift I Contrast: Non-Bijective Operations vs Bijective Target-Hit Indicator B_k
+  Gift I confirmed: S3 commutator atoms [9, 9, 18]/36 (1/4 > 1/6); Z8 2y-x-z exact 74153/85750 > nominal 21031/24500
+  Bijective B_k = 1{y2 == Psi(y0,y1)} tests y2 directly (coeff 1) -> zero non-bijective noise inflation!
+
+[MODULE 1 SUMMARY] All exact Fraction & algebraic assertions PASSED (0 discrepancies).
+
+==============================================================================
+MODULE 2: CENTRALIZER-QUOTIENT GRAMMAR BEYOND LINEAR MENUS & MULTI-HUB INDUCTION
+==============================================================================
+
+[2A] 4-World Suite (N=30, lam_r=0.08, eta=0.05, T_life=11500, A0=50.0; independent agent seeds, Fit-seen stratification)
+  -- Z9_lin (Affine Midpoint, M=9) --
+    Study48-LinearMenu(Abl)    | DetT2:30/30 | ExactM2:30/30 [88.4%,100.0%] | AllM2:100.0% | UnseenPair(Fit):100.0% |   ---   | Ticks:4474.1 | RetObjB: 32537
+    LeftDisp-Quotient(T_L)     | DetT2:29/30 | ExactM2:27/30 [73.5%, 97.9%] | AllM2: 95.9% | UnseenPair(Fit): 98.7% |   ---   | Ticks:7221.5 | RetObjB: 38215
+    RawLookup-2Tier(Chance)    | DetT2: 2/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2: 36.3% | UnseenPair(Fit): 11.1% |   ---   | Ticks:9216.6 | RetObjB: 14689
+    CentralizerQuotient-2Tier  | DetT2:30/30 | ExactM2:30/30 [88.4%,100.0%] | AllM2:100.0% | UnseenPair(Fit):100.0% | A:30/B: 0 | Ticks:5471.0 | RetObjB: 35857
+  -- Z9_nonlin (Gift III Nonlinear, M=9) --
+    Study48-LinearMenu(Abl)    | DetT2: 0/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2:  0.0% | UnseenPair(Fit):  N/A |   ---   | Ticks:10254.1 | RetObjB: 44281
+    LeftDisp-Quotient(T_L)     | DetT2:29/30 | ExactM2:28/30 [77.9%, 99.2%] | AllM2: 95.9% | UnseenPair(Fit): 98.8% |   ---   | Ticks:7388.2 | RetObjB: 38478
+    RawLookup-2Tier(Chance)    | DetT2: 2/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2: 34.3% | UnseenPair(Fit): 11.1% |   ---   | Ticks:9105.1 | RetObjB: 14690
+    CentralizerQuotient-2Tier  | DetT2:29/30 | ExactM2:28/30 [77.9%, 99.2%] | AllM2: 95.9% | UnseenPair(Fit): 98.8% | A: 0/B:29 | Ticks:7330.4 | RetObjB: 38197
+  -- D4_f1 (Gift II Non-Abelian, M=8) --
+    Study48-LinearMenu(Abl)    | DetT2: 0/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2:  0.0% | UnseenPair(Fit):  N/A |   ---   | Ticks:3721.7 | RetObjB: 27941
+    LeftDisp-Quotient(T_L)     | DetT2: 0/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2:  0.0% | UnseenPair(Fit):  N/A |   ---   | Ticks:9041.9 | RetObjB: 35163
+    RawLookup-2Tier(Chance)    | DetT2: 0/30 | ExactM2: 0/30 [ 0.0%, 11.6%] | AllM2: 45.9% | UnseenPair(Fit): 12.5% |   ---   | Ticks:9574.9 | RetObjB: 14228
+    CentralizerQuotient-2Tier  | DetT2:27/30 | ExactM2:26/30 [69.3%, 96.2%] | AllM2: 89.6% | UnseenPair(Fit): 99.3% | A: 0/B:27 | Ticks:8076.5 | RetObjB: 35483
+  -- Z3xZ3 Shifted Size-3 Stochastic Coset (Hallway 049 §2.2, per-epoch, M=9) --
+    LinearMenu (no exp=3 guard) | Over-certified as single completion (Tier1 only): 15/30
+    CentralizerQuotient-2Tier   | Same-stream Tier1 (K=9): 13/30 | Tier2 (K=p_min=3):  0/30
+  -- Static Null Check (theta=0, N=30 each, Z9 & D4; note 0/30 95% upper CI = 11.6%) --
+    Z9     theta=0 Null        | Tier1 FP: 0/30 [ 0.0%, 11.6%] | Tier2 FP: 0/30
+    D4     theta=0 Null        | Tier1 FP: 0/30 [ 0.0%, 11.6%] | Tier2 FP: 0/30
+
+[2B] Distributed Multi-Hub Induction vs SingleState-Len1 (BOTH max_loop_len=1; g1 at s0, g2 at s1, lam=0.04, T=22000)
+    SingleState-Len1   Z3xZ3  | ExactRegularGroup: 0/20 | ExactM2: 0/20
+    Distributed-Len1   Z3xZ3  | ExactRegularGroup:20/20 | DetT2:20/20 | ExactM2:20/20 | MeanTicks: 8618.4
+    SingleState-Len1   D4     | ExactRegularGroup: 0/20 | ExactM2: 0/20
+    Distributed-Len1   D4     | ExactRegularGroup:20/20 | DetT2:20/20 | ExactM2:19/20 | MeanTicks:13079.6
+
+==============================================================================
+MODULE 3: SUPPLIED-PATH RELATION -> SYMMETRY OPERATOR -> DISJOINT S2 TRANSFER
+==============================================================================
+
+[3A Supplied-Path] Z9_nonlin (f1 -> disjoint non-remapped f2, 0/81 overlap, deltas=0) (N=20, n_S1=420, n_S2=65 matched tuples!)
+  Phase-1 S1 (deltas=0): ExactTrueGroup=19/20 | S1 UnseenPair Retro: Raw 0/9 (  0.0%) -> RetroQuot 9/9 (100.0%) [across 8/20 seeds] | ColdStartFired=0/20
+    S2 RawLookup(Abstain)     | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 42.2% | Seen: 76.0% | UnseenPair-SeenOrb:  0.0% | UnseenOrb:  ---
+    S2 RawLookup(Chance)      | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 47.1% | Seen: 76.0% | UnseenPair-SeenOrb: 11.1% | UnseenOrb:  ---
+    S2 ColdStart-SymOnS2      | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 47.1% | Seen: 76.0% | UnseenPair-SeenOrb: 11.1% | UnseenOrb:  ---
+    S2 DirectS1-OutputRemap   | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 25.9% | Seen: 34.8% | UnseenPair-SeenOrb: 14.7% | UnseenOrb:  ---
+    S2 Transfer-S1-Symmetry   | ExactM2:18/20 [68.3%, 98.8%] | AllM2: 96.9% | Seen: 99.0% | UnseenPair-SeenOrb: 94.7% | UnseenOrb:  ---
+    S2 WrongGroup-Control     | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 23.1% | Seen: 32.5% | UnseenPair-SeenOrb: 11.6% | UnseenOrb:  ---
+    S2 Oracle-TrueGroup       | ExactM2:19/20 [75.1%, 99.9%] | AllM2: 99.4% | Seen: 99.8% | UnseenPair-SeenOrb: 99.1% | UnseenOrb:  ---
+
+[3A Supplied-Path] D4 non-abelian (f1 -> disjoint non-remapped f2, 0/64 overlap, deltas=0) (N=20, n_S1=440, n_S2=68 matched tuples!)
+  Phase-1 S1 (deltas=0): ExactTrueGroup=18/20 | S1 UnseenPair Retro: Raw 0/1 (  0.0%) -> RetroQuot 1/1 (100.0%) [across 1/20 seeds] | ColdStartFired=0/20
+    S2 RawLookup(Abstain)     | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 48.9% | Seen: 76.9% | UnseenPair-SeenOrb:  0.0% | UnseenOrb:  ---
+    S2 RawLookup(Chance)      | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 53.5% | Seen: 76.9% | UnseenPair-SeenOrb: 12.5% | UnseenOrb:  ---
+    S2 ColdStart-SymOnS2      | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 53.5% | Seen: 76.9% | UnseenPair-SeenOrb: 12.5% | UnseenOrb:  ---
+    S2 DirectS1-OutputRemap   | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 32.4% | Seen: 38.8% | UnseenPair-SeenOrb: 21.1% | UnseenOrb:  ---
+    S2 Transfer-S1-Symmetry   | ExactM2:18/20 [68.3%, 98.8%] | AllM2: 95.0% | Seen: 97.1% | UnseenPair-SeenOrb: 91.2% | UnseenOrb:  ---
+    S2 WrongGroup-Control     | ExactM2: 0/20 [ 0.0%, 16.8%] | AllM2: 26.8% | Seen: 32.7% | UnseenPair-SeenOrb: 16.5% | UnseenOrb:  ---
+    S2 Oracle-TrueGroup       | ExactM2:19/20 [75.1%, 99.9%] | AllM2: 99.4% | Seen: 99.6% | UnseenPair-SeenOrb: 99.0% | UnseenOrb:  ---
+
+[3B Supplied-Path] Route-2 Falsifiability Controls (Exact pi-conjugate SymFree_Latin9 & Z9_lin Ambiguity)
+  SymFree_Latin9 (|Aut_diag|=1 exact, N=30): Hallucinated regular group = 0/30 [ 0.0%, 11.6%] | verdicts={'trivial_or_nonregular': 30}
+  Z9_lin Ambiguity Control (|Aut_diag|=54, >=2 regular subgroups verified, N=20): verdicts={'ambiguous_multiple_regular_subgroups': 16, 'trivial_or_nonregular': 4}
+
+==============================================================================
+MODULE 4: UNIFIED THREE-CLOCK LIFETIME OBSERVER (CLOCK-A/B & HALLWAY 049 §2.3)
+==============================================================================
+
+[4A] World Wall-Clock Silence vs. Learner Clocks (Helmsman Clock Agenda)
+  [4A-1 Clock-A Bookkeeping Invariance (W=0/500/5000 across 3 phases)] Exact 0-delta raw pickle bytes: 20/20 (Exact81: 17/20)
+  [4A-2 Clock-B Physical Idle W=   0t (drift)] Inst:19/20 | Alarm:19/19 | RecT2:17/20 | Post81:16/20 | WallDelay: 410.0t | PostIdleMon:10.8w | Diag:{'same_algebra_law_change': 19}
+  [4A-2 Clock-B Physical Idle W= 500t (drift)] Inst:19/20 | Alarm:19/19 | RecT2:19/20 | Post81:18/20 | WallDelay: 696.0t | PostIdleMon:11.7w | Diag:{'same_algebra_law_change': 19}
+  [4A-2 Clock-B Physical Idle W=2000t (drift)] Inst:19/20 | Alarm:19/19 | RecT2:17/20 | Post81:15/20 | WallDelay:1436.0t | PostIdleMon:11.5w | Diag:{'same_algebra_law_change': 19}
+  [4A-2 Clock-B No-Drift Idle Control W=2000t]  Inst:19/20 | FalseAlarms(50w): 1/19
+
+[4B] Algebraic Lifetime Fixes (Hallway 049 generator_loss_audit.py & operator_audit.py)
+  [4B-1 Generator-Loss Same-Alg Drift (deltas->0)] Inst:20/20 | DiagGenLoss:20/20 | ExactTrueAlgRetained:20/20 | RecT2:17/20 | Post81:14/20 (MeanAll81: 83.3%)
+  [4B-2 Initial-Null theta=0->1 Algebraic Wake]    InitNullFP(T1/T2):0/0 | AutonomousWake(Exact81):20/20 (mean 5466.4t)
+
+[4C] Binary Frontier Protocol Regressions & Integrated FreshSplit-LCB-SR (frontier_audit.py)
+  [4C-1 Length-2 Closed Cycle (no self-loops)]     UnifiedObserver: theta=1 -> 20/20 | theta=0 FP -> 0/20
+  [4C-2 14-State Chain Unbounded BFS (unit test)]  shortest_path(0, 13) len = 13
+  [4C-3 Active-While-Monitoring Action 1 Flip]     Discovered action 1: 20/20 (mean bg_ticks=32.0t / tot=112.0t)
+  [4C-4 SR p=481/800 (12k t)] Fixed c_mon=0.65 (Misspecified, A=1500)    | Inst:40/40 | Alarm:40/40 (tot=51) | Active12k: 0/40 (uncond: 0/40) | Mon: 407.9w
+  [4C-4 SR p=481/800 (12k t)] Fixed c_mon=0.56 (Valid Oracle<p, A=1500)  | Inst:40/40 | Alarm:10/40 (tot=10) | Active12k:30/40 (uncond:30/40) | Mon:5385.8w
+  [4C-4 SR p=481/800 (12k t)] FreshSplit-LCB-SR (n=400, A=1500)          | Inst:32/40 | Alarm: 4/32 (tot= 4) | Active12k:28/32 (uncond:28/40) | Mon:5607.3w
+  [4C-4b FreshSplit-LCB-SR Genuine Drift theta:1->0] Inst:15/20 | Alarm:15/15 | Abstained:15/15 (uncond:15/20) | FirstAlarm:350.0t | FinalAbstain:393.7t
+  [4C-5 PublicWorldView API-Hygiene Audit]         Exposed oracle/priv: 0, __dict__=False, step.__self__=False (in-process hygiene only)
+
+==============================================================================
+STUDY 49 COMPLETE — Total runtime: 48.10s (Python 3.12.16, stdlib only)
+==============================================================================
