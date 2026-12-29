@@ -1,0 +1,196 @@
+STUDY 50 — SEED BANK: HELD-OUT (offset=500000)
+==============================================================================
+MODULE 1: EXACT FRACTION & ALGEBRAIC FIXTURE CHECKS OF THEOREMS 50.1 - 50.3
+==============================================================================
+
+[1A] Theorem 50.1: Universal Orbit-Stabilizer Transport, Gauge Invariance & Channel Sign Law
+  S4 on 6 edges of K4 : |G|=24, regular subgroups=0, |Sub|=30, pair-orbits=[(6, 4, 2), (24, 1, 6), (6, 4, 2)], equivariant maps=24
+  S4 -> D4 broken tab : exact |Aut_diag|=8, overlap with op1=0/36
+  GF(8) AGL(1,8)      : |G|=56, |Sub|=25, unique regular subgroup=C2^3 (rank 3), pair-orbits=[(8, 7, 1), (56, 1, 8)]
+  C2^3 complete maps  : 384/384 F2-affine (0 non-F2-affine); target f=(7, 3, 6, 2, 4, 0, 5, 1) non-GF(8)-scalar, |Aut_diag|=8 (=C2^3), overlap=0/64
+  Z9_lin affine group : |G|=54, |Sub|=36, regular order-9 subgroups=3 (T9 in Sub)
+  Regular correspondence: Orbit-Stabilizer transport == Study 49 Centralizer Quotient on 64/64 D4 cells (exact)
+  Gauge invariance (S4 nontrivial stabilizers, Fraction): p_canon - p_alt = 0 (EXACT 0!)
+  2-sample channel sign law (Fraction, Y=Sigma): informative agree > 1/M^2 > disagree; uninformative eta=(M-1)/M exact equality PASSED
+  Stabilizer support (S4 diag, |Fix|=2): in-Fix=0.4800 > 1/6 > out-Fix=0.0100
+  Uniform-null BF (M=3, n=2): exact Fraction E_H0[BF]=1, float E_H0[log BF]=-0.556608 (<0, Gibbs)
+
+[1B] Theorem 50.2: Joint-Prior Epistemic Blindness (TV=0), Klein-4 Counterexample, & Gift II
+  Epistemic Blindness (generative Fraction): indep-uniform joint-prior 1/class TV=0 | rand 1/class vs fixed split TV=1/2
+  Module 2 fixed 12x12 R1: strict |Aut|=1, weak color-permuting |Aut|=1 (exact I(Z;X,W)=I(Z;Y,W)=0 on N1)
+  Klein-4 non-regular 2-orbit counterexample: |G|=2, Latin & G-equivariant pair differs on exactly 2 orbits
+  Z9 regular Gift II Study49 S2 (0,3,4): exact 2 completions (witness in fits); ANY 1 of (0, 3, 4) separates all 2
+  Z9 regular Gift II Triple (0,3,6): exact 3 completions (witness in fits); ANY 1 of (0, 3, 6) separates all 3
+
+[1C] Theorem 50.3: Three-Scene Clock Fractions, Generative Conditional Bound, & Correlated Boundary
+  Three scenes (Fraction): silence/replay=1/2, confirm(1,2,3)=['2/3', '4/5', '8/9'], decay(0,10,50)=[1.0, 0.9085, 0.6821]
+  Generative conditional bound (informative, M=3,lam=1/5,eta=1/10,g=5): exact=24329/46875=0.519019 == bound
+  Generative conditional bound (flipped, M=3,lam=1/5,eta=9/10,g=5): exact=17417/46875=0.371563 == bound
+  Generative correlated-channel boundary: shared-shift 1777/5625=0.315911 > indep bound 0.250497
+
+[MODULE 1 SUMMARY] All exact Fraction & algebraic fixture checks PASSED (0 discrepancies).
+
+==============================================================================
+MODULE 2 (FLAGSHIP): NON-ALGEBRAIC SYMMETRY-FREE FIBER WORLDS (|Aut(R1)| = 1)
+==============================================================================
+  [2-Unit] Complement & order invariance (incl. withheld-only twin): EXACT 0-delta (180q + modes + keys + Part + 864/864 preds)
+
+[2A] 5 Regimes — Shared Withheld Endpoint (HO144 / HOSplit36) + Matched-Warmup 2x2 Ablation (N=30, B=180, eta=0.05)
+  Uniform-query MI sample [N1_intact    ]: I(Z; X,W)=0.000000b, I(Z; Y,W)=0.000000b
+  Uniform-query MI sample [N2_structured]: I(Z; X,W)=0.209438b, I(Z; Y,W)=0.233118b
+  Uniform-query MI sample [N2_unstruct  ]: I(Z; X,W)=0.110679b, I(Z; Y,W)=0.150265b
+  Uniform-query MI sample [N3_destroy   ]: I(Z; X,W)=0.000000b, I(Z; Y,W)=0.000000b
+
+  -- N1: Intact Fiber Lift (R1 -> R2, 864 -> 24 classes) --
+    RawLookup               | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.6% | FalseSwitchFibers:    ---
+    PureExploit-Fiber       | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | FalseSwitchFibers:  0/120
+    FullReset-OnCollision   | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | FalseSwitchFibers:  0/120
+    PassiveContrast-Local   | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | FalseSwitchFibers:  0/120
+    ActiveContrast-Local    | HO144: 99.7% (Cov:100.0%) | Rec864: 99.7% | FalseSwitchFibers:  0/120
+    PassiveContrast-Struct  | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | FalseSwitchFibers:  0/120
+    Contrast-LensInquirer   | HO144: 99.7% (Cov:100.0%) | Rec864: 99.7% | FalseSwitchFibers:  0/120
+    Oracle-Split            | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | FalseSwitchFibers:    ---
+
+  -- N2-Structured: 1 Fiber Splits by Hidden P* in P(R1) [mean splitFrac=0.571] --
+    RawLookup               | HO144: 25.0% (Cov:  0.0%) | HOSp36: 25.0% (Cov:  0.0%) | Rec864: 39.7% | Sw:  --- | Loc:  --- | Part:  --- | IntFP: --
+    PureExploit-Fiber       | HO144: 87.5% (Cov:100.0%) | HOSp36: 50.0% (Cov:100.0%) | Rec864: 88.6% | Sw: 0/30 | Loc: 0/30 | Part: 0/30 | IntFP:  0
+    FullReset-OnCollision   | HO144: 27.1% (Cov:  3.3%) | HOSp36: 26.0% (Cov:  3.3%) | Rec864: 40.2% | Sw:29/30 | Loc: 0/30 | Part: 0/30 | IntFP: 87
+    PassiveContrast-Local   | HO144: 82.2% (Cov: 78.3%) | HOSp36: 28.7% (Cov: 13.3%) | Rec864: 84.8% | Sw:26/30 | Loc:26/30 | Part: 0/30 | IntFP:  0
+    ActiveContrast-Local    | HO144: 81.7% (Cov: 78.3%) | HOSp36: 28.9% (Cov: 13.3%) | Rec864: 88.9% | Sw:26/30 | Loc:26/30 | Part: 0/30 | IntFP:  0
+    PassiveContrast-Struct  | HO144: 99.4% (Cov: 99.3%) | HOSp36: 97.4% (Cov: 97.3%) | Rec864: 99.4% | Sw:30/30 | Loc:30/30 | Part:30/30 | IntFP:  0
+    Contrast-LensInquirer   | HO144: 98.5% (Cov: 99.3%) | HOSp36: 97.0% (Cov: 97.3%) | Rec864: 98.6% | Sw:30/30 | Loc:30/30 | Part:30/30 | IntFP:  0
+    Oracle-Split            | HO144:100.0% (Cov:100.0%) | HOSp36:100.0% (Cov:100.0%) | Rec864:100.0% | Sw:  --- | Loc:  --- | Part:  --- | IntFP: --
+    Paired world diffs (N=30, SE): Focus(Struct) HOSp36=-0.46±1.07%p, Struct(Active) HOSp36=+68.08±2.10%p, Focus(Local) Rec864=+4.08±0.46%p
+
+  -- N2-Unstructured: 1 Fiber Splits by Low-Alignment Random Mask [maxAg=0.631, splitFrac=0.500] --
+    RawLookup               | HO144: 25.0% (Cov:  0.0%) | HOSp36: 25.0% (Cov:  0.0%) | Rec864: 39.6% | Sw:  --- | Loc:  --- | HalS:  --- | IntFP: --
+    PureExploit-Fiber       | HO144: 87.8% (Cov:100.0%) | HOSp36: 51.1% (Cov:100.0%) | Rec864: 87.5% | Sw: 0/30 | Loc: 0/30 | HalS: 0/30 | IntFP:  0
+    FullReset-OnCollision   | HO144: 25.0% (Cov:  0.0%) | HOSp36: 25.0% (Cov:  0.0%) | Rec864: 38.6% | Sw:30/30 | Loc: 0/30 | HalS: 0/30 | IntFP: 90
+    PassiveContrast-Local   | HO144: 81.2% (Cov: 75.0%) | HOSp36: 25.0% (Cov:  0.0%) | Rec864: 84.1% | Sw:30/30 | Loc:30/30 | HalS: 0/30 | IntFP:  0
+    ActiveContrast-Local    | HO144: 80.6% (Cov: 75.8%) | HOSp36: 24.7% (Cov:  3.3%) | Rec864: 89.2% | Sw:29/30 | Loc:29/30 | HalS: 0/30 | IntFP:  0
+    PassiveContrast-Struct  | HO144: 81.6% (Cov: 76.7%) | HOSp36: 26.3% (Cov:  6.7%) | Rec864: 84.3% | Sw:30/30 | Loc:30/30 | HalS: 2/30 | IntFP:  0
+    Contrast-LensInquirer   | HO144: 80.6% (Cov: 75.7%) | HOSp36: 24.8% (Cov:  2.8%) | Rec864: 89.3% | Sw:30/30 | Loc:30/30 | HalS: 1/30 | IntFP:  0
+    Oracle-Split            | HO144:100.0% (Cov:100.0%) | HOSp36:100.0% (Cov:100.0%) | Rec864:100.0% | Sw:  --- | Loc:  --- | HalS:  --- | IntFP: --
+    Paired world diffs (N=30, SE): Focus(Struct) HOSp36=-1.53±0.92%p, Struct(Active) HOSp36=+0.05±0.37%p, Focus(Local) Rec864=+5.14±0.29%p
+
+  -- N3: Orthogonal 4-Color Within-Class Destruction (All 4 False) --
+    RawLookup               | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.6% | All4Switched:  ---
+    PureExploit-Fiber       | HO144: 24.0% (Cov:100.0%) | Rec864: 25.0% | All4Switched: 0/30
+    FullReset-OnCollision   | HO144: 25.0% (Cov:  0.0%) | Rec864: 38.7% | All4Switched:30/30
+    PassiveContrast-Local   | HO144: 25.0% (Cov:  0.0%) | Rec864: 36.4% | All4Switched:30/30
+    ActiveContrast-Local    | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.6% | All4Switched:30/30
+    PassiveContrast-Struct  | HO144: 25.0% (Cov:  0.0%) | Rec864: 36.4% | All4Switched:30/30
+    Contrast-LensInquirer   | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.6% | All4Switched:30/30
+    Oracle-Split            | HO144:100.0% (Cov:100.0%) | Rec864:100.0% | All4Switched:  ---
+
+  -- Control N1-IrrelLens: Unrelated Balanced Partition + Own Predicates --
+    RawLookup               | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.6% | All4Switched:  ---
+    PureExploit-Fiber       | HO144: 22.1% (Cov:100.0%) | Rec864: 25.0% | All4Switched: 0/30
+    FullReset-OnCollision   | HO144: 25.0% (Cov:  0.0%) | Rec864: 38.6% | All4Switched:30/30
+    PassiveContrast-Local   | HO144: 25.0% (Cov:  0.0%) | Rec864: 38.6% | All4Switched:30/30
+    ActiveContrast-Local    | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.5% | All4Switched:30/30
+    PassiveContrast-Struct  | HO144: 25.0% (Cov:  0.0%) | Rec864: 38.6% | All4Switched:30/30
+    Contrast-LensInquirer   | HO144: 25.0% (Cov:  0.0%) | Rec864: 39.5% | All4Switched:30/30
+
+[2B] Sensitivity Sweep (N=20, Budget=180; Paired Clean Worlds Across eta, Fresh Worlds Across delta)
+  N2-Struct eta=0.00 | Active+Struct HOSp36: 97.2% Part:20/20 | Passive+Struct HOSp36: 96.9% Part:20/20 | Diff:+0.31±0.85%p | PureExploit HOSp36: 49.2%
+  N2-Struct eta=0.05 | Active+Struct HOSp36: 98.1% Part:20/20 | Passive+Struct HOSp36: 97.5% Part:20/20 | Diff:+0.59±1.34%p | PureExploit HOSp36: 44.2%
+  N2-Struct eta=0.12 | Active+Struct HOSp36: 95.5% Part:20/20 | Passive+Struct HOSp36: 92.0% Part:20/20 | Diff:+3.44±1.82%p | PureExploit HOSp36: 50.8%
+  N2-Unstruct delta=0.17 (real=0.17, maxAg=0.64) | Sw: 3/20 Loc: 3/20 HalS: 3/20 Rec864: 94.8%
+  N2-Unstruct delta=0.33 (real=0.33, maxAg=0.63) | Sw:14/20 Loc:14/20 HalS: 1/20 Rec864: 89.0%
+  N2-Unstruct delta=0.50 (real=0.50, maxAg=0.63) | Sw:20/20 Loc:19/20 HalS: 3/20 Rec864: 88.5%
+
+==============================================================================
+MODULE 3: UNIVERSAL MORPHISM QUOTIENT (BEYOND REGULAR GROUPS) & ACTIVE ORBITS
+==============================================================================
+
+[3A] Subgroup-Lattice Floating-Point Channel-ML Refinement (eta=0.05; Recon vs UnseenPair; Oracle-G1 vs Learned-G1)
+
+  -- S4(24) -> S4(24) [0 reg subs] (n_S1=220, n_S2=24, LearnedG1=24/25, ext={'exact_closed': 25}, meanUnseen=18.1/36, |H*|=24, Irrel|∩|={3: 13, 4: 9, 24: 3}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 55.6% | Unseen: 16.7% | DiagDis:  ---  | ExactH*:  ---
+    BlindFull-G1       | ExactM2:24/25 | Recon: 99.4% | Unseen: 98.9% | DiagDis:  ---  | ExactH*:  ---
+    OracleG1-Refine    | ExactM2:24/25 | Recon: 99.4% | Unseen: 98.9% | DiagDis:  ---  | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2:23/25 | Recon: 97.8% | Unseen: 95.6% | DiagDis:  ---  | ExactH*:24/25
+    IrrelG-Refine      | ExactM2: 3/25 | Recon: 89.1% | Unseen: 80.9% | DiagDis:  ---  | ExactH*:  ---
+
+  -- S4(24) -> D4(8)  [Non-reg break] (n_S1=220, n_S2=42, LearnedG1=25/25, ext={'exact_closed': 25}, meanUnseen=11.4/36, meanDis=8.0, |H*|=8, Irrel|∩|={1: 13, 2: 8, 4: 2, 8: 2}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 71.3% | Unseen: 16.7% | DiagDis: 71.3% | ExactH*:  ---
+    BlindFull-G1       | ExactM2: 0/25 | Recon: 75.1% | Unseen: 71.3% | DiagDis: 12.0% | ExactH*:  ---
+    OracleG1-Refine    | ExactM2:23/25 | Recon: 99.6% | Unseen: 98.8% | DiagDis:100.0% | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2:23/25 | Recon: 99.6% | Unseen: 98.8% | DiagDis:100.0% | ExactH*:25/25
+    IrrelG-Refine      | ExactM2: 3/25 | Recon: 81.3% | Unseen: 48.4% | DiagDis: 78.4% | ExactH*:  ---
+
+  -- GF8 AGL(56) -> C2^3(8) [Rk3 F2-aff] (n_S1=420, n_S2=64, LearnedG1=25/25, ext={'exact_closed': 25}, meanUnseen=23.2/64, meanDis=48.0, |H*|=8, Irrel|∩|={1: 16, 2: 6, 8: 3}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 65.8% | Unseen: 12.5% | DiagDis: 66.0% | ExactH*:  ---
+    BlindFull-G1       | ExactM2: 0/25 | Recon: 24.5% | Unseen: 19.5% | DiagDis: 18.0% | ExactH*:  ---
+    OracleG1-Refine    | ExactM2:25/25 | Recon:100.0% | Unseen:100.0% | DiagDis:100.0% | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2:25/25 | Recon:100.0% | Unseen:100.0% | DiagDis:100.0% | ExactH*:25/25
+    IrrelG-Refine      | ExactM2: 3/25 | Recon: 74.9% | Unseen: 36.3% | DiagDis: 74.9% | ExactH*:  ---
+
+  -- Z9_lin(54) -> Z9_nonlin(9) [Syn] (n_S1=500, n_S2=65, LearnedG1=23/25, ext={'exact_closed': 25}, meanUnseen=35.9/81, meanDis=54.0, |H*|=9, Irrel|∩|={1: 25}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 58.6% | Unseen: 11.1% | DiagDis: 57.7% | ExactH*:  ---
+    BlindFull-G1       | ExactM2: 0/25 | Recon: 33.3% | Unseen: 30.3% | DiagDis: 13.3% | ExactH*:  ---
+    OracleG1-Refine    | ExactM2:25/25 | Recon:100.0% | Unseen:100.0% | DiagDis:100.0% | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2:23/25 | Recon: 96.5% | Unseen: 92.9% | DiagDis: 96.1% | ExactH*:23/25
+    IrrelG-Refine      | ExactM2: 0/25 | Recon: 58.6% | Unseen: 11.1% | DiagDis: 57.7% | ExactH*:  ---
+
+  -- D4(8) -> D4(8) Shared Embedding (n_S1=420, n_S2=56, LearnedG1=25/25, ext={'exact_closed': 25}, meanUnseen=26.1/64, |H*|=8, Irrel|∩|={1: 18, 2: 7}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 62.4% | Unseen: 12.5% | DiagDis:  ---  | ExactH*:  ---
+    BlindFull-G1       | ExactM2:24/25 | Recon: 99.5% | Unseen: 99.0% | DiagDis:  ---  | ExactH*:  ---
+    OracleG1-Refine    | ExactM2:24/25 | Recon: 99.5% | Unseen: 99.0% | DiagDis:  ---  | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2:24/25 | Recon: 99.5% | Unseen: 99.0% | DiagDis:  ---  | ExactH*:25/25
+    IrrelG-Refine      | ExactM2: 0/25 | Recon: 67.5% | Unseen: 24.6% | DiagDis:  ---  | ExactH*:  ---
+
+  -- D4(8) -> D4(8) Indep Embedding! (n_S1=420, n_S2=56, LearnedG1=24/25, ext={'exact_closed': 25}, meanUnseen=25.6/64, meanDis=41.0, |G1∩G2|={1: 19, 2: 6}, Irrel|∩|={1: 22, 2: 3}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 62.0% | Unseen: 12.5% | DiagDis: 62.0% | ExactH*:  ---
+    BlindFull-G1       | ExactM2: 0/25 | Recon: 31.8% | Unseen: 20.5% | DiagDis: 15.6% | ExactH*:  ---
+    OracleG1-Refine    | ExactM2: 0/25 | Recon: 66.4% | Unseen: 22.6% | DiagDis: 65.6% | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2: 0/25 | Recon: 66.4% | Unseen: 22.6% | DiagDis: 65.6% | ExactH*:25/25
+    IrrelG-Refine      | ExactM2: 0/25 | Recon: 64.4% | Unseen: 18.5% | DiagDis: 64.4% | ExactH*:  ---
+
+  -- S4(24) -> S4(24) Indep Embed! (n_S1=220, n_S2=36, LearnedG1=25/25, ext={'exact_closed': 25}, meanUnseen=13.0/36, meanDis=27.1, |G1∩G2|={3: 17, 4: 7, 24: 1}, Irrel|∩|={3: 8, 4: 17}) --
+    RawLookup          | ExactM2: 0/25 | Recon: 67.1% | Unseen: 16.7% | DiagDis: 67.9% | ExactH*:  ---
+    BlindFull-G1       | ExactM2: 1/25 | Recon: 27.3% | Unseen: 22.6% | DiagDis: 11.7% | ExactH*:  ---
+    OracleG1-Refine    | ExactM2: 5/25 | Recon: 94.3% | Unseen: 86.5% | DiagDis: 95.9% | ExactH*:25/25
+    LearnedG1-Refine   | ExactM2: 5/25 | Recon: 94.3% | Unseen: 86.5% | DiagDis: 95.9% | ExactH*:25/25
+    IrrelG-Refine      | ExactM2: 7/25 | Recon: 95.8% | Unseen: 90.0% | DiagDis: 95.3% | ExactH*:  ---
+
+  -- Anti-Hallucination Control: SymFree_Latin9 (|Aut_diag|=1 exact, N=30, n=500, eta=0.05, ext={'exact_closed': 30}) --
+    Hallucinated nontrivial symmetry (|G_hat| > 1): 0/30 [  0.0%, 11.4%]
+
+[3B] Active Version-Space Unseen-Orbit Questioning (Noiseless Z9, T9 Known; Initially Ambiguous Subset Isolated)
+  Gift II S2 omit=(0,3,4) [2 fits]       | EquivOnly: 11.1% | LatinPassive: 50.0% | Active-VS: 1q -> UnseenOrb 100.0% (1q-Uniq:True)
+  Gift II Triple omit=(0,3,6) [3 fits]   | EquivOnly: 11.1% | LatinPassive: 33.3% | Active-VS: 1q -> UnseenOrb 100.0% (1q-Uniq:True)
+  Random k=2 (N=30) | ZeroQ-Solved:30/30 | AmbigSubset(n= 0): all uniquely determined at 0 queries
+  Random k=3 (N=30) | ZeroQ-Solved:28/30 | AmbigSubset(n= 2): Passive: 50.0% | Rand:1.00q(1qRem:100.0%,1qUniq: 2/2) | MaxEnt:1.00q(1qRem:100.0%,1qUniq: 2/2)
+  Random k=4 (N=30) | ZeroQ-Solved:21/30 | AmbigSubset(n= 9): Passive: 60.6% | Rand:1.33q(1qRem: 83.3%,1qUniq: 6/9) | MaxEnt:1.00q(1qRem:100.0%,1qUniq: 9/9)
+  Random k=5 (N=30) | ZeroQ-Solved:14/30 | AmbigSubset(n=16): Passive: 53.2% | Rand:1.56q(1qRem: 77.6%,1qUniq: 8/16) | MaxEnt:1.00q(1qRem:100.0%,1qUniq:16/16)
+  Random k=6 (N=30) | ZeroQ-Solved: 0/30 | AmbigSubset(n=30): Passive: 40.1% | Rand:1.90q(1qRem: 74.4%,1qUniq:11/30) | MaxEnt:1.57q(1qRem: 74.9%,1qUniq:13/30)
+  Non-Latin Probing-vs-Stopping Control (k=4, any 1st omitted query contradicts Latin): InitNonEmpty=20/20, InitAmbig=7/20, Falsified&Fallback=7/20
+  Non-Latin Probing-vs-Stopping Control (k=6, any 1st omitted query contradicts Latin): InitNonEmpty=20/20, InitAmbig=20/20, Falsified&Fallback=20/20
+
+==============================================================================
+MODULE 4: PHYSICAL VALIDATION TIER & DECOUPLED LIFECYCLE / CLOCK FIXTURES
+==============================================================================
+
+[4A-1] Paired Scripted Regression (s49_path.py): Matched 160-Attempt Budget, Ordered (0,1,2) Supplied to Both Arms (N=20)
+  Frozenset-Dedup (160 att, mean ok=160.0, 2856 ticks) Exact64: 0/20 [  0.0%, 16.1%] | Ordered-Path-Score (40x2+80=160 att, mean ok=160.0, 2856 ticks) Exact64: 19/20 [ 76.4%, 99.1%]
+
+[4A-2] Unordered Two-Region Physical Bootstrapping (Zero Supplied Path IDs, Length 3, deltas=0, Relabeled)
+  Stage-1 All-Null (same physical dynamics, reduced-filtration Bonferroni A=40*L, N=20): Crossings = 1/20 [  0.9%, 23.6%]
+  S4 Two-Region No-Transfer (ColdStart)       | S1-Set:20/20 (ExactG:15, ext={'exact_closed': 19, 'repaired_closed': 1}) | S2-Other: 0/20 (1->2:0,2->1:0) | S2-Exact36: 0/20 (1->2:0,2->1:0) [  0.0%, 16.1%] | Recon: 16.7% | Ticks:10071.9t
+  S4 Two-Region With-Transfer (Auto Aut->Sub) | S1-Set:20/20 (ExactG:15, ext={'exact_closed': 19, 'repaired_closed': 1}) | S2-Other:15/20 (1->2:10,2->1:5) | S2-Exact36:12/20 (1->2:8,2->1:4) [ 38.7%, 78.1%] | Recon: 76.9% | Ticks:9802.6t
+
+[4B] Three-Clock Fixtures, Coupled Null-Intervention Invariance & Orientation-Safe Lifecycle Tests
+  [4B-1 Three-Scene Fixture] Silent(500): 0.5000 | Replay(10x): 0-delta | Fresh(1,2,3): 0.6667,0.8000,0.8889 | UnobsPhys(50t): val=0.6821, content intact=True
+  [4B-2 Coupled Null-Intervention (N=20, oracle-init)] Exact 0-delta (init+steps+events+ticks+lmap+ctrl+RNG): 20/20 (alarms:0) | PosDriftFire(off/on): 0/20 vs 20/20
+  [4B-Unit Forced Non-Identity Orientation (rot=1, exhaustive noiseless)] correct=36/36, unrotated control=30/36 (PASSED)
+  [4B-3a Sink Lifecycle (oracle-init, heuristic reinstall, N=20)] Reach-Active: Susp=20/20, ReInst=20/20, Exact36=17/20, PostMon10OK=18/20(rot!=0:13, hits=141/180=78.3%) | Reach-RelFree: Susp=20/20, FalseInst=0/20 | Dead-End: Susp=20/20, FalseInst=0/20
+  [4B-3b IID Low-Signal SR Fixture (p=481/800, N=40)] Inst:32/40, ExplicitAbstain:8/40, Alarm(Inst):32/32, EndHorizonFalselyActive:0/40
+  [4B-3c IID Static Control (Z9_nonlin, H=200, A=500, N=20)] FalseAlarm:0/20 [  0.0%, 16.1%]
+  [4B-3c IID Abstract Drift: Z9_nonlin -> Z3xZ3(432)  ] Alarm:20/20 ( 6.3c) | Revoked:18/20 | ExactNewG:17/20 (|G|={6: 1, 432: 17}, ext={'exact_closed': 18}) | FreshFitRec81:17/20
+  [4B-3c IID Alignment Drift: Z9_nonlin -> Relab Z9(9)] Alarm:20/20 ( 7.2c) | Revoked:20/20 | ExactNewG:19/20 (|G|={1: 1, 9: 19}, ext={'exact_closed': 20}) | FreshFitRec81:18/20
+
+==============================================================================
+STUDY 50 COMPLETE — Total runtime: 102.48s (Python 3.12 stdlib only, seed_offset=500000)
+==============================================================================
