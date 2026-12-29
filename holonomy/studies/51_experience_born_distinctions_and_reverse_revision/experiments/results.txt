@@ -1,0 +1,185 @@
+Study 51 Experiments (v5) — mode=HELD-OUT, seed_offset=510000, Python 3.12.16
+==============================================================================
+MODULE 1: EXACT FRACTION & COMBINATORIAL FINITE FIXTURES (THEOREMS 51.1-51.3)
+==============================================================================
+
+[1A] Theorem 51.1 — Common-Kernel Blame, Shared-Noise Escape & Unknown-eta Mixture
+  1A-1 Hallway §4 Gift (common-kernel R2-only TV=0): eta=0: TV=1, acc=1 | eta=1/10: TV=4/5, acc=9/10 | eta=1/2: TV=0, acc=1/2
+  1A-2 Noisy-past lock-in (response-adaptive R2): T2=1: TV=4/5, T2=2: TV=4/5, T2=3: TV=4/5
+       Fresh R1(b) re-queries (+d1):            k=1: TV=4/5 (0.80000), k=2: TV=118/125 (0.94400), k=3: TV=118/125 (0.94400)
+  1A-3 Thm 51.1(a') Shared-eta escape: P(d2=1|H0,d1=0)=3/28 != 1/4=P(d2=1|H1,d1=0); prior(4/5) Bayes acc 7/8->141/160 (+1/160); equal-prior TV stays 3/4
+  1A-4 Unknown-eta Mixture: S4 gauge diff=0; M=2: ord_diff=281/800, M=4: ord_diff=79/400, M=6: ord_diff=8089/60000
+       Stab(M=6,r=2): in=93/200 > 1/6 > out=7/400; Fixed-Null(M=3,n=2) E_H0[BF]=1, E_H0[log BF]=-0.661293
+       Flip-crossing CE (M=2, 1/4 & 3/4): E[delta]=0, shared E[delta^2]=1/4, indep (E[delta])^2=0
+  1A-5 Co-drift vs OldError (exact 4-query joint transcript law over past {a,c} + R1_now(b) + R2(b)): TV=0
+
+[1B] Theorem 51.2 — Stabilizer Orbit Bound, Production Graph Grammar & Synergy
+  1B-1 Orbit ceilings (full-state stabilizer fixing context & outputs): 3-pt (0,0,1) <= 2/3, 2-pt (0,1) <= 1/2
+  1B-2 Production `_graph_unit_features` hierarchy: 2K3 vs C6 deg_eq=collapsed, full=100% separated; 2C4 vs C8 full=collapsed (True)
+  1B-3 Synergy exact MI: XOR I(Y;P)=0.0000b, I(Y;P,Q)=1.0000b; AND I(Y;P)=0.3113b (unsplit majority=75.0%)
+
+[1C] Theorem 51.3 — Conditional Sign Balance, Reuse Counterexample & First-Passage Power
+  1C-1 Adaptive Phase-A+B (balanced_3_3, eta=0): all reachable histories exact P(+|!=0)=1/2 (4 h1, 6 h2) & E_H0[E_pair]=1; Naive(1/4) E_H0=2.2519
+  1C-1 Adaptive Phase-A+B (balanced_3_3, eta=1/10): all reachable histories exact P(+|!=0)=1/2 (9 h1, 81 h2) & E_H0[E_pair]=1; Naive(1/4) E_H0=2.1165
+  1C-1 Adaptive Phase-A+B (unbalanced_2_4, eta=0): all reachable histories exact P(+|!=0)=1/2 (3 h1, 4 h2) & E_H0[E_pair]=1; Naive(1/4) E_H0=4.6222
+  1C-1 Adaptive Phase-A+B (unbalanced_2_4, eta=1/10): all reachable histories exact P(+|!=0)=1/2 (9 h1, 81 h2) & E_H0[E_pair]=1; Naive(1/4) E_H0=3.9810
+  1C-2 Sequential cert-reuse CE (gpt-6.2-sol, 72 pairs, eta=0): lam=1 (k>=7, A2=120) -> 99.9710% | BET_LAMBDAS (k>=9, A2=90) -> 99.7187% >> 5.0%
+  1C-3 Exact first-passage power (BET_LAMBDAS=(0.35,0.55,0.75,0.90), geometric A1=30, A2=90):
+       m= 7 discordant pairs | p=0.50: A1=  0.8%/A2=  0.0% | p=0.80: A1= 21.0%/A2=  0.0% | p=0.88: A1= 40.9%/A2=  0.0% | p=0.94: A1= 64.8%/A2=  0.0%
+       m=10 discordant pairs | p=0.50: A1=  0.8%/A2=  0.2% | p=0.80: A1= 21.0%/A2= 13.4% | p=0.88: A1= 40.9%/A2= 31.6% | p=0.94: A1= 64.8%/A2= 57.3%
+       m=14 discordant pairs | p=0.50: A1=  1.4%/A2=  0.3% | p=0.80: A1= 49.5%/A2= 25.8% | p=0.88: A1= 79.5%/A2= 54.9% | p=0.94: A1= 95.9%/A2= 83.0%
+       m=16 discordant pairs | p=0.50: A1=  1.4%/A2=  0.3% | p=0.80: A1= 49.5%/A2= 25.8% | p=0.88: A1= 79.5%/A2= 54.9% | p=0.94: A1= 95.9%/A2= 83.0%
+
+==============================================================================
+MODULE 2: IMPERFECT R_1, BIDIRECTIONAL BLAME ATTRIBUTION & REVERSE REVISION
+==============================================================================
+
+[2A] OldError-NoisyR1 (30 seeds, N=120 [90 act/30 HO], off-grid eta1=0.12, eta2=0.05, B1=180, B2=160)
+  Policy              |       R1_Act | R1_All | FalseRew | R2_ActQ | R2_ActUnq | R2_ComUnq |    R2_HO(Cov) |  Q(R1/R2)
+  NoRevision-Study50  | 88.8->88.8% |  88.9% |    0.00% |   88.8% |     88.8% |     86.3% |  89.3%( 100%) |  0.0/160.0
+  RawLookup-NoPrior   | 88.8->88.8% |  88.9% |    0.00% |   95.2% |     25.0% |     25.0% |  25.0%(   0%) |  0.0/160.0
+  SourceUncert-Only   | 88.8->95.9% |  94.3% |    0.58% |   95.9% |     96.0% |     94.9% |  89.3%( 100%) | 42.0/118.0
+  CollisionHeur-3q    | 88.8->97.9% |  95.8% |    0.04% |   97.5% |     98.1% |     97.7% |  89.3%( 100%) | 35.2/124.8
+  LQ-JointVOI         | 88.8->99.8% |  97.2% |    0.00% |   99.9% |     99.8% |     99.8% |  89.3%( 100%) | 27.1/132.9
+  Paired diffs (seed SE): R1_Act LQ-NoRev=+11.04±0.52%p | LQ-SrcUnc=+3.89±0.35%p | LQ-Heur3q=+1.93±0.27%p
+  Paired diffs (seed SE): R2_ComUnq(avg 29.5 cells) LQ-NoRev=+13.49±1.05%p | R2_HO LQ-NoRev=+0.00±0.00%p
+  [2A-JointManyToOne, 15 seeds, ALL 4 ctx collapse 0&1] LQ-JointVOI: R1_Act 88.1%->98.1% (resid 0<->1 err=1.9%) | FalseRew=0.16% | R2_ActUnq=99.6%
+
+[2B/2C] Coupled-Twin Blame Attribution (Hallway §4 Gift Generalization, 30 seeds each)
+  Coupled transcript equality check (H_old == H_new for PresentOnly-96/192): 60/60 exact (PresentOnly uses fixed NEW_RIFT convention)
+  Subworld         | Policy             |        LabelOK | R1_Rev |  Cert |  HO_R1 |  HO_R2 |  RealQ
+  H_old_OverGen    | PresentOnly-96     |  0/30 (  0.0%) |  0/30 | 30/30 |  64.6% |  97.1% |   96.0
+  H_old_OverGen    | PresentOnly-192    |  0/30 (  0.0%) |  0/30 | 30/30 |  64.6% |  96.7% |  192.0
+  H_old_OverGen    | LivingQuotient-96  | 30/30 (100.0%) | 30/30 |  0/30 |  97.9% |  96.5% |   56.0
+  H_new_TrueSplit  | PresentOnly-96     | 30/30 (100.0%) |  0/30 | 30/30 |  97.9% |  97.1% |   96.0
+  H_new_TrueSplit  | PresentOnly-192    | 30/30 (100.0%) |  0/30 | 30/30 |  97.9% |  96.7% |  192.0
+  H_new_TrueSplit  | LivingQuotient-96  | 30/30 (100.0%) |  0/30 | 30/30 |  97.9% |  96.0% |   71.1
+  SourceVanished   | LivingQuotient-96  | 30/30 (100.0%) |  0/30 | 30/30 |  97.9% |  96.0% |   60.1
+  CoDrifted        | LivingQuotient-96  | 30/30 (100.0%) | 30/30 |  0/30 |  97.9% |  96.8% |   56.0
+
+[2D] SimpleWorld Resource Comparison (30 seeds, N=12, W=2, R_2 indep of R_1, eta2=0.02)
+  Direct-RawLookup: Acc= 97.6±0.4% | TotalQ=48.0 (0 R1 + 48 R2) | Mem=3600 B
+  LivingQuotient:   Acc= 98.7±0.4% | TotalQ=72.0 (24 init R1 + 12 recheck R1 + 36 R2) | Mem=13920 B
+
+==============================================================================
+MODULE 3: EXPERIENCE-BORN LABEL-EQUIVARIANT GRAMMAR & SELECTION CERTIFICATION
+==============================================================================
+[3-Unit] Production regression & equivariance (8 random relabelings/fixture): PASS (2-edge deg_eq; drop-None contrast; cert guards; FixA tri_dir[ne=1,cert], FixB deg_eq[ne=1,cert], FixC XOR+-1[ne=10,cert], FixD tie[ne=3] all 0-delta)
+
+[3A] TriangleRift — Small Equivariant Grammar vs Strong Baselines (W=2, off-grid eta1=0.09/eta2=0.05)
+  Regime 2K6_vs_K66M_Clean     | EdgeErr= 0.0% | TriFeatErr(true c0)= 0.0% (split eval believed-class gated)
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    DegEq-Only          : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    CommonNeighbor-Med  : Cert=29/30 | HO_FallMaj= 98.3± 1.7% | Cov= 96.7% | SelAcc=100.0%
+    LQ-EquivGrammar     : Cert=29/30 | HO_FallMaj= 98.3± 1.7% | Cov= 96.7% | SelAcc=100.0%
+  Regime 2K6_vs_K66M_Noisy3q   | EdgeErr= 2.3% | TriFeatErr(true c0)= 3.5% (split eval believed-class gated)
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    DegEq-Only          : Cert= 1/30 | HO_FallMaj= 50.4± 0.4% | Cov=  3.3% | SelAcc= 62.5%
+    CommonNeighbor-Med  : Cert=30/30 | HO_FallMaj= 98.2± 0.6% | Cov= 97.9% | SelAcc= 99.4%
+    LQ-EquivGrammar     : Cert=29/30 | HO_FallMaj= 94.4± 2.0% | Cov= 94.6% | SelAcc= 97.2%
+  Regime 2K6_vs_K66M_Harsh1q   | EdgeErr= 9.0% | TriFeatErr(true c0)=15.4% (split eval believed-class gated)
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 47.1± 2.0% | Cov=  0.0% | SelAcc=  n/a 
+    DegEq-Only          : Cert= 0/30 | HO_FallMaj= 47.1± 2.0% | Cov=  0.0% | SelAcc=  n/a 
+    CommonNeighbor-Med  : Cert=22/30 | HO_FallMaj= 75.7± 4.8% | Cov= 67.7% | SelAcc= 92.5%
+    LQ-EquivGrammar     : Cert=19/30 | HO_FallMaj= 72.8± 4.2% | Cov= 57.9% | SelAcc= 91.1%
+  Fragility diagnostic (K_3 vs C_6, 1 triangle/edge, N=36, 30 seeds):
+    K3_C6_Clean        : EdgeErr= 0.0% | TriFeatErr= 0.0% | Cert=30/30
+    K3_C6_Noisy3q_0.09 : EdgeErr= 2.3% | TriFeatErr= 3.5% | Cert=28/30
+    K3_C6_Harsh1q_0.09 : EdgeErr= 9.2% | TriFeatErr=18.7% | Cert=10/30
+
+[3B] Multi-Relation Synergy (XOR & AND Control vs NoSplit-ClassMaj, off-grid eta_f=0.09, 30 seeds)
+  SynergyXOR          (CleanFeat        , CompFeatErr= 0.0%):
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    SingleRel-Grammar   : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    LQ-PairwiseMeet     : Cert=30/30 | HO_FallMaj= 99.2± 0.8% | Cov=100.0% | SelAcc= 99.2%
+  SynergyXOR          (NoisyFeat_3q_0.09, CompFeatErr= 4.6%):
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    SingleRel-Grammar   : Cert= 0/30 | HO_FallMaj= 50.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    LQ-PairwiseMeet     : Cert=28/30 | HO_FallMaj= 93.5± 2.3% | Cov= 93.3% | SelAcc= 96.7%
+  SynergyAND_Control  (CleanFeat        , CompFeatErr= 0.0%):
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 75.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    SingleRel-Grammar   : Cert= 7/30 | HO_FallMaj= 75.0± 0.0% | Cov= 20.8% | SelAcc= 78.6%
+    LQ-PairwiseMeet     : Cert=26/30 | HO_FallMaj= 96.2± 1.6% | Cov= 86.2% | SelAcc=100.0%
+  SynergyAND_Control  (NoisyFeat_3q_0.09, CompFeatErr= 2.4%):
+    NoSplit-ClassMaj    : Cert= 0/30 | HO_FallMaj= 75.0± 0.0% | Cov=  0.0% | SelAcc=  n/a 
+    SingleRel-Grammar   : Cert= 5/30 | HO_FallMaj= 74.9± 0.3% | Cov= 15.9% | SelAcc= 75.2%
+    LQ-PairwiseMeet     : Cert=22/30 | HO_FallMaj= 90.2± 2.0% | Cov= 72.9% | SelAcc= 96.3%
+
+[3C/3D] Negative Boundaries: Automorphism Barrier vs 3-Node Grammar Limit (30 seeds each)
+  3C AutomorphismBarrier (30 seeds, rand disc): Proposals=17/30 | Cert=0/30 (  0.0% [ 0.0%, 11.4%]) | HO_FallMaj=50.0% (Cov= 0.0%)
+  3D GrammarLimit (4C4 vs 2C8, 30 seeds, deterministic): NonTrivCands=0.0 | Cert=0/30
+
+[3E] Independent Certification FWER Study (60 seeds each, alpha=0.05, A1=30/A2=90)
+  Null Unstruct_50_50 :
+    Naive-UnifNull(1/4):         FP = 29/60 ( 48.3% [36.2%, 60.7%])
+    Oracle-ReuseCert (CE 32p):   FP = 17/60 ( 28.3% [18.5%, 40.8%])
+    SameProp-ReuseSlot2 (12p):   FP = 1/60 (  1.7% [ 0.3%,  8.9%])  (P1=57, P2=57)
+    SameProp-FreshSlot2 (12p):   FP = 0/60 (  0.0% [ 0.0%,  6.0%])  (P1=57, P2=57)
+    GlobalFresh-Adaptive2Slot:   FP = 0/60 (  0.0% [ 0.0%,  6.0%])  (FP|P1=0/57, P1=57 avg 12.0p, P2=52 avg 9.3p)
+  Null Unstruct_75_25 :
+    Naive-UnifNull(1/4):         FP = 59/60 ( 98.3% [91.1%, 99.7%])
+    Oracle-ReuseCert (CE 32p):   FP = 4/60 (  6.7% [ 2.6%, 15.9%])
+    SameProp-ReuseSlot2 (12p):   FP = 0/60 (  0.0% [ 0.0%,  6.0%])  (P1=32, P2=32)
+    SameProp-FreshSlot2 (12p):   FP = 0/60 (  0.0% [ 0.0%,  6.0%])  (P1=32, P2=32)
+    GlobalFresh-Adaptive2Slot:   FP = 0/60 (  0.0% [ 0.0%,  6.0%])  (FP|P1=0/32, P1=32 avg 11.9p, P2=18 avg 6.7p)
+
+[3F] Paired-World Base Revision for Downstream XOR Synergy (30 shared worlds, off-grid eta_f=0.12)
+  Init_NoRevise(+0)  : DiscFeatErr=21.0% | HOFeatErr=19.6% | Cert=10/30 | HO_FallMaj= 60.4± 2.8% | SelAcc= 81.2%
+  DiscTargeted(+64)  : DiscFeatErr= 7.3% | HOFeatErr=19.6% | Cert=17/30 | HO_FallMaj= 67.7± 3.0% | SelAcc= 81.2%
+  Uniform_All(+256)  : DiscFeatErr= 7.3% | HOFeatErr= 9.4% | Cert=25/30 | HO_FallMaj= 83.5± 3.1% | SelAcc= 90.2%
+  Uniform_High(+512) : DiscFeatErr= 4.2% | HOFeatErr= 1.7% | Cert=26/30 | HO_FallMaj= 92.1± 3.1% | SelAcc= 98.6%
+
+==============================================================================
+MODULE 4: COMPOSITIONAL REUSE, TWIN-OBSERVER INQUIRY & SINGLE-CLOCK REVIVAL
+==============================================================================
+
+[4A] Compositional Reuse on 3-Body Parity Y3 = Ra^Rb^Rc (30 seeds, off-grid eta_f=0.09)
+  Setting Clean_TightD10        (W2_Prom=30/30, 3BodyFeatErr= 0.0%):
+    NoSplit-ClassMaj      : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/  0.0 | TotQ= 20.0
+    Pairwise-NoTransfer   : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/ 46.0 | TotQ= 46.0
+    Pairwise-Prom(LifeA2) : Cert=28/30 (Slot2Att=30) | HO_FallMaj= 95.8± 2.4% (Cov=  92%) | W2/W3Cands=46.0/ 75.0 | TotQ= 85.3
+    Pairwise-Prom(DiagA1) : Cert=28/30 (Slot2Att= 0) | HO_FallMaj= 95.8± 2.4% (Cov=  92%) | W2/W3Cands=46.0/ 75.0 | TotQ= 81.5
+    Direct-3Way-Grammar   : Cert=18/30 (Slot2Att= 0) | HO_FallMaj= 79.2± 4.5% (Cov=  59%) | W2/W3Cands= 0.0/554.0 | TotQ= 42.3
+  Setting Clean_ModD16          (W2_Prom=30/30, 3BodyFeatErr= 0.0%):
+    NoSplit-ClassMaj      : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/  0.0 | TotQ= 32.0
+    Pairwise-NoTransfer   : Cert= 1/30 (Slot2Att= 0) | HO_FallMaj= 49.4± 0.6% (Cov=   3%) | W2/W3Cands= 0.0/ 46.0 | TotQ= 53.1
+    Pairwise-Prom(LifeA2) : Cert=30/30 (Slot2Att=30) | HO_FallMaj=100.0± 0.0% (Cov= 100%) | W2/W3Cands=46.0/ 75.0 | TotQ= 97.1
+    Pairwise-Prom(DiagA1) : Cert=30/30 (Slot2Att= 0) | HO_FallMaj=100.0± 0.0% (Cov= 100%) | W2/W3Cands=46.0/ 75.0 | TotQ= 93.1
+    Direct-3Way-Grammar   : Cert=29/30 (Slot2Att= 0) | HO_FallMaj= 98.3± 1.7% (Cov=  97%) | W2/W3Cands= 0.0/554.0 | TotQ= 47.1
+  Setting Noisy3q0.09_TightD10  (W2_Prom=29/30, 3BodyFeatErr= 6.9%):
+    NoSplit-ClassMaj      : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/  0.0 | TotQ= 20.0
+    Pairwise-NoTransfer   : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/ 46.0 | TotQ= 45.7
+    Pairwise-Prom(LifeA2) : Cert=26/30 (Slot2Att=30) | HO_FallMaj= 84.8± 3.0% (Cov=  86%) | W2/W3Cands=46.0/ 74.0 | TotQ= 90.3
+    Pairwise-Prom(DiagA1) : Cert=27/30 (Slot2Att= 0) | HO_FallMaj= 86.2± 2.7% (Cov=  90%) | W2/W3Cands=46.0/ 74.0 | TotQ= 86.0
+    Direct-3Way-Grammar   : Cert=19/30 (Slot2Att= 0) | HO_FallMaj= 74.8± 3.7% (Cov=  63%) | W2/W3Cands= 0.0/554.0 | TotQ= 44.5
+  Setting Noisy3q0.09_ModD16    (W2_Prom=29/30, 3BodyFeatErr= 6.3%):
+    NoSplit-ClassMaj      : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/  0.0 | TotQ= 32.0
+    Pairwise-NoTransfer   : Cert= 0/30 (Slot2Att= 0) | HO_FallMaj= 50.0± 0.0% (Cov=   0%) | W2/W3Cands= 0.0/ 46.0 | TotQ= 51.4
+    Pairwise-Prom(LifeA2) : Cert=27/30 (Slot2Att=30) | HO_FallMaj= 90.6± 2.8% (Cov=  90%) | W2/W3Cands=46.0/ 74.0 | TotQ=100.3
+    Pairwise-Prom(DiagA1) : Cert=27/30 (Slot2Att= 0) | HO_FallMaj= 90.6± 2.8% (Cov=  90%) | W2/W3Cands=46.0/ 74.0 | TotQ= 96.4
+    Direct-3Way-Grammar   : Cert=26/30 (Slot2Att= 0) | HO_FallMaj= 85.6± 2.9% (Cov=  87%) | W2/W3Cands= 0.0/554.0 | TotQ= 51.4
+
+[4B] Twin Observers (175.223): Learned-W2 Inquiry & Alarm Trade-Off (common-clean 4u prefix, heuristic 2-dissent alarm, 40 seeds)
+  World: AlignedRareRift
+    B_inq= 4 | ObsB-Rand=11/40 ( 27.5%) | ObsA-PureCross=40/40 (100.0%) | ObsA-Balanced=39/40 ( 97.5%)
+    B_inq= 6 | ObsB-Rand=15/40 ( 37.5%) | ObsA-PureCross=40/40 (100.0%) | ObsA-Balanced=40/40 (100.0%)
+    B_inq=10 | ObsB-Rand=32/40 ( 80.0%) | ObsA-PureCross=40/40 (100.0%) | ObsA-Balanced=40/40 (100.0%)
+  World: DisjointBlockRareRift
+    B_inq= 4 | ObsB-Rand=12/40 ( 30.0%) | ObsA-PureCross= 0/40 (  0.0%) | ObsA-Balanced= 3/40 (  7.5%)
+    B_inq= 6 | ObsB-Rand=19/40 ( 47.5%) | ObsA-PureCross= 0/40 (  0.0%) | ObsA-Balanced=14/40 ( 35.0%)
+    B_inq=10 | ObsB-Rand=34/40 ( 85.0%) | ObsA-PureCross= 1/40 (  2.5%) | ObsA-Balanced=22/40 ( 55.0%)
+  World: NullNoRift_Control
+    B_inq= 4 | ObsB-Rand= 0/40 (  0.0%) | ObsA-PureCross= 0/40 (  0.0%) | ObsA-Balanced= 0/40 (  0.0%)
+    B_inq= 6 | ObsB-Rand= 0/40 (  0.0%) | ObsA-PureCross= 0/40 (  0.0%) | ObsA-Balanced= 0/40 (  0.0%)
+    B_inq=10 | ObsB-Rand= 0/40 (  0.0%) | ObsA-PureCross= 0/40 (  0.0%) | ObsA-Balanced= 1/40 (  2.5%)
+  Primary-quotient pre-inquiry parity (obs_a vs obs_b, shared r0 & prefix): 360/360 (100.0%, prefix_ties=0) | ObsA W2 learned & promoted: 360/360
+
+[4C] Single-Clock HMM Freshness Filter & 2-Epoch Non-Terminal Revival (30 seeds)
+  4C-1 Clock contract: Replay(ID dedup)=0-delta | PureSilence(dt=0)=0-delta | MatchedPreObs=exact
+       HMM freshness: P(0) dt=0:0.9989(req=False) -> dt=20:0.7713 -> dt=80:0.5436(req=True); at dt=80 +1 contrary obs -> P(1)=0.9198 | +1 confirm obs -> P(0)=0.9421
+  4C-2 Revival (Null->XOR, 30 seeds, base rels preserved, strict A2=90): Ep1_Prop=26/30, Ep1_FP=0/30 | Ep2_Slot2Att=30/30 | Ep2_WakeCert=30/30 (100.0% [88.6%, 100.0%]) | Ep2_HO_FallMaj=100.0± 0.0%
+       PermanentNull (2 epochs, 30 seeds): Ep1_Prop=23/30, Ep1_FP=1/30, Ep2_FP=0/30 | LifetimeAnyFP=1/30 (  3.3% [ 0.6%, 16.7%])
+
+==============================================================================
+Study 51 COMPLETE in 91.35s (seed_offset=510000, mode=HELD-OUT)
+==============================================================================
