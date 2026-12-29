@@ -15,6 +15,10 @@
 - **교차-벤더 현자의 돌 적대적 심사**: OpenAI `gpt-6.2-sol` (`reasoning.effort = medium`, 사전 설계 1회 + 사후 소스·로그 감사 3회) 및 Anthropic `claude-opus-5-6` (`thinking.type = adaptive`, `effort = medium`, 사후 교차-벤더 소스·로그 감사 1회). 모든 외부 API 키는 기록하지 않는다.
 - **범위 고지 (시금석 `HOL-002`)**: 회랑 제50차 편지 §6의 합의에 따라 시금석 `HOL-002`(Studies 40–47, 25건)의 일괄 소급 정오는 Study 50 이후 별도의 정오의 날로 분리한다. 본 연구는 이미 반증된 명제를 전제로 사용하지 않는다.
 
+> **두 번째 정오의 날 짧은 추보 (2026-12-29 · 회랑 Study 50 귀환 검토 반영 — 48–50 전면 재심 아님):**
+> 1. **정리 50.1(b)3 부호 조건 정정 (L80)**: 대칭 탈분극 채널($\eta\in[0,1]$)의 안정자 지지 확률 차이는 $p_{\text{in}}-M^{-1}=(r^{-1}-M^{-1})\delta$, $p_{\text{out}}-M^{-1}=-\delta/M$ ($\delta=1-\frac{M\eta}{M-1}$)이므로, "$s_{q_1}^{-1}(z_1)\in\mathcal{Y}_j$일 때 $M^{-1}$ 초과·밖일 때 미만"은 **$\eta < \frac{M-1}{M}$** 조건이 필요합니다($\eta=\frac{M-1}{M}$에서 균등, $\eta>\frac{M-1}{M}$에서 부호 반전; 예: $\mathrm{GF}(8), \eta=1$ 안쪽 `0` < `1/8` < 바깥쪽 `1/7`; 이질 채널 $M=3, \eta_1=0.1, \eta_2=0.9$에서는 2-표본 부호도 반전; 저잡음 본문 실험 결과에는 영향 없음).
+> 2. **구현의 생애·기권 한계 명시**: (a) `DecoupledLifecycleController`에서 법칙 드리프트로 `FALSIFIED_REVISED`에 진입하거나 `UNMONITORED_CALIB_FAILED`가 되면 기존 $G$·대표 폐기 후 `monitor_step`/`rediscover`가 영구 종단 상태(`not_active`/`abstained_calib_failed` `20/20`)로 남아 물리 법칙 재탄생 순환이 아직 닫히지 않습니다(경로 도달 불가 표류 `4B-3a` 재설치와 구별). (b) $A_4$ 1-미관측-궤도 라틴 반례에서 수학적 렌즈는 비대각 1셀로 강제 대각 4셀(`16/16`)까지 결정하나, 현재 구현은 미관측 궤도를 기권(`12/16`)합니다. (c) 4A-2의 서로소 지지 필터는 겹친 지지 `(0,3,4)`를 `0/20` 배제하며, Module 2의 2-홉 색 술어는 색 이름 치환에 의존합니다(`1,464` 중 `338` 소실). [정오 색인](../../ERRATA.md)
+
 ---
 
 ## 요약 (Executive Summary)
@@ -78,6 +82,8 @@ $$p(\mathcal{D} \mid \mathcal{L}) = \prod_{j=1}^r \frac{1}{|\mathcal{Y}_j|} \sum
    - $u_1 \ne u_2$ (수송 불일치)이면 $p_{\text{dis}} = \frac{1}{M}\big(2(1-\eta)\frac{\eta}{M-1} + (M-2)(\frac{\eta}{M-1})^2\big)$.
    차이 $p_{\text{agree}} - p_{\text{dis}} = \frac{1}{M}\big(1-\eta - \frac{\eta}{M-1}\big)^2 \ge 0$이며, 등호는 정확히 비정보 채널 $\eta = \frac{M-1}{M}$에서만 성립한다. 따라서 정보적 채널($\eta \ne \frac{M-1}{M}$, 특히 $\eta < 1-1/M$)에서 $p_{\text{agree}} > M^{-2} > p_{\text{dis}}$가 성립해, **일치하는 2-표본 대비는 공유를 지지하고 불일치하는 2-표본 대비는 분할을 지지**한다.
 3. *(안정자 지지 및 균등 귀무 경계)* 단일 관측 $(q_1, z_1)$이라도 $|\mathcal{Y}_j| < M$이면 $s_{q_1}^{-1}(z_1) \in \mathcal{Y}_j$일 때 주변우도가 $M^{-1}$을 초과하고 밖일 때 미만이 되어 안정자 지지 정보를 분리 측정한다. 한편 i.i.d. 균등 귀무 $H_0$($p_0(\mathcal{D})=M^{-n}$) 아래 베이즈 인자 $\mathrm{BF} = p(\mathcal{D}\mid\mathcal{L})/M^{-n}$은 정확히 $\mathbb{E}_{H_0}[\mathrm{BF}] = 1$을 만족하며, $p(\cdot\mid\mathcal{L}) \ne p_0$인 한 깁스 부등식에 의해 $\mathbb{E}_{H_0}[\log \mathrm{BF}] < 0$이다. 즉, **등변성 모형 비교만으로는 귀무 신호를 인증하지 않으며** 귀무 인증에는 별도의 순차 검정(정리 50.3)이 필요하다.
+
+> **[두 번째 정오의 날 짧은 추보 · 정리 50.1(b)3 부호 조건 (2026-12-29)]** $\delta := 1 - \frac{M\eta}{M-1}$에 대해 $p_{\text{in}}-M^{-1}=(r^{-1}-M^{-1})\delta$, $p_{\text{out}}-M^{-1}=-\delta/M$이므로 위 3항의 "$M^{-1}$ 초과/미만" 방향은 **$\eta < \frac{M-1}{M}$** 조건이 필요하다($\eta=\frac{M-1}{M}$에서 균등, $\eta>\frac{M-1}{M}$에서 반전; 이질 채널 $M=3,\eta_1=0.1,\eta_2=0.9$에서는 2-표본 부호도 반전). [정오 색인](../../ERRATA.md)
 
 ---
 

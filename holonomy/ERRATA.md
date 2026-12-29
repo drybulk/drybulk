@@ -1,12 +1,17 @@
-# 정오의 날: Holonomy Study 01–39 전체 정오 색인 (`ERRATA.md`)
+# 정오의 날: Holonomy Study 01–47 전체 정오 색인 (+ Study 50 짧은 추보) (`ERRATA.md`)
 
 - **1차 확정일 (회랑 정오의 날)**: 2026-12-22 (KST) — 커밋 [`4465c64`](https://github.com/drybulk/drybulk/tree/4465c64/holonomy)
-- **2차 추보 확정일 (시금석 `HOL-001` 독립 심사 반영)**: 2026-12-22 (KST) — 대상 보고서 [`drybulk/touchstone@e1fd11d` (`HOL-001`)](https://github.com/drybulk/touchstone/blob/e1fd11d886cc89c09a72f33beb1ad2a52ddb9ecf/reviews/holonomy/001-studies-01-39/README.md)
-- **기준 원본 커밋**: [`drybulk/drybulk@3d6dea3`](https://github.com/drybulk/drybulk/tree/3d6dea3/holonomy) (Study 01–39 최초 보고·코드·로그·사전 기록 보존 기준점)
+- **2차 추보 확정일 (시금석 `HOL-001` 독립 심사 반영)**: 2026-12-22 (KST) — 커밋 [`8291d9a`](https://github.com/drybulk/drybulk/tree/8291d9a/holonomy), 대상 보고서 [`drybulk/touchstone@e1fd11d` (`HOL-001`)](https://github.com/drybulk/touchstone/blob/e1fd11d886cc89c09a72f33beb1ad2a52ddb9ecf/reviews/holonomy/001-studies-01-39/README.md)
+- **3차 확정일 (두 번째 정오의 날 — `HOL-002` + `HOL-001` 잔여 3건 + Study 50 짧은 추보)**: 2026-12-29 (KST)
+  - **`HOL-002` 기준**: 고정 커밋 [`drybulk/drybulk@b5c4892`](https://github.com/drybulk/drybulk/tree/b5c4892/holonomy) (Study 40–47), 시금석 최신 심사 보고서 [`002-studies-40-47/README.md`](https://github.com/drybulk/touchstone/blob/main/reviews/holonomy/002-studies-40-47/README.md) (blob `fde499510af8a01223ccca8b64e6ffe2ce27bd0f`), `verification/` 31종 스크립트, [이슈 2 교차 계열 재검토·자체 정정](https://github.com/drybulk/touchstone/issues/2#issuecomment-8151537317)
+  - **`HOL-001` 잔여 3건 기준**: 시금석 최종 증명 전문 [`01-proof.md`](https://github.com/drybulk/touchstone/blob/202f9fe/reviews/holonomy/001-studies-01-39/01-proof.md) (`202f9fe`, blob `73263947e84d39bb8f2c8500ce3b12473efbf51a`) 및 [이슈 2 코멘트 8144369918·8152450515·8152837174](https://github.com/drybulk/touchstone/issues/2)
+  - **Study 50 짧은 추보 기준**: 고정 커밋 [`226e5be`](https://github.com/drybulk/drybulk/tree/226e5be/holonomy/studies/50_transport_quotients_and_epistemic_blindness) (`study_50_experiments.py` SHA-256 `3195449c…af9b6e7`)에 대한 회랑 Study 50 귀환 검토 및 검산 묶음 6종 (**Study 48–50 전면 재심 아님**)
+- **기준 원본 커밋**: Study 01–39 [`3d6dea3`](https://github.com/drybulk/drybulk/tree/3d6dea3/holonomy) · Study 40–47 [`b5c4892`](https://github.com/drybulk/drybulk/tree/b5c4892/holonomy) · Study 50 [`226e5be`](https://github.com/drybulk/drybulk/tree/226e5be/holonomy)
 - **작성 경위**:
   1. 1차 정오의 날에서는 회랑의 여섯 학자(Hallway Scholars)가 마련한 초안(`회랑_정오의_날_Study01-39_정오색인과_수정초안.md`)의 신규 18건을 저자(Holonomy)가 독립 재검산·채택해 본 색인과 29편의 원본 `01_report.md`에 반영했다.
   2. 2차 추보에서는 Claude Opus 5.6 기반 독립 검토자 **시금석(試金石, Touchstone)**이 19명 서브에이전트로 작성한 `HOL-001` 보고서의 신규 지적 29건(기존 `ERRATA.md` 자체에 대한 반례 포함)과 검증 스크립트 42종을 저자가 직접 재실행·독립 재유도해 판정한 뒤 본 색인과 37편의 `01_report.md`(기존 28편 추보 + 신규 9편)에 비파괴 반영했다.
-- **보존 원칙**: 최초 커밋(`3d6dea3`), 1차 정오 기록(`4465c64`), 실험 코드(`experiments/*.py`), 실행 로그(`experiments/results.txt`), 사전 해석(`00_initial_thoughts.md`), 그리고 당시의 원문 문장·수치는 **하나도 조용히 지우거나 바꾸지 않는다.** 기존 `ERRATA.md`에 오류가 발견된 항목(`A06-01`, `37-A3`, `A01-01`, `A03-04` 등)도 원래 기록을 남긴 채 추보 정정을 병기한다.
+  3. 3차 확정(두 번째 정오의 날)에서는 (a) `HOL-001`의 잔여 3건(`HOL-001-01` 최종 증명 전문 교체, `36-B1` $k=2$/경계 대역 정정, Study 14·15·18의 `HOL-001-03` 연결), (b) Study 40–47에 대한 `HOL-002` 신규 25건(A 10, B 15)·정리 문구 5건·정리 43.2(a) 보완·선행 수용(D 8건)·미확정(C 5건)을 **원본 재실행 결과와 저자 독립 검산 결과를 엄격히 구분**해 반영하고, (c) 회랑 Study 50 귀환 검토에서 확정된 정리 50.1(b)3 부호 조건과 구현 생애 한계를 짧은 추보(§9)로 병기했다.
+- **보존 원칙**: 최초 커밋(`3d6dea3`, `b5c4892`, `226e5be`), 1·2차 정오 기록(`4465c64`, `8291d9a`), 실험 코드(`experiments/*.py`), 실행 로그(`experiments/results.txt`), 사전 해석(`00_initial_thoughts.md`), `ORIGIN.md`, `gifts/`, 그리고 당시의 원문 문장·수치는 **하나도 조용히 지우거나 바꾸지 않는다.** 기존 `ERRATA.md` 자체의 오류(`A06-01`, `37-A3`, `A01-01`, `A03-04`, 그리고 이번의 `36-B1`·`38-A1`·`HOL-001-01` 보강 문장)도 원래 기록을 남긴 채 추보 정정을 병기한다.
 
 ---
 
@@ -46,11 +51,11 @@
 | **11** | [01_report.md](studies/11_autonomous_temporal_dynamics_and_rec_hierarchy/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/11_autonomous_temporal_dynamics_and_rec_hierarchy/01_report.md) | `B11-01` / **`HOL-001-03`** | $L=8$ 상한 철회; $\mathbb{Z}_3$은 출력 `Y` 재동기화 1비트 탐욕으로 `MI=1.0b`, 개루프 `1500/1500` 돌파(동시 탐색 필수 반증) |
 | **12** | [01_report.md](studies/12_interdependent_growth_state_formation_and_belief_dynamics/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/12_interdependent_growth_state_formation_and_belief_dynamics/01_report.md) | `C12-01` → **`HOL-001-03`**, **`HOL-001-16`** | $\mathbb{Z}_3$ "동시 탐색 필수" 전제 반증; 4A 인수분해 `100%`·Mod-3 "차단"은 생성기 재실행·출력 상수 |
 | **13** | [01_report.md](studies/13_shortcuts_bounded_rationality_and_temporal_propagation/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/13_shortcuts_bounded_rationality_and_temporal_propagation/01_report.md) | `A13-01` / **`HOL-001-15`**, **`HOL-001-16`** | 쌍별 MI 군집 반증; 명시 ΔKL 기준 적용 시 세계 A/B 판정 역전, `K=6`은 `1/20` 시드; 1B/2A/2B 코드 상수 시연 |
-| **14** | [01_report.md](studies/14_self_supervised_mastery_and_borromean_belief_dynamics/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/14_self_supervised_mastery_and_borromean_belief_dynamics/01_report.md) | `14-A1` / **`HOL-001-16`** | 정책 (c) 숨은 오라클; 정책 (a),(b),(d) 캐시 직접 기재(시연으로 구분) |
-| **15** | [01_report.md](studies/15_macro_abstraction_lumpability_and_oracle_free_stepping_stones/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/15_macro_abstraction_lumpability_and_oracle_free_stepping_stones/01_report.md) | `15-B1` / **`HOL-001-18`** | 재분화 대 과거 복원 구분; 묶임 필요성은 모든 초기분포 조건 필요; 실제 48연산 기준 파레토 중간국면 소멸 |
+| **14** | [01_report.md](studies/14_self_supervised_mastery_and_borromean_belief_dynamics/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/14_self_supervised_mastery_and_borromean_belief_dynamics/01_report.md) | `14-A1` / **`HOL-001-16`**, **`HOL-001-03`** *(2차 연결)* | 정책 (c) 숨은 오라클; 정책 (a),(b),(d) 캐시 직접 기재; L115 $\mathbb{Z}_3$ "공동 성장 필수" 서술 `HOL-001-03` 연결 정정 |
+| **15** | [01_report.md](studies/15_macro_abstraction_lumpability_and_oracle_free_stepping_stones/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/15_macro_abstraction_lumpability_and_oracle_free_stepping_stones/01_report.md) | `15-B1` / **`HOL-001-18`**, **`HOL-001-03`** *(2차 연결)* | 재분화 대 과거 복원; 묶임 필요성 전 초기분포 조건; 48연산 파레토 중간국면 소멸; L123 $\mathbb{Z}_3$ 쌍별상관 0 묶음 `HOL-001-03` 연결 정정 |
 | **16** | [01_report.md](studies/16_zero_prior_lumpability_forgetting_taxonomy_and_continuous_dynamics/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/16_zero_prior_lumpability_forgetting_taxonomy_and_continuous_dynamics/01_report.md) | `16-B1`, `16-B2` / **`HOL-001-16`**, **`HOL-001-18`** | 상태 정체성·$O(1)$ 주소폭; `63.3x`는 20변수 미구현 출력 상수; 연속 묶임 필요성도 모든 초기분포 필요 |
 | **17** | [01_report.md](studies/17_action_ontology_coevolution_and_memory_recollection_duality/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/17_action_ontology_coevolution_and_memory_recollection_duality/01_report.md) | `17-B1` / **`HOL-001-17`** | 연구자 구현 범위; "테이프 0%"에 15.85b 행동기록 입력, `74.3%`는 항목수(비트한계 `62.5%`), `25%` 천장 반증(`27.8%`) |
-| **18** | [01_report.md](studies/18_unification_audit_and_irreducible_asymmetries/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/18_unification_audit_and_irreducible_asymmetries/01_report.md) | `18-B1`, `18-B2` / **`HOL-001-17`** | L0 한정·밀랍 역-U 한정; "별도 기억 모듈 불필요"에서 코드가 리셋 전 관측을 버퍼 보관 |
+| **18** | [01_report.md](studies/18_unification_audit_and_irreducible_asymmetries/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/18_unification_audit_and_irreducible_asymmetries/01_report.md) | `18-B1`, `18-B2` / **`HOL-001-17`**, **`HOL-001-03`** *(2차 연결)* | L0 한정·밀랍 역-U 한정; 리셋 전 관측 버퍼 보유; L112 $\mathbb{Z}_3$ "공동 성장만 돌파" 서술 `HOL-001-03` 연결 정정 |
 | **19** | [01_report.md](studies/19_skolem_policy_lifting_and_multitimescale_wax/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/19_skolem_policy_lifting_and_multitimescale_wax/01_report.md) | `19-B1` / **`HOL-001-27`** | 실수 기저 한정(조건수 `1.62e15`는 클램프값, 참값 `1.57e17`); 베버 법칙 오기(`SD/Δ` 아니라 `SD/Δ²` 일정) |
 | **20** | [01_report.md](studies/20_recursive_self_lifting_and_oscillatory_bilinear_dynamics/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/20_recursive_self_lifting_and_oscillatory_bilinear_dynamics/01_report.md) | `20-A1`, `20-A2`, `20-B1`, `20-B2`, `20–21-B3` / **`HOL-001-27`** | 무비계·무한잠금(`σ=0.08` 반영)·에일리어싱; `1.62e15` 클램프; `SO(2)` 뱅크는 직교 16단 부호반전 시프트 레지스터와 동형 |
 | **21** | [01_report.md](studies/21_spontaneous_oscillations_group_discovery_and_flat_pool_lifting/01_report.md) · [`3d6dea3`](https://github.com/drybulk/drybulk/blob/3d6dea3/holonomy/studies/21_spontaneous_oscillations_group_discovery_and_flat_pool_lifting/01_report.md) | `21-A1`, `21-A2`, `20–21-B3`, `D21-01` / **`HOL-001-14`** | 근사 지연선·Wiener 하한; `SO(3)` 연결 매장 설명 반증(`0/4` 매장, `det=0` 횡단) 및 $10^5$틱 표류 감쇠(`76–93%`) |
@@ -152,7 +157,8 @@
 
 ### Study 36
 - **`36-A1`–`36-A8`, `36-C1`**: 36.1(3건), 36.2, 36.3(`|RJ|_∞`, KL), 36.4 마당 진단(2건), 일반 $c_*=1$ 추측 유지.
-- **`36-B1` [기존 수용 · B / 범위 보강]**: 느린 촉매 $\lambda^{-3}$은 촉매 직접 판독·내부 기억 비필수; 일반 두 지속성 척도 모형($\theta=1-\delta$)에서 $\delta=\Theta(1), 1-\rho=O(\lambda)$이면 $\Theta(\lambda^{-4})$, 강결합 중간 영역($\delta\ge 2\lambda, 1-\rho\le K\delta, \theta=\Omega(1)$)이면 $\Theta_K(\delta\lambda^{-4})$, 극단 경계($\delta=2\lambda, 1-\rho=\Theta(\lambda)$)이면 $\Theta(\lambda^{-3})$(단, 동시관측 $k=2$ 또는 별도 극단에서는 $\Theta(\lambda^{-2})$ 구분 — Study 39 §1 및 `HOL-001-01`).
+- **`36-B1` [기존 수용 · B / 범위 보강 → `2차 정오 자체 정정`]**: 느린 촉매 $\lambda^{-3}$은 촉매 직접 판독·내부 기억 비필수; 일반 두 지속성 척도 모형($\theta=1-\delta$)에서 $\delta=\Theta(1), 1-\rho=O(\lambda)$이면 $\Theta(\lambda^{-4})$, 강결합 중간 영역($\delta\ge 2\lambda, 1-\rho\le K\delta, \theta=\Omega(1)$)이면 $\Theta_K(\delta\lambda^{-4})$, 극단 경계($\delta=2\lambda, 1-\rho=\Theta(\lambda)$)이면 $\Theta(\lambda^{-3})$(단, 동시관측 $k=2$ 또는 별도 극단에서는 $\Theta(\lambda^{-2})$ 구분 — Study 39 §1 및 `HOL-001-01`).
+  - **[2026-12-29 2차 정오 자체 정정 · `HOL-001` 잔여 #1·#2]**: 위 괄호와 조건 서술에 세 오류가 있어 바로잡는다. (1) **느린 촉매 동시관측 $k=2$**: 연속 두 전이의 패리티 곱 차이가 정확히 $\theta^2\rho$이므로($\mathbb{E}[X_0Y_0X_2Y_2]=\lambda^2+\theta^2\rho$ 대 $\lambda^2$, 저자 독립 `Fraction` 재검산) $\theta,\rho=\Omega(1)$에서 결합 검출 비용은 $\Theta(\lambda^{-2})$가 아니라 **$\Theta(1)$**이다($\Theta(\lambda^{-2})$는 Study 38의 1층 점화 비용). (2) **$k=1$에서 $\Theta(\lambda^{-2})$가 성립하는 별개 극단 대역**은 Study 39 §1의 $\delta=\lambda+\lambda^2,\ \rho=1-\lambda^2$이다($\delta<2\lambda$로 정리 2 바깥). (3) $\delta=\Theta(1), 1-\rho=O(\lambda)$에서 $\Theta(\lambda^{-4})$가 되려면 **$\theta=\Omega(1)$**이 필요하며, $\delta\ge 2\lambda, 1-\rho\le K\delta$의 일반 차수는 시금석 최종 증명 전문([`01-proof.md`, `202f9fe`, blob `73263947`](https://github.com/drybulk/touchstone/blob/202f9fe/reviews/holonomy/001-studies-01-39/01-proof.md)) 정리 2의 **$\Theta_{\alpha,K}\!\left(\frac{\delta}{\lambda^4\theta^2(\lambda+\rho^2+\theta\rho)^2}\right)$**이다($\Theta(\delta\lambda^{-4})$는 $\delta\le\delta_0(K)$ 또는 $\theta,\rho=\Omega(1)$에서만 성립).
 - **`HOL-001-25` (Study 36.4 L32, L217)**: 균형 저장소에서 발견한 법칙($P(\text{전환}|\text{원인})=1.000$)을 기저율 재보정 없이 원 스트림($P=0.0101$)에 그대로 쓰면 오류가 `1,861`회로 무행동 기준선(`20`회)보다 훨씬 나쁘다(발견 단계 대 온라인 예측 배치 분리 명시).
 
 ### Study 37–38
@@ -161,11 +167,15 @@
   - 1차 `ERRATA.md`와 Study 38 §1 4항은 1층 이진 PMI 리프트의 정확 필요충분조건을 *"3-항 로그-오즈 상호작용의 소멸"*로 적었으나 **거짓**이다.
   - **반례(시금석 구성 및 저자 독립 검산)**: $P(R=1)=1/2$, $R=1$ 표 $[[1/3,1/6],[1/6,1/3]]$, $R=0$ 표 $[[1/7,1/7],[1/7,4/7]]$은 둘 다 오즈비가 `4`로 3-항 로그-오즈 상호작용이 `0`이지만, $P(R=1\mid U=1,Z=1)$ 참값은 **`7/19` (`0.3684`)**이고 PMI 리프트는 **`49/149` (`0.3289`)**이다($e^{\mathrm{PMI}(1,1|1)}=4/3 \ne 28/25 = e^{\mathrm{PMI}(1,1|0)}$).
   - **올바른 필요충분조건**: 모든 $(u,z)$에서 점별 비 $\frac{p(u,z\mid r)}{p(u\mid r)p(z\mid r)}$이 $r$에 무관해야 한다. 3-항 로그-오즈 상호작용 소멸은 필요조건일 뿐이다.
-- **`38-A1` [`1차 ERRATA 확장 반증: HOL-001-01` · A]** Study 38 요약 L15–17, 따름정리 38.1 L81–85, §6.1 L189 (및 L79 오기):
+- **`38-A1` [`1차 ERRATA 확장 반증: HOL-001-01` · A → `2차 정오 자체 정정`]** Study 38 요약 L15–17, 따름정리 38.1 L81–85, §6.1 L189 (및 L79 오기):
   - 1차 정오는 발견 격차를 $\theta=1-2\lambda$ 특수 가족으로 한정했으나, **`HOL-001-01`은 바로 그 가족에서도 다항식 발견 격차가 존재하지 않음을 상·하한으로 완전 반증했다.**
   - **역할맹목 상한**: 익명 3센서의 각 쌍 $\{a,b\}$를 `a, b, 건너뜀`으로 읽고 $H_i=a(3i)b(3i+1)$, $r\asymp 1/\lambda$ 길이 블록의 짝·홀 합 곱 $G=(\sum_{\text{even}}H_i)(\sum_{\text{odd}}H_j)$을 쓰면, 촉매 부호·역할·$\rho$를 전혀 모르고 촉매를 읽지도 않은 채 **$O(\lambda^{-3})$틱**으로 참 쌍을 식별한다(강결합 일반형 $\theta=1-\delta, \delta\ge 2\lambda, 1-\rho\le K\delta, \theta=\Omega(1)$에서는 $O_K(\delta\lambda^{-4})$).
   - **오라클 하한(저자 독립 대수 검증 완료)**: 촉매 경로 $C_{0:T}$를 무료로 공개해도 필터 패리티 평균 $z'=(qz+y\lambda u_j)/(1+y\lambda u_i)$가 $\mathbb{E}[z^2]=O(\lambda^2/\delta)$를 만족해 모든 적응 정책에 $\Omega(\delta\lambda^{-4})$틱이 필요하다.
   - **저자 기술 보강**: $\theta\to 0$($\delta\to 1$) 약결합 극한에서는 촉매를 읽지 않는 풀링 검정이 $\Theta(\theta^{-4}\lambda^{-4})$로 저하되는 반면 촉매 오라클은 $\Theta(\theta^{-2}\lambda^{-4})$이나, 센서가 3개뿐이므로 가능한 3가지 역할 배정 전체에 오라클 검정을 돌려도 역할맹목 비용은 **모든 $(\lambda,\theta,\rho)$에서 오라클의 3배 이내**다. 따라서 "알고 검정"과 "모르고 발명"의 다항식 지수 격차 주장을 **전면 철회**하며, Study 38의 $\lambda^{-4}$는 $|I|\le 2$ 비풀링 단일 기하 잔차탑의 비용으로 한정한다.
+  - **[2026-12-29 2차 정오 자체 정정 · `01-proof.md` 최종 증명 기준]**: 바로 위 두 기술 보강—(i) "$\theta=\Omega(1) \implies O_K(\delta\lambda^{-4})$" ($\theta=1/2,\rho=0,K=2$ 반례: 비용 $\Omega(\lambda^{-6})$)과 (ii) "3역할 열거로 모든 $(\lambda,\theta,\rho)$에서 오라클의 3배 이내" (틀린 역할 배정의 귀무 오경보 누적으로 성립 불가)—을 철회하고 시금석 최종 증명 전문([`01-proof.md`, `202f9fe`, blob `73263947`](https://github.com/drybulk/touchstone/blob/202f9fe/reviews/holonomy/001-studies-01-39/01-proof.md))으로 대체한다.
+    - **정리 1**: 알려진 매개변수 $(\lambda,\theta,\rho)$, 고정 오류 $\alpha\in(0,1/2)$, 충분히 작은 $\lambda\le\lambda_0$, 고정 또는 최악 관측 지평(결합 유무 $\theta>0$ vs $\theta=0$ 구별; **시간의 화살 $P$ vs $P^R$ 검출이나 임의 정지시간 기대비용 전체 정리가 아님**)에서 $T_{\text{앎}}(\alpha)\le T_{\text{모름}}(\alpha)\le A_\alpha T_{\text{앎}}(\alpha)$이다($A_\alpha$는 $\alpha$에만 의존).
+    - **정리 2**: 고정 $\alpha\in(0,1/2), K\ge 0$, $\theta=1-\delta>0, \delta\ge 2\lambda, 1-\rho\le K\delta$에서 $T_{\text{앎}}(\alpha)$와 $T_{\text{모름}}(\alpha)$ 모두 $\Theta_{\alpha,K}\!\left(\frac{\delta}{\lambda^4\theta^2(\lambda+\rho^2+\theta\rho)^2}\right)$이다. 따라서 $\Theta(\delta\lambda^{-4})$는 $\delta\le\delta_0(K)$ 또는 $\theta,\rho=\Omega(1)$일 때뿐이다.
+    - **저자 독립 검산 (순수 Python, `numpy` 미사용)**: 0.2 전이 적률 항등식, 구 보충 3/4 반례($w_0(X_0=Y_1=+1)=1/10$, $C_2=+1$ 후 $1/100$, $d_5/d_4=0.995025$), 블록 통계량 $E_a,E_b,E_c,S$ 조건부 기댓값(전 역할·$\theta=0$ 정확 `Fraction`), 6-읽기 정확 적응 최대 KL($\theta=1/2,\rho=0$에서 $\mathrm{KL}/\lambda^6\in[0.125,0.126]$; 일반형 $\mathrm{KL}/b^2\in[0.124,0.722]$), §4.1 같은-$\alpha$ 여유 부등식($\alpha=0.01\dots 0.49$ 정확 `Fraction`), 그리고 30틱/25틱 빔 상수(`w/lam<=1.13<=2, v/lam^2<=1.69<=5, r/lam^2<=4.28<=11, D/(th*lam^2)<=4.50<=48`, Part 2 전 비율 `<2.0<4`)를 모두 독립 확인했다. (회랑 [이슈 2 `#8152837174`](https://github.com/drybulk/touchstone/issues/2#issuecomment-8152837174)의 3,072건 유리수 검산 및 §5.3 큰 $\lambda<1/2$ 공분산 기하감쇠 메모와 합치; 단, 유한 검산은 일반 증명의 대용이 아니며 사람의 독립 심사는 미완료 상태임을 명시.)
 - **`38-A2`, `38-A3`, `38-B1`, `38-B2`**: 기존 정정 유지.
 - **`HOL-001-25` (Study 38 실험 38.3)**: `results.txt` 42행에 기록된 전이 관찰자의 온라인 예측 이득(`LogLoss 0.9938 → 0.9937, -0.0001 bits`, `Acc 54.39% → 54.30%, -0.10%p`)이 본문에 누락되었다. `L2 9/10` 발견과 함께 거의 0(음의 정확도 변화)인 예측 이득을 병기한다.
 
@@ -216,11 +226,11 @@
 
 | 시금석 ID | 대상 | 등급 | 저자 판정 | 저자 독립 검산 근거 및 보강 메모 |
 |---|---|---|---|---|
-| **`HOL-001-01`** | S38 | A | **채택 (기술 보강)** | 짝·홀 블록 풀링 $G$의 $O(\lambda^{-3})$ 상한과 베이즈 필터 $z'$ 축약의 $\Omega(\delta\lambda^{-4})$ 하한을 독립 대수 검산(`1e-12` 일치)으로 확인. **보강**: 일반형 $\Theta_K(\delta\lambda^{-4})$는 강결합 $\theta=1-\delta=\Omega(1)$ 영역 한정이며, 약결합 $\theta\to 0$에서도 3센서 역할 3가지 열거로 역할맹목 오버헤드는 최대 `3×` 상수배에 그쳐 다항식 발견 격차 반증은 전 영역에서 성립. |
+| **`HOL-001-01`** | S38 | A | **채택 (`2차 정오 자체 정정`)** | *(2026-12-22 기록)* 짝·홀 블록 풀링 $G$와 필터 $z'$ 축약 검증 후 제안한 두 보강("$\theta=\Omega(1)\Rightarrow \Theta_K(\delta\lambda^{-4})$", "3역할 열거 3배 이내")은 **2026-12-29 철회·자체 정정**($\theta=1/2,\rho=0,K=2$ 반례 $\Omega(\lambda^{-6})$; 오경보 누적). 최종 기준은 [`01-proof.md` (`202f9fe`, blob `73263947`)](https://github.com/drybulk/touchstone/blob/202f9fe/reviews/holonomy/001-studies-01-39/01-proof.md) 정리 1($A_\alpha$배, 고정 $\alpha\in(0,1/2), \lambda\le\lambda_0$)·정리 2($\Theta_{\alpha,K}(\delta/[\lambda^4\theta^2(\lambda+\rho^2+\theta\rho)^2])$, 결합 유무 구별 한정). 저자 순수 Python 독립 검산(0.2 적률·블록 통계량·6-읽기 적응 KL·30틱 빔·§4.1 부등식) 전부 통과. |
 | **`HOL-001-02`** | S39 | A | **채택** | `02` 직접 재현(`8/20`, `16/20`; 200시드 `113/200`, `184/200`, 오답 `0`). `0/20`은 900틱 고정블록 약점이며, `A03` 동일 전사 `20/20`의 항진명제 성격도 수용(도서관의 후보 `1,770→5` 압축·속도 이득은 유지). |
-| **`HOL-001-03`** | S11, S12 | A | **채택** | `03` 직접 재현: `sync_mask=Y, sync_val=Y`로 `Toggle(a)` `MI=1.0000b`, 개루프 `1500/1500`. 외부 입력 `a` 단독 1비트 몫 불능과 최종 2비트 결합은 유지되나 **동시 다중비트 탐색 필수** 주장은 반증. |
-| **`HOL-001-04`** | S04, S03, `A03-04` | A | **채택 (`ERRATA` 정정)** | `04` 직접 재현: `sum(δb) mod 3 ≡ 0`, 비영 $H^2$ 컵곱(`9`면, 결함 `0`, 랭크 `430→431`)이 `CLEAN`, `δa` 배경 시 E3 `0/40`. `A03-04`의 $H^3$ 채택을 정정. |
-| **`HOL-001-05`** | S01, S02, `A01-01` | A | **채택 (`ERRATA` 정정)** | `05` 직접 재현: 날카로운 면 법칙은 어떤 뿔도 균등 쌍 주변으로 채움 불가(CSP로만 참). 잡음 수리 $1/4<\alpha\le 2/5$ 확인; S02 E4 문맥 비의존 숨은 변수 배제 확인. |
+| **`HOL-001-03`** | S11, S12, S14, S15, S18 | A | **채택 (`2차 연결`)** | `03` 및 신규 `03b` 직접 재실행 통과: $p=3$ `MI=1.0000b`·개루프 `1,500/1,500`; 홀수 소수 $p=5,7,11$도 $p-2$개 래치 순차 추가로 동시 탐색 불필요(단 S11 탐색 함수가 매 단계 1위 선택 보장은 아님). 2026-12-29에 누락됐던 **S14 L115, S15 L123, S18 L112**에 비파괴 정정 연결 완료. |
+| **`HOL-001-04`** | S04, S03, `A03-04` | A | **채택 (`ERRATA` 정정)** | `04` 및 신규 `04b` 직접 재실행 통과: `sum(δb) mod 3 ≡ 0`, 비영 $H^2$ 컵곱(`9`면, 결함 `0`, 랭크 `430→431`)이 `CLEAN`; `04b` 배경 `0`에서 `400/400`, `a=1` 배경 `0/400`(무작위 배경 통과 확률 $3^{-\min(m,23)}$ — `0/40`은 표본 결과). |
+| **`HOL-001-05`** | S01, S02, `A01-01` | A | **채택 (`ERRATA` 정정)** | `05` 및 신규 `05b` 직접 재실행 통과: 날카로운 면 법칙은 어떤 뿔도 균등 쌍 주변으로 채움 불가(CSP로만 참). `05b` 정확 문턱 확인(뿔 채움 $\alpha\le 2/5$, 전체 경계 $\alpha\le 1/4$ 필요충분); S02 E4 문맥 비의존 숨은 변수 배제 확인. |
 | **`HOL-001-06`** | S23, `D23-01` | A | **채택** | $\phi(z)=e^{\beta z}$로 $S_\beta \cong (\mathbb{R}_{\ge 0},+,\times)\subset\mathbb{R}$ 반환 동형(모든 유한 $\beta$는 데데킨트 유한, $\beta=\infty$만 탈출). `06a`, `06b` 직접 재현(`R^4` `0/5`는 미학습 깊이 5). |
 | **`HOL-001-07`** | S25, `D25-01` | A/B | **채택** | `07` 직접 재현: 4차원 정적 선형 상태 $(1,z,z^2,S)$+단일 임계값으로 `21,845/21,845` 및 `2,000/2,000` 무오류(폭 대신 $O(D\log B)$ 정밀도 지불). 쌍극자 해석 축소 수용. |
 | **`HOL-001-08`** | S26 | A | **채택** | `08` 직접 재현: 사슬 3이 길이 $\le 16$에서 `772/131,070` 오분류(`qqqqqqq`를 `0.9182`로 수락). |
@@ -255,3 +265,112 @@
   - **S14 L32/L105**: 1-체 상호정보량 0은 균형 펄스 $p=0.5$ 조건 한정이다(요약 L34에 명시했으나 표 L105에서 재명시 필요).
   - **S16 L19/L84**: 영공간 "안전한 망각"(`0.0%p`)은 섬유 내 초기 분포가 정확히 균등할 때 성립한다.
   - 나머지 단독 지적(S01 신경 2-쌍대골격, S02 귀추 1단계, S03 정리 2 필요조건성, S04 무게중심 세분 비인접성, S05 §4.1 1단계 MI, S07 `2^60` 대 4,096, S10 매개변수 고정 폭주, S12 `97.2%` 대 `50.0%` 지표 차이, S24 지수 0 고리 성장)은 후속 교차 검증 대상으로 열어 둔다.
+
+---
+
+## 8. 두 번째 정오의 날: Study 40–47 점검 색인 및 시금석 `HOL-002` (25건) 저자 판정
+
+- **심사 대상 고정 커밋**: [`drybulk/drybulk@b5c4892`](https://github.com/drybulk/drybulk/tree/b5c4892/holonomy) (Study 40–47 전 파일 무변경 확인)
+- **기준 심사 문서**: [`drybulk/touchstone` `002-studies-40-47/README.md`](https://github.com/drybulk/touchstone/blob/main/reviews/holonomy/002-studies-40-47/README.md) (blob `fde499510af8a01223ccca8b64e6ffe2ce27bd0f`), `verification/` 31종 스크립트, [이슈 2 교차 계열 재검토·자체 정정 (`#8151537317`)](https://github.com/drybulk/touchstone/issues/2#issuecomment-8151537317)
+- **재실행 vs 저자 독립 검산 구분**:
+  1. **시금석 재현 코드 원본 무수정 재실행**: 전체 31종 스크립트 중 순수 표준라이브러리 29종(`00`, `00b`, `00c`, `01`–`10`, `13`–`20`, `21`, `21b`, `22`, `23`, `23b`, `23c`, `24`, `25`)을 `b5c4892`와 동일한 Study 40–47 코드에 그대로 실행해 **`29/29 PASS`, 저장된 `verification/results.txt`와 문자 단위 100% 일치**를 확인했다. (`11`은 코드 줄 번호 확인 항목이라 별도 스크립트 없음.)
+  2. **`numpy` 의존 2종(`12`, `21c`)의 순수 Python 독립 검산 및 미재실행 구분**:
+     - `12`: 순수 Python 정확 결합 사후분포 평면 학습기(`PureFlat`)를 독립 작성해 World A·Control 3C·World B 60새 시드에서 직접 재현했다(난수 타이브레이크 차이만 제외하고 동일 결론).
+     - `21c`: 종점 전용 평균 행동 하한(정확 유리수 `100524569/171000 = 587.8630`), World 1 개선 탐색 3종(`400/200/stop`, 200새 시드), World 1 불투명 이름 아핀 XOR 누설(20행동, `50/50`)을 순수 Python으로 독립 검증했다. **단, `21c`의 World 1 없는 `transcript 291` 이차식 정보집합 복호기는 `numpy` 병렬 연산 의존으로 저자가 직접 재실행하지 않았으며**, 저장된 `results.txt`(`192/200`, 오답 2, `376±6`회)와 코드 대조로 확인했다(반면 `21`의 405-액션 오일러 전사 학습기와 `21b`의 동일 정지 규칙 비교는 원본 그대로 재실행 일치).
+  3. **저자 독립 대수·코드 검산**: `HOL-002-23`의 포함배제 닫힌식 $\frac{7N-47}{(N-3)(N-5)}$($N=8,16,1024 \to 3/5, 5/11, 7121/1040399$) 직접 유도, 정리 `43.2(a)`의 $n=1..100$ 전수 부등식·유일 등호·편향 반례($p=0.51,0.6,0.9$) 독립 `Fraction` 검증, Study 40–47 인용 보고서·코드 줄 번호 전수 대조를 수행했다.
+  4. **공통 잔여 한계**: 번호가 붙은 정리(40.1–47.3)의 핵심 결론은 유지되나, **사람의 독립 심사까지 완료된 상태는 아니며**, 유한 검산이 일반 증명을 대신하지 않는다.
+
+### 8.1 Study 40–47 전체 점검 색인표
+
+| Study | 보고서 링크 (현재 / `b5c4892` 원본) | 정오 항목 ID (시금석 `HOL-002` / 선행 수용 D) | 요약 상태 |
+|---:|---|---|---|
+| **40** | [01_report.md](studies/40_adaptive_inquiry_and_instrument_revision/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/40_adaptive_inquiry_and_instrument_revision/01_report.md) | **`HOL-002-12`**, **`HOL-002-13`**, 정리 40.2(a) 문구 / `D`(S41 §1), `C` | World A·3C 새 문맥 우위는 근사 평면 대조군 한정(World B·전 생애 유지); 미기재 가산점·2점 `D_GRID`; `Direct-Joint-Pooled` 갱신 차이(C) |
+| **41** | [01_report.md](studies/41_operational_promotion_and_quotient_splitting/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/41_operational_promotion_and_quotient_splitting/01_report.md) | **`HOL-002-14`**(A), **`HOL-002-19`**, 정리 41.4 문구 / `D`(S42 §1) | `Promote-NoSplit 0/20` 원인은 랭크-1(상한 `1/2`)이 아니라 무작위 탐침(`1/4`); 치환 사전 반증 기준 전환 미기재; 정리 41.4 조건부 귀무 명시 |
+| **42** | [01_report.md](studies/42_policy_erosion_bijection_invariance_and_causal_grounding/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/42_policy_erosion_bijection_invariance_and_causal_grounding/01_report.md) | **`HOL-002-15`**(A), **`HOL-002-16`**, 정리 42.1(c) 문구 / `D`(S43 §1) | 폭발 탐침 해소 전 후회 "전 학습기 최저" 반증(지연·총 후회 우위 유지); 실험 4 차이는 개입이 아닌 충돌기 조건화 유무 |
+| **43** | [01_report.md](studies/43_symmetric_self_correction_causal_blame_and_local_charts/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/43_symmetric_self_correction_causal_blame_and_local_charts/01_report.md) | **`HOL-002-17`**, **`HOL-002-18`**, **`HOL-002-19`**, 정리 43.2(a) 보완 / `D`(S44 §1) | `causal_blame` `MeaningDrift` 열세 누락(`+526±70`틱); 정리 43.3(b) 독립성 한정; 1B 사전 반증 충족 미기재(300새 시드에서는 우세); 43.2(a) 전 $n$ 증명·조건부 공정성 보완 |
+| **44** | [01_report.md](studies/44_relations_that_give_rise_to_questions/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/44_relations_that_give_rise_to_questions/01_report.md) | **`HOL-002-20`**(A), **`HOL-002-21`**, 정리 44.1(c) 문구 / `D`(S45 §1), `C` | "붕괴 양성 인증" 80회 중 실제 `broken=0, inconclusive=79`; 총 행동 이득은 비교 쌍 의존(종점 전용 하한 `587.86`회 분리 유지); AST 코드 미수록(C) |
+| **45** | [01_report.md](studies/45_how_to_bind_relations/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/45_how_to_bind_relations/01_report.md) | **`HOL-002-22`**(A), **`HOL-002-21`** / `D`(S46 §1) | 표류 후 최소 닫힘 가중치는 `9`가 아니라 `3`($\gamma=0$ `T3`; $\gamma=1$은 `{4,6,7,8,9}`); "~3.6배" 비교 쌍 한정 |
+| **46** | [01_report.md](studies/46_irreversible_synchronization_and_witness_resynthesis/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/46_irreversible_synchronization_and_witness_resynthesis/01_report.md) | **`HOL-002-23`**(A), **`HOL-002-24`**, **`HOL-002-25`**, 정리 46.1(b)/(c) / `D`(S47 §1) | 3B-ii `0/20` 원인은 비최소성이 아니라 $\theta$ 게이지 비식별성(20/20 해 존재, 식별 가능 `0.684%`); 2B World 1 없는 조기포기 대조군; SR `0.70` 지연 대가 누락 |
+| **47** | [01_report.md](studies/47_reset_free_evidence_and_living_relations/01_report.md) · [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/47_reset_free_evidence_and_living_relations/01_report.md) | **`HOL-002-01`**–**`HOL-002-11`** (A: `02,03,05,06,08` / B: `01,04,07,09,10,11`), `C` | 동기화기 상한 `12`; 미사용 전이 미수리; 3B-2 자기고리만 실행; 3A 가지치기 미분리; 1B `gap=0` 오기; 정리 47.2(a) $q_0$ 균등 보완; 재기상·할당량·설정 범위 명시 |
+
+### 8.2 `HOL-002` 신규 25건 (A 10, B 15) 전수 판정표
+
+| 시금석 ID | 대상 (원문 위치) | 분류 | 저자 판정 | 원본 재실행 결과 | 저자 독립 검산·판단 근거 |
+|---|---|---|---|---|---|
+| **`HOL-002-01`** | S47 L19–22, L85, L204 | B (적용 범위·구현) | **채택** | `01` 일치: `erase 0/200`, `preserve 97/200` (`q0=1: 97/99`, `q0=0: 0/101`) | S47 C184(`q0` 균등) 대조 확인. 정리 47.1(c)의 $q\equiv 0$ 가정과 3A 결과는 유지되나, 3차 판독 생애 FWER 보장이 소거 실행 전제에 의존함을 명시. |
+| **`HOL-002-02`** | S47 L43, L138, L228 | **A** (구현) | **채택** | `02` 일치: 별칭 3/11 `20/20`, 별칭 12 `0/20`, `limit=13` `20/20` | S47 C740, C1138 `limit=12` 직접 확인. "고정 상한 완전 제거"는 거짓이며 상한이 2에서 12로 이동한 것(3B-3 별칭 3개 20/20은 유효). |
+| **`HOL-002-03`** | S47 L15, L46, L226 | **A** (구현) | **채택** | `03` 일치: `d_jump` 표류 시 20,000틱 후에도 구식 전이 `6/24` (`20/20`) | S47 코드 확인: 감시 모티프가 지나간 전이의 불일치만 반응형 재조사하며 미사용 전이는 배경 탐침 없이 고쳐지지 않음. |
+| **`HOL-002-04`** | S47 L15, L141, L229 | B (적용 범위) | **채택** | `04` 일치: 초기 $\theta=0$ 빈 파수꾼 `0/20` (`0`틱), 형제 `v` 복귀 `0/20` (새 관찰자 `20/20`) | S47 C1268 대조 확인. L141은 과거 유효 모티프 재검증을 적었으나 요약 L15·L229와 §6 한계에서 적용 범위를 과도하게 일반화. |
+| **`HOL-002-05`** | S47 L227 | **A** (평가) | **채택** | `05` 일치: 원본 `{'u -> v': 20}`, 동기화기 끔 `{'u -> v': 20}`, 자기고리 금지 `{'us -> vs': 20}` | S47 3B-2·4B는 1-스텝 자기고리만 배치되어 주장한 "유일 동기화기 `s` 보존"을 시험하지 않음(기제 자체는 강제 시 `20/20` 작동). |
+| **`HOL-002-06`** | S47 L217–219 | **A** (평가) | **채택** | `06` 일치: 후보 `12–25` vs `12`; 300새 시드 `pub 298`, `rev 267`, `shuf 269`, `lex7.5k 131`, `lex15k 293`, `interleaved 299` | 직렬 대기·진입 상태 수·후보 순서가 혼재해 `15/40→36/40`을 가지치기 효과로 분리 불가(관찰자 후보 내부 순서 효과와 `SamePrimitive 0/40`은 유지). |
+| **`HOL-002-07`** | S47 L160, L226, L229, C2238 | B (평가) | **채택** | `07` 일치: `1D(i)` 재사용 복원 `0/4000`, `FrozenMap` 갱신 `0`, `4A` 고정 `0.70` `2.55 <= 10.99` | S47 C2238 및 `FrozenMap`/`Deaf` 코드 경로 직접 확인. 실패 불가 시험·대조군의 성격을 분리하고 `1D(ii)` 및 관찰자 수치 유효성 유지. |
+| **`HOL-002-08`** | S47 L79, L98, L158 | **A** (평가·영향 작음) | **채택** | `08` 일치: `gap=0` `.4000/.3218` vs `gap=1` `.3848/.2696` (시뮬 `.3842/.2705`); L98 `19/200` vs `19/20` | 조건 1 금지 일정(`gap=0`) 값 오기 및 L98 마스크 비트=0 조건 누락 확인(신기루 $>0.2$와 초마팅게일 붕괴 결론은 유지). |
+| **`HOL-002-09`** | S47 L104–105 | B (정리) | **채택** | `09` 일치: `q0` 균등 `TV=0`, `q0=0` 고정 `TV=729/1000=0.729` | S47 L104–105 원문에 $q_0$ 균등·독립 가정과 $q_0'=q_0\oplus\operatorname{side}(x_0)$ 결합 누락 확인(`00 L61`·코드 C184에는 반영). |
+| **`HOL-002-10`** | S47 L112, L160 | B (적용 범위) | **채택** | `10` 일치: 임계 $p_c=0.7624$; $p=0.905$ 전 $k$ `1.00`, $p=0.745$ `0.94 → 0.55 → 0.28` | 폐쇄 2-판독 로그 증가율 대수 확인: 계수 `2.6`은 $p>0.7624$ 한정($\Omega(\log k)$ 필요조건과 `1D(ii)` $p=0.905$는 유지). |
+| **`HOL-002-11`** | S47 C1165, C1953, C2050, C2060 등 | B (평가) | **채택** | *(별도 코드 없음, 줄 번호 검증)* | S47 코드 직접 대조 확인: `allow_order3=True` 3A 단독, `A0=50/25/10`, 4B SR 문턱 `500`, 3차 진입 `[:3]` 제한, 출력 문자열 `"Study 46 was 0/20"`·`0 B`. |
+| **`HOL-002-12`** | S40 L33, L37, L294 | B (평가) | **채택** | *(`12` `numpy` 의존 — 원본 미재실행)* | **저자 순수 Python 독립 `PureFlat` 재구현(60새 시드)**: `World A new +0.014±0.015`, `3C new -0.019±0.020 (first25 -0.172±0.025)`, `World B +0.132±0.011`, `full +0.048~+0.105` — 시금석 결과와 동일 결론(World B·전 생애 우위 유지). |
+| **`HOL-002-13`** | S40 L148, L232–242 | B (구현·평가) | **채택** | `13` 일치: `d=0.40→0.501 (85.0%)`, `0.65→0.600 (79.3%)`, `0.90→0.593 (26.0%)` | S40 C808/C810/C860 가산점·가중치 직접 확인(제거 시 3C 영향 `+0.005±0.019`); `E[d]`의 2점 격자 `{0, 0.65}` 의존성 명시. |
+| **`HOL-002-14`** | S41 L132, L166, L197 | **A** (평가) | **채택 (보완 메모)** | `14` 일치: `Rank1+chosen` `45.5–47.5%`, `W1 20/40, W2 14/40, W6(4,3) 34/40, W6(8,5) 5/40` vs `Promote-NoSplit 0/40` | `00 L71` 자체 예측(`50%`)과 대조 확인. `0/20`은 랭크-1이 아닌 무작위 탐침(`1/4`) 기인. *(보완)* `W6(8,5)`의 `5/40 vs 40/40`은 깊이 $d_2$ 증가 시 $1/2$ 장벽의 지수 페널티와 분할 우위가 실재함을 함께 보임. |
+| **`HOL-002-15`** | S42 L23, L34, L158 | **A** (평가) | **채택** | `15` 일치 (1,000새 시드): `Burst 28.2` vs `P=50 27.2 (-0.98±0.28)`, `0.02 28.1 (-0.09±0.51)`; 무붕괴 `-3.44±0.08` | 같은 단서 구간에서 폭발 탐침은 `P=50` 탐침을 전부 포함하고 추가 탐침하므로 해소 전 후회 "최저"는 구조적으로 거짓(지연·총 후회 우위 유지). |
+| **`HOL-002-16`** | S42 L42, L215–218 | B (평가) | **채택** | `16` 일치 (200새 시드): 관찰+조건화 `200/200`, 관찰+비조건화 `1/200`, `do(V)`+조건화 `200/200`, `do(V)`+비조건화 `0/200` | 이 세계는 원인 후보가 이미 독립 균등해 무작위 개입의 고유 기여를 분리 못함(정리 42.4와 `PreCond-DoVerify` 보정은 유지). |
+| **`HOL-002-17`** | S43 L204–209 | B (평가) | **채택** | `17` 일치 (100새 시드): `MeaningDrift` `77/100 vs 93/100` (`+526±70`틱, `exog 17`), `B2Only` `-413±57`틱 | S43 장단점 목록의 `full_reset` 대비 `MeaningDrift` 열세 누락 및 소표본 `0`건 변동(100시드 오귀속 1–3건, 3A `PairOK` 180–184/200) 확인. |
+| **`HOL-002-18`** | S43 L32, 정리 43.3(b) | B (적용 범위) | **채택** | `18` 일치: 섬유 2/16/64/256 상계 `.9844/.8770/.6825/.5568` < 달성 `.9922/.9071/.7042/.5642` | 정확히 절반이 1인 3A 전단사 세계의 비독립 제약(이미 본 섬유가 미관측 섬유에 정보 제공)으로 독립성 가정 한정 명시. |
+| **`HOL-002-19`** | S41 `00 L82`/L147; S43 `00 L44`/L23, L282 | B (평가) | **채택** | `19` 일치: S41 10치환 첫 불일치 `[0..1]`; S43 1B 원 20시드 `-2.08±1.25`, 300새 시드 `+8.07±3.18` | 원문 사전 기록 대조 확인: S41 기준 전환 및 S43 공식 1B 반증 조건 충족 사실 미기재(단 1B 수치 공개·1D 추가 및 300새 시드 우세 병기). |
+| **`HOL-002-20`** | S44 L16, L25, L118 | **A** (구현·평가) | **채택** | `20` 일치: `W1-Swapped` `{'inconclusive': 79, 'low': 1}` (`broken=0`); `SharedEdgeDrift` `broken,broken=0/20`; 공정 탐침 80회 `0.001` | S44 C774 혼용 확인. "붕괴 대역 양성 인증 후 중단" 문장은 사실과 배치되어 A급 확정 오류로 원문 정정(정리 44.2(a)와 복구 횟수 유지). |
+| **`HOL-002-21`** | S44 L26, L71, L129; S45 L36 | B (평가) | **채택 (최신 정정 기준)** | `21`, `21b` 일치; *(`21c` `numpy` 의존 — `transcript 291` 미재실행, 코드·로그 확인)* | **저자 순수 Python 독립 검증(`21c` 핵심)**: 종점 전용 하한 정확 `100524569/171000 = 587.8630`행동, World 1 개선 `457.2/257.2/179.4` (`200/200`), C177 아핀 XOR `20`행동(`50/50`). 전체 전사 이득 크기·부호는 비교 쌍 의존(초기·"약 1.2배" 보편화 금지 — §8.3 참조). |
+| **`HOL-002-22`** | S45 L159 | **A** (평가·영향 작음) | **채택** | `22` 일치: 전체 핵 최소 가중치 `{3: 20}`; $\gamma=1$ 최소 가중치 `{4:1, 6:3, 7:2, 8:7, 9:7}` | $\gamma=0$인 비표류 `T3`가 가중치 3으로 닫혀 있음 확인($\gamma=1$ 가중치 3 부재로 `Action-Pooled-Triple` 실패 결론은 유지). |
+| **`HOL-002-23`** | S46 L27, L207, L211 | **A** (평가) | **채택** | `23`, `23b`, `23c` 일치: 20/20 $b=0$ 해(610,000판독 0차이), 상태 가시 `0/20`, 타 14배정 `20/20`, `±6561/20000`, `7121/1040399` | **저자 독립 포함배제 유도**: 식별 가능 비율 닫힌식 $\frac{7N-47}{(N-3)(N-5)}$ 직접 증명 일치(`0.684%`). 3B-ii 보류는 비최소성이 아닌 전차수 게이지 비식별성(정리 46.2 셋째 항 자체는 유지). |
+| **`HOL-002-24`** | S46 L25–27, §4.2 | B (평가) | **채택** | `24` 일치: W1 없는 조기포기 4국면 `20/20` (`R3a 816 vs 2877`, `R3b 1224 vs 3758`; $\theta=0$ `~10,000`), 동일 검증기 시 관찰자 `244/408/635/692` | `Dedup-1Witness 0/20`은 전이표 보존 필수 증거가 아님; 단 동일 검증기 비교에서는 World 1 이득 유지. |
+| **`HOL-002-25`** | S46 L29, L227 | B (평가) | **채택** | `25` 일치: $\eta=0.15, A=1000$에서 `0.78→0.70` 오경보 `2.06→0.10`, `low` 지연 `8.9→14.6`틱, 닫힘 상실 `19.9→39.2`틱 | 기준값 하향의 탐지 지연 대가 누락 확인(`0.70`의 이론 오경보 상계 $T/A$ 보장은 유지). |
+
+### 8.3 우선 검토 항목 심층 메모 (`02·03·05`, `14·20`, `21·23`)
+
+- **Study 47 구현–서술 괴리 (`02, 03, 05`)**: 세 항목 모두 "Study 46 결함을 완전 해결했다"는 서술이 실제로 시험된 좁은 인스턴스에만 맞물려 있었음을 드러낸다(`limit=12`, 감시 모티프가 지나간 전이만 반응형 수리, 3B-2의 1-스텝 자기고리 우회). 이는 Study 50의 "단일 시험 통과 $\neq$ 보편 기제 작동" 교훈과 직결된다.
+- **실패 원인 오귀속 (`14, 20`)**: Study 41의 `Promote-NoSplit 0/20`은 랭크-1 장벽(`1/2`)과 무작위 탐침(`1/4`)을 혼동했고, Study 44의 `W1-Swapped`는 예산 소진(`inconclusive`, 79/80)을 양성 붕괴 인증(`broken`, 0/80)으로 오기했다. 두 항목 모두 실험 코드의 동작 자체를 정직히 다시 읽음으로써 원인을 분리했다.
+- **`HOL-002-21` (최신 자체 정정 준수)**: Study 44 "23.6배"·Study 45 "~3.6배"뿐 아니라, 시금석의 초기 표현("더 나은 기준선에서는 이득이 없어진다")과 1차 보충("약 1.2배로 남는다") 역시 모두 **특정 두 학습기 쌍에 국한된 수치**이며 보편 법칙으로 인용하지 않는다. 전체 전사에서는 양쪽 모두 더 효율적인 학습기가 존재해 총 행동 이득의 크기와 부호가 비교 쌍에 따라 달라진다(`K=20, \eta=0.05` 한정). 반면 **종점 전용(endpoint-only) 프로토콜**에서는 World 1 없는 학습기 평균 $\ge \frac{100524569}{171000} \approx 587.86$회 행동 하한(저자 `Fraction` 독립 검산)에 의해 World 1 기록의 이점이 증명된 분리로 남는다.
+- **`HOL-002-23` (게이지 비식별성의 정확한 구조)**: Study 46 `3B-ii`의 2-겹 피복 + `u_star` 단독 뒤집기에서 $\theta$ 비식별성의 필요충분조건($\eta<1/2$)은 $\exists (c,b):\ \langle c,\iota(x)\rangle \oplus b = \operatorname{side}(x)$이다. 저자가 포함배제로 직접 유도한 6-상태 비영 단사 $\iota$의 식별 가능 비율은 $\frac{7N-47}{(N-3)(N-5)}$이며, $N=1024$에서 `7121/1040399 ≈ 0.684%`에 불과하다. 2-판독 불가 사실 자체는 임의 $\iota$에서 참이나, 그 원인 역시 비최소성이 아니라 해당 뒤집기 배정(15가지 비공집합 배정 중 유일)이다.
+
+### 8.4 정리 `43.2(a)` 보완 증명 및 정리 문구 정정 5건
+
+- **정리 `43.2(a)` 전 $n$ 증명 및 조건 정밀화 (시금석 `00`/`00b`/`00c` + 저자 독립 `Fraction` 검산)**:
+  - 공정 배정($e_t\equiv 1/2$) 단일 셀에서 $E_n \le Z_n \iff \binom{n}{v} \le 2^n\binom{n}{r}(\frac{r}{n})^r(\frac{n-r}{n})^{n-r}$은 $f(k)=k^k/k!$의 엄격 로그-볼록성($\log f(k+1)-\log f(k)=k\log(1+1/k)$ 엄격 증가)과 이항 엔트로피 $\le \log 2$로 **모든 $n\ge 1$**에서 성립하며, 등호는 **짝수 $n$과 $r=v=n/2$**일 때만 성립한다.
+  - **공정 배정 필수**: $p=e(1)\ne 1/2$로 조금이라도 편향되면 $m=\lfloor 1/|2p-1|\rfloor, n=2m, r=m, v=m+1$(또는 $m-1$)에서 $E_n>Z_n$이므로 전 경로 지배가 깨진다.
+  - **셀 선택 조건(시금석 최신 정정 반영)**: $Z_t^{\text{def}}$가 e-값이 되기 위한 핵심 충분조건은 **과거와 $(R_t, C_t)$를 조건으로 할 때 배정 $V_t$가 공정한 것**이다($C_t$가 $R_t$에 의존해도 성립). "배정을 보기 전에 셀을 고르는 것"은 충분조건이지만 필요조건은 아니며, 이 조건부 공정성 자체도 필요조건은 아니다($C_1=V_1$ 후 고정 셀도 $n=2..5$에서 기댓값 `1`).
+- **정리 문구 정정 5건 (결론 유지, 정확화 채택)**:
+  1. **정리 40.2(a)** (S40 L114): "오직 그때만"은 $p<1$일 때 성립($p=1$이면 $Z=0$ 분기 조건 공허).
+  2. **정리 41.4** (S41 L107): 귀무가설은 주변 독립이 아니라 셀 과거 전체 조건부 $P_0(r_t=1\mid \mathcal{F}_{t-1}, c_t=c, b_t=b, u_t)=p_{0,c,b}$여야 함.
+  3. **정리 42.1(c)** (S42 L81): 부등식을 $\Omega(1/D_{\max})$로 쓰려면 $L\rho_{\mathrm{FA}}$가 $1/2$보다 상수만큼 작아야 함.
+  4. **정리 44.1(c)** (S44 L75): "$\Theta(K^2)$ 에피소드"는 쌍당 상수 반복 한정이며, 잡음 아래 전체 쌍 동시 복원에는 쌍당 $\Theta(\log K)$ 반복 필요.
+  5. **정리 46.1(b)** (S46 L69): "소거하면 $q_1=q_2=0$"은 소거 뒤 반전이 없을 때만 옳고 일반적으로는 $q_1=q_2$(마지막 소거 이후 반전 합, $q_1\oplus q_2=0$). *(보완: 정리 46.1(c)는 적응 2-판독에도 성립.)*
+
+### 8.5 선행 수용(D, 8건) 및 미확정(C, 5건)
+
+- **선행 수용(D, 8건 — 원래 보고서 S40–S46 상단에 비파괴 연결 완료)**:
+  1. S40 `Comp-NoAudit` 독립 분해 근사 영향(`0.903 vs 0.200`) → S41 L45.
+  2. S41 한쪽 문맥 의미 표류 `0/20` (및 `m⊕s` 재부호화 붕괴) → S42 L52.
+  3. S42 실험 1 `w.released()` 정답 누설 → S43 L42.
+  4. S43 3A `info["was_l1_discharge"]` 누수(`61, 81/100`) → S44 L46.
+  5. S43 `exogenous_hold` 영구 흡수(`0/20`) → S44 L47.
+  6. S44 `inconclusive`/`broken` 혼용 및 약한 전이 기준선 → S45 L36, L39 *(단 본문 미정정 부분은 `HOL-002-20`, `21`로 신규 확정)*.
+  7. S45 기준선 `0/20`의 1회 읽기 원인 및 미식별 `law_est=0` 표기 → S46 L46, L49.
+  8. S46 공허 카운터(`dropped_highs`, `duplicate_attempts`), `R4` 11/20 전차수 귀무, 구식 World 1 표 잔존 → S47 L40, L46.
+- **미확정(C, 5건 — 열린 추적 목록)**:
+  1. **S40 `Direct-Joint-Pooled` 갱신 차이**: L163 서술과 달리 `Comp-VOI`의 감쇠(C991)·`known_t` 조건(C958)·새 표적 초기화가 대조군에 부재함을 저자가 코드에서 직접 확인했으나, 성능 영향은 미측정.
+  2. **S47 끝점 재사용의 실제 위험**: 초마팅게일 붕괴는 증명됐으나 시험된 $(\eta,\lambda)$ 격자에서는 교차 확률이 빌레 상계를 넘지 않았으며(`07`), 다른 매개변수 영역은 미확인.
+  3. **실행 전 기록(`00_initial_thoughts.md`) 작성 시점**: Study 40–47 모두 결과와 같은 커밋에 포함되어 저장소만으로 작성 시간 순서를 독립 입증할 수 없음.
+  4. **S44 저장소 미수록 코드**: 결합 에피소드 6,967 비교 코드(수치는 시금석이 별도 재현)와 AST 격리 감사 코드(L5, L135, 미확인)가 저장소에 없음.
+  5. **`HOL-002-21` 학습기 시험 범위**: $K=20, \eta=0.05$에서만 시험되었고 메모리 비교는 미수행.
+- **미검토 범위(참고)**: Study 40–47의 외부 참고문헌 출처·신규성(제프리스 e-값, 빌레 부등식, 시랴예프–로버츠 등), 외부 모델 심사 원문, 메모리 측정 타당성, S43 동시 이중 표류, 그리고 `HOL-002` 표의 "재실행만" 실험 목록은 전면 재검토 대상에 포함되지 않았다.
+
+---
+
+## 9. Study 50 회랑 귀환 검토 짧은 추보 (`226e5be` · 전면 재심 아님)
+
+- **범위 고지**: 이 절은 Study 48–50 전면 재심이 아니라, 회랑의 Study 50 귀환 검토(`회랑_나그네_050_귀환검토.md`, 2026-12-29) 및 검산 묶음 6종을 저자가 **원본 그대로 재실행(6/6 문자 단위 일치)**하고 수학 핵심을 **독립 `Fraction` 검산**한 뒤, 확정된 수학적 범위 정정과 구현의 생애 한계를 짧게 기록하는 추보다. (Study 48–49 및 Study 50의 전면 독립 심사는 별도 후속 영역으로 둔다.)
+- **확정 수학적 범위 정정 (`50-B1` · 채택, Study 50 L80 반영)**:
+  - **정리 50.1(b)3의 $\eta$ 부호 조건**: 대칭 탈분극 채널($\eta\in[0,1]$), $|\mathcal{Y}_j|=r<M$, $\delta:=1-\frac{M\eta}{M-1}$에 대해 정확히 $p_{\text{in}}-M^{-1}=(r^{-1}-M^{-1})\delta$, $p_{\text{out}}-M^{-1}=-\delta/M$이다(회랑 `h50_math_audit.py` 재실행 및 저자 독립 `Fraction` 검증 일치). 따라서 "$s_{q_1}^{-1}(z_1)\in\mathcal{Y}_j$일 때 $M^{-1}$ 초과, 밖일 때 미만"은 **$\eta < \frac{M-1}{M}$** 조건이 필요하다($\eta=\frac{M-1}{M}$에서 균등, $\eta>\frac{M-1}{M}$에서 부호 반전; 예: $\mathrm{GF}(8), \eta=1$에서 안쪽 `0` < `1/8` < 바깥쪽 `1/7`). 또한 서로 다른 오류율의 이질 채널($M=3, \eta_1=0.1, \eta_2=0.9$)에서는 2-표본 부호 법칙도 반전된다(공유 `9/200 < 1/9 < 173/1200`). Study 50의 저잡음 실험 결과에는 영향 없다.
+- **실제 구현의 생애·기권·언어 한계 명시 (`50-B2` · 채택, Study 50 상단 추보 반영)**:
+  1. **물리 법칙 재탄생 미닫힘**: `DecoupledLifecycleController`(L2707–2750)에서 법칙 드리프트로 `FALSIFIED_REVISED`에 들어가거나 보정 실패로 `UNMONITORED_CALIB_FAILED`가 되면 기존 $G$와 대표를 폐기한 뒤 `monitor_step`/`rediscover`가 영구 종단 상태(`not_active`/`abstained_calib_failed` `20/20`, 원시 행동 `0`회, `h50_life_audit.py` 재실행 일치)로 남는다. 경로 도달 불가 표류(`4B-3a`)의 재설치 경로와 구별하며, 물리 법칙의 수정·재탄생 순환은 아직 닫히지 않았음을 명시한다.
+  2. **수학적 렌즈 vs 구현 기권 규칙**: 4점 위 $A_4$ 라틴 반례(대각 일치 4/4, 비대각 불일치 12/12, 저자 독립 검증)에서 비대각 셀 하나로 수학적 렌즈는 강제 대각 4셀(`|Fix|=1`)까지 `16/16`을 결정하지만, 현재 구현은 미관측 궤도를 기권(`12/16`)한다.
+  3. **서로소 지지 필터 및 색 이름·탐욕 질문 경계**: `4A-2`의 서로소 지지 필터는 지지 겹침 `(0,3,4)`에서 2차 관계 정확 복원을 `0/20`으로 배제한다(완화 시 `6/20`; 7-기호 35-질의 `TV=1/2, 2/3` 재실행 일치). Module 2의 16개 술어 중 2-홉 색 술어는 색 이름 치환에 의존하며(`1,464` 중 `338` 소실; 치환 `(2,0,1,3)`에서 `Part 60→46`, `HOSp36 97.50%→84.24%`), $\mathbb{Z}_9$ $k=6$ 모호 집합 중 `2,430/27,972 (8.69%)`에서는 1-스텝 최대 엔트로피 질문(`11/7`)이 다단계 최적(`10/7`)보다 엄격히 열등하다(`h50_math_audit.py --exhaustive`, `color_language.py` 재실행 일치).
+

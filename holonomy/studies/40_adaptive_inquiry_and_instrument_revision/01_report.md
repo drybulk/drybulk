@@ -5,6 +5,12 @@
 > **재현 스크립트**: [`experiments/study_40_experiments.py`](experiments/study_40_experiments.py) (순수 Python 3.12 표준 라이브러리 전용, 외부 패키지 0개)
 > **원문 실행 로그**: [`experiments/results.txt`](experiments/results.txt) (20시드 전체 실행 289.77초)
 
+> **두 번째 정오의 날 정정 (2026-12-29 · 시금석 `HOL-002-12`, `HOL-002-13`, 정리 40.2(a) · 선행 수용 D 연결):**
+> - **평면 대조군 범위 (`HOL-002-12`, B)**: World A·3C 새 문맥에서의 `Comp-VOI` 우위는 비교한 근사 평면 대조군에 한정되며, 결합 사후확률을 정확 계산하는 평면 학습기 앞에서는 World A·3C 새 문맥 차이가 사라집니다(World B 레버 붕괴 우위 및 전 생애 손실 이득은 유지; 저자 순수 Python 60시드 독립 재현 일치).
+> - **미기재 가산점·2점 격자 (`HOL-002-13`, B)**: 행동 선택기 코드에 미기재 가산점(`gate_probe_bonus` C808, `d_diag` C860, 가중치 1.5/0.35 C810; 3C 제거 영향 `+0.005±0.019`)이 있으며, `E[d]=0.600`은 2점 격자 `{0, 0.65}`의 사후기댓값입니다(`d=0.40→0.501`, `d=0.90→0.593`, 말기 탐색률 `26.0%`).
+> - **정리 40.2(a) 문구 (L114)**: "오직 그때만"은 $p<1$일 때 성립합니다($p=1$이면 $Z=0$ 분기 조건이 공허).
+> - **선행 수용(D) & 미확정(C)**: `Comp-NoAudit` 부진의 독립 분해 근사 영향(`0.903 vs 0.200`) 및 `erase_G` 감사는 Study 41 §1에서 이미 수용했습니다. L163의 `Direct-Joint-Pooled`는 코드상 `Comp-VOI`의 감쇠(C991)·`known_t` 조건(C958)·새 표적 초기화가 누락되어 있습니다(성능 영향 미측정, C). 원본 커밋 [`b5c4892`](https://github.com/drybulk/drybulk/blob/b5c4892/holonomy/studies/40_adaptive_inquiry_and_instrument_revision/01_report.md)·코드·로그는 보존합니다. [정오 색인](../../ERRATA.md)
+
 ---
 
 ## 요약 (Executive Summary)
