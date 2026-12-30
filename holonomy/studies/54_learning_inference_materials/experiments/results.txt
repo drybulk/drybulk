@@ -1,0 +1,257 @@
+STUDY 54: LEARNING INFERENCE MATERIALS (SMALL-WORLD PRINCIPLE PROBE)
+Python: 3.12.16 | Mode: HELD-OUT | SeedOffset: 540000 | Module: all
+Script SHA-256: 46485f98e5544b666f5af8261f24319df609c8f24387f31fc4e098375c06e3a0
+Preregistered Constants: inner_alpha=0.01, inner_lam=0.6, N_d=26, N_c=60, eta=0.1 | outer_alpha=0.05, diff_lam=0.85, fail_p_ok=0.65, fail_lam=1.25 | seeds_main=30, seeds_null=300, seeds_e2e_null=100
+================================================================================
+MODULE 1: EXACT THEOREMS (54.1-54.3), FRACTION LAWS & 300-SEED NULL AUDITS
+================================================================================
+
+--- [1A] Theorem 54.1(a)-(b): Pair-Parity Turan, Arbitrary-Weight n=9 Phase Transition & 2-Matching ---
+1) Complement-Turan universal pair cover m_min^(1)(n, 4) (within pair-parity dictionaries):
+  n= 6: m_min^(1)= 3, covered=15/15 (100.0%) (exhaustively verified exact min)
+  n= 8: m_min^(1)= 7, covered=70/70 (100.0%) (matches Hallway verify_pair_cover.py exact min=7)
+  n= 9: m_min^(1)= 9, covered=126/126 (100.0%)
+  n=10: m_min^(1)=12, covered=210/210 (100.0%)
+  n=12: m_min^(1)=18, covered=495/495 (100.0%)
+  n=16: m_min^(1)=35, covered=1820/1820 (100.0%)
+
+2) Multi-Pair Lemma exhaustive verification (n=6, s=4, r=3, j=1..3):
+  avoiding_pairs=9, subsets_checked=129, violations=0 (EXACT)
+
+3) Arbitrary-weight single parity coverage (K=1, s=4, r=3) — exact n=9 weight phase transition:
+  n= 6: w=2:  6/15   (40.00%) | w=4:  9/15   | w=6:15/15   | opt_weight=[6] (15/15=100.00%)
+  n= 8: w=2: 15/70   (21.43%) | w=4: 17/70   | w=6:15/70   | opt_weight=[4] (17/70=24.29%)
+  n= 9: w=2: 21/126  (16.67%) | w=4: 21/126  | w=6:15/126  | opt_weight=[2, 4] (21/126=16.67%)
+  n=10: w=2: 28/210  (13.33%) | w=4: 25/210  | w=6:15/210  | opt_weight=[2] (28/210=13.33%)
+  n=12: w=2: 45/495  ( 9.09%) | w=4: 33/495  | w=6:15/495  | opt_weight=[2] (45/495= 9.09%)
+  n=16: w=2: 91/1820 ( 5.00%) | w=4: 49/1820 | w=6:15/1820 | opt_weight=[2] (91/1820= 5.00%)
+
+4) Theorem 54.1(b) Exact 2-Matching Universal Cover (r=2 triangle horizon, s=4, pair-parity class):
+  n= 4: m_min^(2)= 2, covered=1/1 (100.0%) (exhaustively verified exact min) | K=2 pairs: 1/1, caveat 1 weight-3 parity: 1/1
+  n= 5: m_min^(2)= 5, covered=5/5 (100.0%) (exhaustively verified exact min) | K=2 pairs: 1/5, caveat 1 weight-3 parity: 2/5
+  n= 6: m_min^(2)= 9, covered=15/15 (100.0%) (exhaustively verified exact min) | K=2 pairs: 1/15, caveat 1 weight-3 parity: 3/15
+  n= 8: m_min^(2)=20, covered=70/70 (100.0%) | K=2 pairs: 1/70, caveat 1 weight-3 parity: 5/70
+  n=12: m_min^(2)=54, covered=495/495 (100.0%) | K=2 pairs: 1/495, caveat 1 weight-3 parity: 9/495
+
+--- [1B] Exact Fraction Laws: Theorem 54.1(c) Boundaries I-III, Theorem 54.2(b), Theorem 54.3(c) ---
+1) Boundary I (n=16, s=4, L=4 disjoint pairs, K=1): designated motif retention vs incidental filler cover:
+  Designated-motif retention <= K/L = 1/4 (25.00%) | Incidental wrong-pair filler hit = 1/91 (1.10%) | Total structural cover = 47/182 (25.82%)
+2) Boundary II prior-average fixed K=1 pair rate 12/[n(n-1)] vs identified recurring U (structural=1):
+  n= 8: Fixed-K1=3/14 (21.43%) vs Identified-U=1 (ratio 4.67x)
+  n=12: Fixed-K1=1/11 ( 9.09%) vs Identified-U=1 (ratio 11.00x)
+  n=16: Fixed-K1=1/20 ( 5.00%) vs Identified-U=1 (ratio 20.00x)
+3) Boundary III non-revisiting greedy lock-in witness (p1=1/2, p2=1/4, p3=9/10; lock on ep1 win):
+  Locked-branch transcript TV=0 | q_lock=1/2 | Expected linear regret slope = 1/5*T (0.20*T)
+
+4) Theorem 54.2(b) Exact Two-Sided Signed-Parity Independent-Distractor Proposal Confusion (eta=1/10):
+  N_d=18 (m = |C|-1 independent null competitors):
+    K=1 exact-w4 (m=90) : P(max>true)=0.0841, P(max>=true)=0.2126
+    K=1 full-r3 (m=786) : P(max>true)=0.2385, P(max>=true)=0.4815
+    M=4 disj (m=1129)   : P(max>true)=0.2734, P(max>=true)=0.5319
+    Raw-r4 (m=2515)     : P(max>true)=0.3523, P(max>=true)=0.6339
+    M=16 C_16 (m=3263)  : P(max>true)=0.3781, P(max>=true)=0.6626
+    M=35 Turan (m=7834) : P(max>true)=0.4761, P(max>=true)=0.7622
+  N_d=26 (m = |C|-1 independent null competitors):
+    K=1 exact-w4 (m=90) : P(max>true)=0.0183, P(max>=true)=0.0507
+    K=1 full-r3 (m=786) : P(max>true)=0.0725, P(max>=true)=0.1698
+    M=4 disj (m=1129)   : P(max>true)=0.0876, P(max>=true)=0.1992
+    Raw-r4 (m=2515)     : P(max>true)=0.1287, P(max>=true)=0.2733
+    M=16 C_16 (m=3263)  : P(max>true)=0.1444, P(max>=true)=0.3000
+    M=35 Turan (m=7834) : P(max>true)=0.2039, P(max>=true)=0.3932
+
+5) Theorem 54.3(c) Study 53 Errata Lemmas (A1, B1, A2 fair-coin exact cancellation):
+  A1 (M=2, eta=3/4): raw_row_factor=-1/2, |raw|=1/2, delta=1/48 => TV=1/96 (unsigned=-1/96)
+  B1 (|log r_y|<=delta => |delta_log_odds|<=2*delta): d=0.2: max_err=0.099668==tanh(d/2) | d=0.5: max_err=0.244919==tanh(d/2) | d=1.0: max_err=0.462117==tanh(d/2)
+  A2 fair-coin cancellation (p1=17/20, p2=1/4): fixed_bias=3/5, fair_coin_E[D]=0 (EXACT)
+
+--- [1C] 300-Seed Synthetic E-Process Gate Unit Audits (alpha=0.05) & 9-Case Forgetting Audit ---
+  Fixed-Order v0->v1 under drift (A2 neg-ctrl): FP=215/300 (71.67%)  95% Wilson=[66.32%, 76.47%]
+  Fair-Coin E_diff under drift (unit null)    : FP= 10/300 ( 3.33%)  95% Wilson=[1.82%,  6.03%]
+  Fair-Coin E_diff stationary equal-arm (unit): FP=  7/300 ( 2.33%)  95% Wilson=[1.13%,  4.74%]
+  Trigger+Fresh E_fail boundary p=0.65 (unit) : FP=  1/300 ( 0.33%)  95% Wilson=[0.06%,  1.86%]
+  9-Case Forgetting Audit Unit Test: Clean=True(CLEAN) | Archive=False(int_mask_leaked:root.hidden_archive[0]=132) | ArbitraryField=False(int_mask_leaked:root.memo[0]=132) | DictKey=False(dict_key_leaked:root.notes.132) | CacheKey=False(cand_cache_key_leaked:132) | CacheVal=False(cand_cache_val_leaked:132) | RawCacheSameSizeSwap=False(cand_cache_raw_tampered:16,3) | DataclassDynAttr=False(int_mask_leaked:root.slots[0].sneaky_mask=132) | WrongRetired=False(int_mask_leaked:root.hidden_archive[0]=34)
+  Forced Protocol Edge Fixtures (Fixed-Seed Unit Tests): W1CapMissExcluded=(missed=1, admitted=0, sim_disc_q=40) | OddRouterDrain=(adv=3, eval=3, drained=1, pos=[0, 1, 2]) | 2BCollisionScore=OK(4/4) | ShortRunwayFallback=(cnt=1, dep=19/19, fb_eps=9, fb_ok=9, q=1634)
+
+================================================================================
+MODULE 2: EXECUTED W1 ACQUISITION, EQUAL-PAST SELECTION, 2x2 & UNIFORM-FUTURE (n=16, s=4, r=3, 30 seeds)
+================================================================================
+
+  [2A] Executed W1 Acquisition Provenance: certified=120/120 (acq_failed=0), exact_recovered=120/120 (100.00%), attempts=131/120
+       Exact-36/40 Conditioning: matched=120/120 (cap_missed=0), yield=120/525 (22.86%)
+       W1 Query Ledger: observer_visible_W1_Q/seed=535.5 (charged in TotalQ) | simulator_discarded_cond_Q/seed=540.0 (total=16200, excluded from observer TotalQ by equal-past conditioning)
+
+[2A] EqualPast-Recurring (Executed W1 pool L=4 -> K=1, 40 unseen test eps):
+  Arm                          | PM PW DW | MotRet% Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -------------------------------------------------------------------------------------------------------------------
+  Raw-r3 (K=0)                 |  0  0  0 |   0.00%   0.00%  0.00%  0.00%  0.00% |  3440.0   696.0    27.8k |    0.0%
+  Raw-r4 (Deep, K=0)           |  0  0  0 |   0.00% 100.00% 79.17% 75.00% 75.00% |  3440.0  2516.0   100.6k |    0.0%
+  Fixed-Turan-K1               |  1  1  1 |   0.00%   4.25%  3.75%  3.50%  3.50% |  3440.0   787.0    31.5k |    0.0%
+  Fixed-Turan-Full35           | 35 35 35 |  43.33% 100.00% 67.58% 63.50% 63.50% |  3440.0  7835.0   313.4k |    0.0%
+  Random-From-L (K=1)          |  1  4  1 |  33.33%  34.00% 29.42% 27.92% 27.92% |  3975.5   787.0    32.1k |    0.0%
+  AccRecency-Evict (K=1)       |  1  4  1 |   6.67%   7.92%  7.08%  6.75%  6.75% |  3975.5   787.0    32.1k |    0.0%
+  Hoard-All (M=4)              |  4  4  4 | 100.00% 100.00% 84.50% 80.25% 80.25% |  3975.5  1130.0    45.8k |    0.0%
+  Hoard-But-Mask (M=4,D=1)     |  4  4  1 | 100.00% 100.00% 86.92% 81.67% 81.67% |  5907.7   787.0    49.8k |  100.0%
+  Replay-Paired (K=1)          |  1  4  1 | 100.00% 100.00% 86.92% 82.83% 82.83% |  4663.5   787.0    57.3k |    0.0%
+  UCB-Unlock (K=1)             |  1  4  1 | 100.00% 100.00% 86.25% 82.17% 82.17% |  6039.5   787.0    51.0k |    0.0%
+  GenSupport-Contrast (K=1)    |  1  4  1 |  96.67%  96.67% 83.75% 79.67% 79.67% |  5987.9   787.0    50.5k |   96.7%
+  Paired Seed Diffs (TrueCert%): GenSupport - AccRecency = +72.92% [+63.67%, +82.16%]
+                                 GenSupport - Raw-r4     = +4.67% [-1.01%, +10.34%]
+                                 GenSupport - Hoard-All  = -0.58% [-6.58%, +5.41%]
+
+--- [2B] Failed-Claim, Useful-Function (Executed W1 + Real Live Z Audit, 2x2 Factorial) ---
+  [2B] W1 Exact Recovered=120/120 (acq_failed=0) | Observable Z-Claim E_fail: TrueFailDet=38/60 (intended=60), IntactFalseDet=0/60 (intended=60) | Qualifying ObsFailed-Catalyst Trials=18/60
+
+[2B] Cell1_FailedClaim_Catalyst:
+  Arm                          | PM PW DW | MotRet% Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -------------------------------------------------------------------------------------------------------------------
+  Keep-Highest-Acc (K=1)       |  1  4  1 |   0.00%   0.92%  0.92%  0.75%  0.75% |  4144.1   787.0    32.1k |    0.0%
+  Keep-Lowest-Acc (K=1)        |  1  4  1 |  40.00%  40.92% 35.83% 34.00% 34.00% |  4144.1   787.0    32.1k |    0.0%
+  Random-From-L (K=1)          |  1  4  1 |  20.00%  20.67% 17.17% 16.33% 16.33% |  3984.1   787.0    32.1k |    0.0%
+  GenSupport-Contrast (K=1)    |  1  4  1 | 100.00% 100.00% 87.92% 83.50% 83.50% |  5933.5   787.0    49.9k |  100.0%
+
+[2B] Cell2_IntactClaim_Catalyst:
+  Arm                          | PM PW DW | MotRet% Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -------------------------------------------------------------------------------------------------------------------
+  Keep-Highest-Acc (K=1)       |  1  4  1 |  40.00%  40.92% 36.83% 35.17% 35.17% |  4144.1   787.0    32.1k |    0.0%
+  Keep-Lowest-Acc (K=1)        |  1  4  1 |   0.00%   0.75%  0.67%  0.67%  0.67% |  4144.1   787.0    32.1k |    0.0%
+  Random-From-L (K=1)          |  1  4  1 |  20.00%  20.42% 17.58% 16.67% 16.67% |  3984.1   787.0    32.1k |    0.0%
+  GenSupport-Contrast (K=1)    |  1  4  1 | 100.00% 100.00% 88.92% 83.83% 83.83% |  5922.0   787.0    49.8k |  100.0%
+  [2B] 2x2 Combined Mean TrueCert%, Preserved-Claim Side-Target x Designated-Motif Roles (60 trials) & ObsFailed Catalysts:
+    Keep-Highest-Acc (K=1)      : Cell1= 0.75%, Cell2=35.17%, Comb=17.96% | Roles(FC= 0, FNC= 0, IC=12, INC=48) | ObsFailed_Cat= 0/18
+    Keep-Lowest-Acc (K=1)       : Cell1=34.00%, Cell2= 0.67%, Comb=17.33% | Roles(FC=12, FNC=48, IC= 0, INC= 0) | ObsFailed_Cat=10/18
+    Random-From-L (K=1)         : Cell1=16.33%, Cell2=16.67%, Comb=16.50% | Roles(FC= 6, FNC=22, IC= 6, INC=26) | ObsFailed_Cat= 5/18
+    GenSupport-Contrast (K=1)   : Cell1=83.50%, Cell2=83.83%, Comb=83.67% | Roles(FC=30, FNC= 0, IC=30, INC= 0) | ObsFailed_Cat=18/18
+
+  [2C] W1 Exact Recovered=120/120 (acq_failed=0)
+
+[2C] Uniform-Future Control (Executed W1; theoretical K=1 structural ceiling = 5.00%):
+  Arm                          | PM PW DW | Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -----------------------------------------------------------------------------------------------------------
+  Raw-r4 (Deep, K=0)           |  0  0  0 | 100.00% 79.50% 75.75% 75.75% |  3440.0  2516.0   100.6k |    0.0%
+  Fixed-Turan-K1               |  1  1  1 |   5.75%  4.67%  4.33%  4.33% |  3440.0   787.0    31.5k |    0.0%
+  Hoard-All (M=4)              |  4  4  4 |  19.67% 16.42% 15.58% 15.58% |  3992.7  1130.0    45.8k |    0.0%
+  UCB-Unlock (K=1)             |  1  4  1 |   5.08%  4.58%  4.25%  4.25% |  6056.7   787.0    51.0k |    0.0%
+  GenSupport-Contrast (K=1)    |  1  4  1 |   5.33%  4.92%  4.75%  4.75% |  7432.7   787.0    63.6k |    0.0%
+
+================================================================================
+MODULE 3: CONTEXTUAL ROUTING (M=16 -> K=1) & TWO-MATERIAL RECOMBINATION (30 seeds)
+================================================================================
+
+[3A]-(i) Contextual Material Routing (M=16 C_16 library supplied, uncharged; 2-contrast relative router):
+  Arm                          | PM PW DW | Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -----------------------------------------------------------------------------------------------------------
+  Random-From-M16 (D=1)        | 16 16  1 |   8.42%  7.42%  7.17%  7.17% |  3440.0   787.0    31.5k |    0.0%
+  Unconditional-K1 (M=16)      | 16 16  1 |  51.33% 45.00% 43.75% 43.75% |  4472.0   787.0   182.6k |    0.0%
+  Use-All-16 (Tight Nd=18)     | 16 16 16 | 100.00% 43.42% 41.25% 41.25% |  3120.0  3264.0   130.6k |    0.0%
+  Use-All-16 (Matched Nd=26)   | 16 16 16 | 100.00% 74.83% 70.92% 70.92% |  3440.0  3264.0   130.6k |    0.0%
+  Raw-r4 (Deep, K=0)           |  0  0  0 | 100.00% 77.25% 73.83% 73.83% |  3440.0  2516.0   100.6k |    0.0%
+  MetaRel-Router (M=16+R,D=1)  | 17 17  1 |  97.25% 84.50% 79.83% 79.83% |  8192.9   787.0   216.6k |   93.3%
+  Stage2 Propensity Audit: eps_advanced=1298, eps_evaluated=1298, logged=1298 (trailing_drained=0) | p0.5_eps=1126, coin_first_arm_a0=282/563 (50.09%)
+  Paired Seed Diffs (TrueCert%): Router - Uncond-K1       = +36.08% [+31.99%, +40.18%]
+                                 Router - Use-All-16(26)  = +8.92% [+5.23%, +12.60%]
+                                 Router - Use-All-16(18)  = +38.58% [+33.45%, +43.71%]
+
+  [3A]-(ii-a) 300-Seed E_diff Gate Unit Test (max 20 pairs/ctx): AnySlot=5/300 (1.67%, [0.71%, 3.84%]) | BothSlots=0/300 (0.00%, [0.00%, 1.26%])
+  [3A]-(ii-b) 100-Seed END-TO-END Null-Context Router Audit (full _fit_and_certify_router): DistinctProps=48/100 | AnySlot=1/100 (1.00%, [0.18%, 5.45%]) | FalseRouter=0/100 (0.00%, [0.00%, 3.70%])
+
+  [3A]-(iii) Consecutive Two-Shift Context Drift (C0 -> C1 flip -> C2 new motifs, 30 seeds):
+    R0 Cert=30/30 (Acc=83.33%) | Shift1(flip): Det=30/30, C1_PureClosed=29/30, TailCov=93.60%, TailSolveAll=76.27%, TailDepAcc=81.34% (n=29)
+    Shift2(new, bound to active C1 cert): DetAfterC1=27/30 (27/29 of C1_Closed), C2_PureRecert=27/30, TailCov=97.33%, TailSolveAll=77.33%, TailDepAcc=78.98% (n=30) | MeanTotalQ=27643.3, TermFallback=0, LifeDrained=0, EpCons=OK
+    Paired Excluded-Alternative Simulation (W_same vs W_improved): EvalHiddenAlt=3.00%->83.11% | OnPolicyTranscriptDiffs=0/30 (coupled TV=0 illustration) | Det(W_same)=0/30, Det(W_impr)=0/30
+
+--- [3B] Two-Material Synergy & Supplied-Dictionary Algebraic Recombination (n=12, s=5, r=3, 30 seeds) ---
+  [3B]-(i) Executed W1 Acquisition: exact_recovered=120/120 (acq_failed=0, charged to Pair-Synergy & Cached-4Parity)
+
+[3B]-(i) Fixed Pair-Meeting + Varying 5th Variable (Executed W1 + 18-ep Joint Probation):
+  Arm                          | PM PW DW | Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -----------------------------------------------------------------------------------------------------------
+  Raw-r3 (K=0)                 |  0  0  0 |   0.00%  0.00%  0.00%  0.00% |  2580.0   298.0     8.9k |    0.0%
+  Oracle-SinglePair {U1} (K=1) |  1  1  1 |   0.00%  0.00%  0.00%  0.00% |  2580.0   343.0    10.3k |    0.0%
+  Fixed-BestGenParity-K1(w3)   |  1  1  1 |   1.89%  1.89%  1.78%  1.78% |  2580.0   343.0    10.3k |    0.0%
+  Cached-4Parity {U1^U2}(K=1)  |  1  4  1 | 100.00% 90.89% 85.56% 85.56% |  4640.6   367.0    18.4k |    0.0%
+  Pair-Synergy {U1,U2} (K=2)   |  2  4  2 | 100.00% 91.67% 86.11% 86.11% |  4640.6   395.0    19.3k |    0.0%
+  Raw-r5 (Deep, K=0)           |  0  0  0 | 100.00% 80.67% 76.00% 76.00% |  2580.0  1585.0    47.5k |    0.0%
+
+[3B]-(ii) Supplied-Dictionary Algebraic Recombination Probe (Phase 1 not run; acquisition excluded; matched targets):
+  Arm                          | PM PW DW | Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -----------------------------------------------------------------------------------------------------------
+  Path2 Cached {AB,BC}->A^C    |  2  2  2 | 100.00% 92.11% 87.44% 87.44% |  2580.0   440.0    13.2k |    0.0%
+  Path2 Modular {A,B,C}->A^C   |  3  3  3 | 100.00% 89.00% 84.22% 84.22% |  2580.0   455.0    13.7k |    0.0%
+  Path2 Raw-r5 (Deep)->A^C     |  0  0  0 | 100.00% 82.78% 78.33% 78.33% |  2580.0  1585.0    47.5k |    0.0%
+  Path3 Cached {AB,BC,CD}->AD  |  3  3  3 |   0.00%  0.00%  0.00%  0.00% |  2580.0   527.0    15.8k |    0.0%
+  Path3 Modular {A,B,C,D}->AD  |  4  4  4 | 100.00% 89.67% 84.78% 84.78% |  2580.0   524.0    15.7k |    0.0%
+  Path3 Raw-r5 (Deep)->AD      |  0  0  0 | 100.00% 80.89% 77.44% 77.44% |  2580.0  1585.0    47.5k |    0.0%
+  Disj  Cached {A^B,C^D}->A^C  |  2  2  2 |   0.00%  0.00%  0.00%  0.00% |  2580.0   449.0    13.5k |    0.0%
+  Disj  Modular {A,B,C,D}->AC  |  4  4  4 | 100.00% 89.89% 85.44% 85.44% |  2580.0   524.0    15.7k |    0.0%
+  Disj  Raw-r5 (Deep)->A^C     |  0  0  0 | 100.00% 79.89% 76.67% 76.67% |  2580.0  1585.0    47.5k |    0.0%
+
+================================================================================
+MODULE 4: MOTIF-BLIND TRUE FORGETTING LIFECYCLE, CAPACITY SWEEP & SIMPLEWORLD (30 seeds)
+================================================================================
+
+--- [4A] Motif-Blind Lifecycle (n=16, s=4, ZERO supplied pool, ZERO teacher channel, 120 eps, drift@60) ---
+
+  Regime: Drift (U1 -> U2 @ ep60)
+    Method                       | PM  PWf DW | PreAcc% PostAcc% TailAcc% | PreFP Det/FP Delay PF->U2 |  JSON |  TotCand  vsR4 dSolv120  PostBE
+    -------------------------------------------------------------------------------------------------------------------------------------------
+    Raw-r4 (Deep-Always)         |  0  0.0  0 |  72.89%   74.94%   75.33% |  0/30  0/30    -     0/30 |  n/a  |   301.9k 1.00x   +0.00   n/a  
+    Frozen-Retention             |  1 15.1  1 |  83.17%    0.72%    0.67% |  0/30  0/30    -     0/30 |  n/a  |   100.8k 0.33x  -38.37    0/30
+    PairCount-DigNotice (OpusP2) |  1 15.0  1 |  83.67%   75.83%   83.05% |  0/30 30/30    3.8  30/30 | 30/30 |   105.2k 0.35x   +7.00   20/30
+    TrueForget-DigNotice (S54)   |  1 15.9  1 |  82.22%   69.17%   83.71% |  0/30 30/30    8.8  30/30 | 30/30 |   106.3k 0.35x   +2.13   10/30
+    Archive-Leak (AuditNegCtrl)  |  2 17.5  1 |  82.94%   68.00%   82.86% |  0/30 30/30    9.0  30/30 |  0/30 |   106.4k 0.35x   +1.87    8/30
+    (All methods pay identical 10320 queries over 120 eps; PWf = tracked logical working items [dig+pairs+ret+efail+arch, excl. utility/ledger]; TotCand = candidate scoring ops; dSolv120 = mean total true solves minus Raw-r4; PostBE = first post-shift tie/lead vs Raw-r4 at ep in [drift+10,120], not necessarily sustained.)
+
+  Regime: Null-Stationary (U1 fixed)
+    Method                       | PM  PWf DW | PreAcc% PostAcc% TailAcc% | PreFP Det/FP Delay PF->U2 |  JSON |  TotCand  vsR4 dSolv120  PostBE
+    -------------------------------------------------------------------------------------------------------------------------------------------
+    Raw-r4 (Deep-Always)         |  0  0.0  0 |  74.28%   74.67%   75.33% |  n/a   0/30    -     n/a  |  n/a  |   301.9k 1.00x   +0.00   n/a  
+    Frozen-Retention             |  1 13.7  1 |  82.94%   83.78%   83.52% |  n/a   0/30    -     n/a  |  n/a  |    99.7k 0.33x  +10.67   n/a  
+    PairCount-DigNotice (OpusP2) |  1 13.6  1 |  82.33%   83.89%   83.14% |  n/a   2/30    -     n/a  |   2/2 |   100.3k 0.33x  +10.37   n/a  
+    TrueForget-DigNotice (S54)   |  1 13.5  1 |  83.39%   82.50%   82.10% |  n/a   0/30    -     n/a  |  n/a  |    99.1k 0.33x  +10.17   n/a  
+    Archive-Leak (AuditNegCtrl)  |  2 13.5  1 |  80.06%   82.83%   82.38% |  n/a   0/30    -     n/a  |  n/a  |    99.2k 0.33x   +8.37   n/a  
+    (All methods pay identical 10320 queries over 120 eps; PWf = tracked logical working items [dig+pairs+ret+efail+arch, excl. utility/ledger]; TotCand = candidate scoring ops; dSolv120 = mean total true solves minus Raw-r4; PostBE = first post-shift tie/lead vs Raw-r4 at ep in [drift+10,120], not necessarily sustained.)
+
+--- [4B]-(i) Motif-Blind Fixed Turan Prefix Capacity x Discovery Budget Sweep (n=16, s=4, r=3, 30 seeds) ---
+
+  Discovery Budget N_d = 18 (N_c = 60, 30 unseen eps/seed, TotalQ=2340 for all rows; fixed/supplied dictionaries uncharged):
+    Dictionary                | PM DW Cands/e | P(U in L) Struct% P(TC|SE)    P(TC|UinL)    P(TC|Uout) | TrueCert%
+    --------------------------------------------------------------------------------------------------------------
+    Fixed-Turan M= 0          |  0  0     696 |     0.00%   0.00%     n/a       n/a       0.00% (n=30) |     0.00%
+    Fixed-Turan M= 1          |  1  1     787 |     0.00%   5.00%   60.00%      n/a       3.00% (n=30) |     3.00%
+    Fixed-Turan M= 2          |  2  2     865 |     6.67%  14.11%   61.42% 58.33% (n= 2)  5.12% (n=28) |     8.67%
+    Fixed-Turan M= 4          |  4  4     986 |     6.67%  19.78%   52.81% 55.00% (n= 2)  7.26% (n=28) |    10.44%
+    Fixed-Turan M= 8          |  8  8    1294 |     6.67%  31.67%   52.63% 46.67% (n= 2) 14.52% (n=28) |    16.67%
+    Fixed-Turan M=16          | 16 16    1974 |    13.33%  58.44%   45.44% 47.50% (n= 4) 23.33% (n=26) |    26.56%
+    Fixed-Turan M=24          | 24 24    3489 |    13.33%  72.11%   41.45% 42.50% (n= 4) 27.95% (n=26) |    29.89%
+    Fixed-Turan M=35          | 35 35    7835 |    23.33% 100.00%   32.89% 35.71% (n= 7) 32.03% (n=23) |    32.89%
+    Raw-r4 (Deep, M=0)        |  0  0    2516 |      n/a  100.00%   43.00%      n/a           n/a      |    43.00%
+    Oracle-K1 (U* supplied)   |  1  1     787 |   100.00% 100.00%   61.00% 61.00% (n=30)      n/a      |    61.00%
+
+  Discovery Budget N_d = 26 (N_c = 60, 30 unseen eps/seed, TotalQ=2580 for all rows; fixed/supplied dictionaries uncharged):
+    Dictionary                | PM DW Cands/e | P(U in L) Struct% P(TC|SE)    P(TC|UinL)    P(TC|Uout) | TrueCert%
+    --------------------------------------------------------------------------------------------------------------
+    Fixed-Turan M= 0          |  0  0     696 |     0.00%   0.00%     n/a       n/a       0.00% (n=30) |     0.00%
+    Fixed-Turan M= 1          |  1  1     787 |     0.00%   4.11%   67.57%      n/a       2.78% (n=30) |     2.78%
+    Fixed-Turan M= 2          |  2  2     865 |     0.00%   7.78%   80.00%      n/a       6.22% (n=30) |     6.22%
+    Fixed-Turan M= 4          |  4  4     986 |     3.33%  15.56%   84.29% 86.67% (n= 1) 10.57% (n=29) |    13.11%
+    Fixed-Turan M= 8          |  8  8    1294 |     3.33%  28.89%   73.46% 83.33% (n= 1) 19.08% (n=29) |    21.22%
+    Fixed-Turan M=16          | 16 16    1974 |    10.00%  51.22%   79.61% 74.44% (n= 3) 37.04% (n=27) |    40.78%
+    Fixed-Turan M=24          | 24 24    3489 |    13.33%  73.67%   71.95% 72.50% (n= 4) 50.00% (n=26) |    53.00%
+    Fixed-Turan M=35          | 35 35    7835 |    20.00% 100.00%   64.78% 68.33% (n= 6) 63.89% (n=24) |    64.78%
+    Raw-r4 (Deep, M=0)        |  0  0    2516 |      n/a  100.00%   75.56%      n/a           n/a      |    75.56%
+    Oracle-K1 (U* supplied)   |  1  1     787 |   100.00% 100.00%   81.67% 81.67% (n=30)      n/a      |    81.67%
+
+--- [4B]-(ii) SimpleWorld Control (n=16, s=2 <= r=3, 30 eps/seed, 30 seeds) ---
+
+[4B]-(ii) SimpleWorld (s=2 <= r=3; supplied materials, uncharged monitoring):
+  Arm                          | PM PW DW | Struct%  Prop%   G_R%  True% |  TotalQ TestC/e  TotCand | SelCert
+  -----------------------------------------------------------------------------------------------------------
+  Raw-r3 (K=0, minimal)        |  0  0  0 | 100.00% 87.67% 84.44% 84.44% |  2580.0   696.0    20.9k |    0.0%
+  Carry-K1 (1 material)        |  1  1  1 | 100.00% 87.33% 83.78% 83.78% |  2580.0   787.0    23.6k |    0.0%
+  Carry-M4 (4 materials)       |  4  4  4 | 100.00% 83.78% 79.22% 79.22% |  2580.0  1130.0    33.9k |    0.0%
+  Carry-M16 (16 materials)     | 16 16 16 | 100.00% 73.78% 70.67% 70.67% |  2580.0  3264.0    97.9k |    0.0%
+  Raw-r4 (Deep, K=0)           |  0  0  0 | 100.00% 79.22% 74.89% 74.89% |  2580.0  2516.0    75.5k |    0.0%
+
+================================================================================
+STUDY 54 COMPLETE | Mode=HELD-OUT | SeedOffset=540000 | Elapsed=140.34s
+================================================================================
