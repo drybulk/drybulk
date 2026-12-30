@@ -1,0 +1,188 @@
+Study 52 Experiments — mode=HELD-OUT, seed_offset=520000, Python 3.12.16
+==============================================================================
+MODULE 1: EXACT FRACTION & COMBINATORIAL FINITE FIXTURES (THEOREMS 52.1-52.3)
+==============================================================================
+
+[1A] Theorem 52.1 — Bidirectional Support Duality, Global-Shift Confound & Matched Control
+  1A-1 Upward mirror (premise-only TV=0, forced-decision worst err>=1/2): eta=0: M=2 TV=1 / M=4 TV=1 | eta=1/10: M=2 TV=4/5 / M=4 TV=13/15 | eta=1/2: M=2 TV=0 / M=4 TV=1/3
+  1A-2 Global-shift confound (W_comove vs W_global): Delta-only TV=0 | paired (Delta,ctrl) TV=1-2*eta (eta=1/10 -> 4/5)
+
+[1B] Theorem 52.2 — Lifetime Spending Ceiling, Temporal Randomization & Heterogeneous Noise
+  1B-1 Union-bound ceiling (m=18, E_max=32678.097, alpha=0.05): Geom=7 | Poly=39 | UnivUB=1633
+       Min all-positive pairs j=1..10: Geom=[7, 9, 11, 12, 14, 16, 18, 20, 21, 23] | Poly=[7, 9, 10, 11, 12, 13, 13, 13, 14, 14]
+  1B-2 Temporal order: Periodic+RandCoin P(+|!=0)=1/2 | CarryoverCE P(+|!=0)=1 | SharedCoin2Bets E=2 vs 1Bet E=1
+  1B-3 Heterogeneous noise (W0 vs W1 on B, TV=1-(1-e)^k-e^k): k=1 TV=0 (certFP=0.625723, gatedFP=0.250289) | k=2 TV=12/25 | k=3 TV=18/25
+
+[1C] Theorem 52.3 — Shared-Noise TV Dichotomy, Fixed-Null Equality & W>=2 Discovery
+  1C-1 Deterministic informative TV rigidity (n=1..3): exact | Flip-crossing (0.1/0.9): TV 0 -> 16/25
+  1C-2 Latent-mixture TV escape: nuisance51 11/16->89/128->359/512 | audit-IV 11/16->67/96 | Fixed-Null n=1 E[log BF]=0
+  1C-3 W=2 discovery: pooled-cancellation (0.9,0.1)/(0.1,0.9) & coord-sort-miss fixture BOTH solved exact by fixed-label generator!
+
+[1D] BeliefTrack Exact Joint-State Oracle, Stationary Guards & DAG Topological Invariants
+  1D-1 255v265 P(0)=0.00742476 | Joint-HMM oracle (t=0,3->10) err=5.55e-17 | StatGuard=OK | BackTimeGuard=OK | 2000-read=OK | Replay=0-delta
+  1D-2 DAG invariants: CycleReject=OK | Diamond(fwd==rev)=OK | Depth4=OK | CoParent=OK | OneDisc=OK | GainBlock=OK | MixedReval=OK | RevalGainBlock=OK | BranchSplit=OK | Reconverge=OK | ReinstChildGain=OK | AssistFlip=OK | SnapRestoreGain=OK | MultiCtx=OK
+
+==============================================================================
+MODULE 2: DOWNWARD REVISION -> UPWARD SUPPORT INVALIDATION & MATCHED-CONTROL RE-INQUIRY
+==============================================================================
+
+[2A-2F] 7-Regime Support-Shift Attribution (30 seeds, N=162 [locked HO=24], off-grid eta1=0.09, eta2=0.05)
+  Regime                    | Policy               |   HO_Acc(SE) |   Cov | ShiftHO | ReAff |  Retr | BakAct | PostQ
+  2A_Decouple_NoBackup      | BlindTrust-S51       |  50.7± 0.6% |  100% |    4.4% |  0/30 |  0/30 |  0/30 |   0.0
+  2A_Decouple_NoBackup      | BlindRetract         |  52.5± 3.7% |    0% |   55.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2A_Decouple_NoBackup      | StaleSnapshot        |  97.2± 0.6% |  100% |   97.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2A_Decouple_NoBackup      | RandChildProbe       |  51.5± 3.2% |   27% |   40.8% |  8/30 | 22/30 |  0/30 |  20.0
+  2A_Decouple_NoBackup      | RandChild-MatchRule  |  53.3± 3.3% |   10% |   51.9% |  3/30 | 27/30 |  0/30 |  33.5
+  2A_Decouple_NoBackup      | SupportGraph-Matched |  52.5± 3.7% |    0% |   55.0% |  0/30 | 30/30 |  0/30 |  33.3
+  2A_Decouple_WithBackup    | BlindTrust-S51       |  50.7± 0.6% |  100% |    4.4% |  0/30 |  0/30 | 29/30 |   0.0
+  2A_Decouple_WithBackup    | BlindRetract         |  52.5± 3.7% |    0% |   55.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2A_Decouple_WithBackup    | StaleSnapshot        |  97.2± 0.6% |  100% |   97.5% |  0/30 |  0/30 | 29/30 |   0.0
+  2A_Decouple_WithBackup    | RandChildProbe       |  87.4± 3.5% |   81% |   79.0% | 11/30 | 19/30 | 27/30 |  20.0
+  2A_Decouple_WithBackup    | RandChild-MatchRule  |  93.5± 2.6% |   95% |   92.5% |  1/30 | 29/30 | 29/30 |  35.2
+  2A_Decouple_WithBackup    | SupportGraph-Matched |  94.3± 2.5% |   97% |   93.9% |  0/30 | 30/30 | 29/30 |  33.3
+  2B_CoMove_WithBackup      | BlindTrust-S51       |  96.2± 0.8% |  100% |   95.6% |  0/30 |  0/30 | 29/30 |   0.0
+  2B_CoMove_WithBackup      | BlindRetract         |  47.5± 3.7% |    0% |   45.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2B_CoMove_WithBackup      | StaleSnapshot        |  49.7± 0.6% |  100% |    2.5% |  0/30 |  0/30 | 29/30 |   0.0
+  2B_CoMove_WithBackup      | RandChildProbe       |  96.2± 0.8% |  100% |   95.6% | 30/30 |  0/30 |  0/30 |  20.0
+  2B_CoMove_WithBackup      | RandChild-MatchRule  |  94.7± 1.8% |  100% |   92.2% | 29/30 |  1/30 |  1/30 |  24.7
+  2B_CoMove_WithBackup      | SupportGraph-Matched |  96.2± 0.8% |  100% |   95.6% | 30/30 |  0/30 |  0/30 |  24.8
+  2C_GlobalShift_Confound   | BlindTrust-S51       |  72.4± 0.7% |  100% |   95.6% |  0/30 |  0/30 |  0/30 |   0.0
+  2C_GlobalShift_Confound   | BlindRetract         |  45.0± 7.3% |    0% |   45.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2C_GlobalShift_Confound   | StaleSnapshot        |  25.8± 0.8% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2C_GlobalShift_Confound   | RandChildProbe       |  51.8± 6.0% |   37% |   60.6% | 11/30 | 19/30 |  0/30 |  20.0
+  2C_GlobalShift_Confound   | RandChild-MatchRule  |  45.0± 7.3% |    0% |   45.0% |  0/30 | 30/30 |  0/30 |  35.6
+  2C_GlobalShift_Confound   | SupportGraph-Matched |  45.0± 7.3% |    0% |   45.0% |  0/30 | 30/30 |  0/30 |  33.3
+  2D_PartialCoMove_50pct    | BlindTrust-S51       |  73.5± 0.6% |  100% |   50.0% |  0/30 |  0/30 |  0/30 |   0.0
+  2D_PartialCoMove_50pct    | BlindRetract         |  50.0± 0.0% |    0% |   50.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2D_PartialCoMove_50pct    | StaleSnapshot        |  73.3± 0.5% |  100% |   49.7% |  0/30 |  0/30 |  0/30 |   0.0
+  2D_PartialCoMove_50pct    | RandChildProbe       |  72.1± 1.2% |   93% |   50.0% | 28/30 |  2/30 |  0/30 |  20.0
+  2D_PartialCoMove_50pct    | RandChild-MatchRule  |  66.0± 2.1% |   67% |   51.1% | 20/30 | 10/30 |  0/30 |  29.0
+  2D_PartialCoMove_50pct    | SupportGraph-Matched |  50.8± 0.8% |    3% |   50.0% |  1/30 | 29/30 |  0/30 |  33.1
+  2E_SilentTargetDrift_Ctrl | BlindTrust-S51       |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2E_SilentTargetDrift_Ctrl | BlindRetract         |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2E_SilentTargetDrift_Ctrl | StaleSnapshot        |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2E_SilentTargetDrift_Ctrl | RandChildProbe       |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2E_SilentTargetDrift_Ctrl | RandChild-MatchRule  |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2E_SilentTargetDrift_Ctrl | SupportGraph-Matched |   2.8± 0.6% |  100% |    2.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2F_ShiftLockedOnly_NoPrb  | BlindTrust-S51       |  50.7± 0.6% |  100% |    4.4% |  0/30 |  0/30 |  0/30 |   0.0
+  2F_ShiftLockedOnly_NoPrb  | BlindRetract         |  52.5± 3.7% |    0% |   55.0% |  0/30 | 30/30 |  0/30 |   0.0
+  2F_ShiftLockedOnly_NoPrb  | StaleSnapshot        |  97.2± 0.6% |  100% |   97.5% |  0/30 |  0/30 |  0/30 |   0.0
+  2F_ShiftLockedOnly_NoPrb  | RandChildProbe       |  50.7± 0.6% |  100% |    4.4% | 30/30 |  0/30 |  0/30 |  20.0
+  2F_ShiftLockedOnly_NoPrb  | RandChild-MatchRule  |  50.7± 0.6% |  100% |    4.4% | 30/30 |  0/30 |  0/30 |  20.6
+  2F_ShiftLockedOnly_NoPrb  | SupportGraph-Matched |  52.5± 3.7% |    0% |   55.0% |  0/30 | 30/30 |  0/30 |   0.0
+  Coupled premise-stream bit-for-bit identity (2A_WithBackup == 2B_WithBackup): 30/30 PASS
+
+[2G] Irrelevant/Fiber-Preserving Unit Check & Graph-Native 3-Node Cascade (Ra -> Rm -> Ry, 30 seeds)
+  Unit checks: Unrelated R_irr shift -> 0 flagged (0 q) | Fiber-preserving shift (0->1 in {0,1}) -> 0 flagged (0 q)
+  3-Node Cascade (Ra->Rm->Ry, init=82/90, both_flagged=82/82):
+    Case A1 (Rm intact, clean Rm @0.00): Reinst=29/29 | Ry_PostQ= 0.0 | PreRm(0q)_Cov= 0.0% Acc= 50.0% | PremiseAssist(+72q@0.09,post-prop): Surv=11/29 HO= 68.8%
+    Case A2 (Rm intact, noisy 1q @0.05): Reinst= 3/28 | Ry_PostQ= 4.1 | PreRm(0q)_Cov= 0.0% Acc= 50.0% | PremiseAssist(+72q@0.09,post-prop): Surv= 3/28 HO= 55.4%
+    Case B  (Rm&Ry co-mv, noisy @0.05) : ReAff =24/25 | Ry_PostQ=26.6 | Ry_HO= 95.0%
+
+==============================================================================
+MODULE 3: STRUCTURAL REVERSE REVISION (NO raux!) & BEYOND 8-CELL DISCOVERY
+==============================================================================
+[3-Unit] Coupled (S_N x S_K x S_M) equivariance (8 relabelings on 9-cell 3x3), None-prop & d_c=0 abstain: PASS (0-delta, ne=1)
+[3-Unit-Scope] Mixed-transition partial rev (0->1 ok, 1->0 blocked) & tied-Rb fallback preservation: PASS
+
+[3A] Structural Reverse Revision of Pre-Installed Precursor Rule L1 (NO raux, 30 seeds, off-grid eta1=0.09, eta2=0.05)
+  Regime SparseExc_PassiveR2 (cost=passive_r2, budget=50, shared_anc=18, n=30):
+    NoRevision          : RuleRev= 0/30 | R1_HO= 87.8± 0.4% | R2_HO= 86.1± 0.8% | Q(R1/Tot)= 0.0/ 0.0
+    UnitOnlyRev-S51     : RuleRev= 0/30 | R1_HO= 87.8± 0.4% | R2_HO= 86.1± 0.8% | Q(R1/Tot)=33.2/33.2
+    SourceOnly-Uniform  : RuleRev=10/30 | R1_HO= 91.1± 1.1% | R2_HO= 89.0± 1.3% | Q(R1/Tot)=26.3/26.3
+    SourceOnly-XStrat   : RuleRev=14/30 | R1_HO= 92.6± 1.1% | R2_HO= 90.2± 1.4% | Q(R1/Tot)=33.7/33.7
+    StructRev-CollProp  : RuleRev=25/30 | R1_HO= 96.5± 0.8% | R2_HO= 94.5± 1.4% | Q(R1/Tot)=39.7/39.7
+    Paired R2_HO diffs (seed SE): StructRev - UnitOnly = +8.43±0.82%p | StructRev - SourceXStrat = +4.26±0.99%p
+  Regime DenseExc_EqualTotal (cost=equal_total, budget=72, shared_anc=18, n=30):
+    NoRevision          : RuleRev= 0/30 | R1_HO= 66.0± 0.3% | R2_HO= 59.2± 1.9% | Q(R1/Tot)= 0.0/ 0.0
+    UnitOnlyRev-S51     : RuleRev= 0/30 | R1_HO= 66.0± 0.3% | R2_HO= 59.2± 1.9% | Q(R1/Tot)=22.0/58.0
+    SourceOnly-Uniform  : RuleRev=27/30 | R1_HO= 84.1± 1.3% | R2_HO= 71.7± 3.6% | Q(R1/Tot)=64.3/64.3
+    SourceOnly-XStrat   : RuleRev=27/30 | R1_HO= 84.3± 1.4% | R2_HO= 71.1± 3.9% | Q(R1/Tot)=65.1/65.1
+    StructRev-CollProp  : RuleRev= 2/30 | R1_HO= 67.5± 1.0% | R2_HO= 59.9± 2.1% | Q(R1/Tot)=16.2/52.2
+    Paired R2_HO diffs (seed SE): StructRev - UnitOnly = +0.74±0.74%p | StructRev - SourceXStrat = -11.20±2.43%p
+  Regime Idiosyncratic_NonX (cost=passive_r2, budget=50, shared_anc=18, n=30):
+    NoRevision          : RuleRev= 0/30 | R1_HO= 87.5± 0.7% | R2_HO= 87.1± 0.7% | Q(R1/Tot)= 0.0/ 0.0
+    UnitOnlyRev-S51     : RuleRev= 0/30 | R1_HO= 87.5± 0.7% | R2_HO= 87.1± 0.7% | Q(R1/Tot)=31.0/31.0
+    SourceOnly-Uniform  : RuleRev= 0/30 | R1_HO= 87.5± 0.7% | R2_HO= 87.1± 0.7% | Q(R1/Tot)=20.1/20.1
+    SourceOnly-XStrat   : RuleRev= 0/30 | R1_HO= 87.5± 0.7% | R2_HO= 87.1± 0.7% | Q(R1/Tot)=19.1/19.1
+    StructRev-CollProp  : RuleRev= 0/30 | R1_HO= 87.5± 0.7% | R2_HO= 87.1± 0.7% | Q(R1/Tot)=21.2/21.2
+    Paired R2_HO diffs (seed SE): StructRev - UnitOnly = +0.00±0.00%p | StructRev - SourceXStrat = +0.00±0.00%p
+
+[3B/3C] Unified Blame Attribution: H_new_rift (3B) vs Source-Vanished Oracle=None (3C) (30 seeds each)
+  3B_H_new_RiftOnRc       : SourceAbstain= 0/30 | FalseUpstreamRewrite= 2/30 | R2_SplitCert=30/30 | HO_R1= 94.9% | HO_R2= 92.1%
+  3C_H_vanished_NoSource  : SourceAbstain=30/30 | FalseUpstreamRewrite= 0/30 | R2_SplitCert=30/30 | HO_R1= 96.2% | HO_R2= 95.2%
+
+[3D] Beyond 8-Cell Cliff (Fixed-Label O(c*W) Cell-Assign + Pooled Rerank) & Coupled SimpleWorld Control (30 seeds)
+  3x3_Eq_9cells_Clean   : Cert=30/30 | HO_FallMaj=100.0± 0.0% | AvgCandsEval= 1.0 (vs 2^(c-1)-1=255)
+  3x3_Eq_9cells_Noisy   : Cert=30/30 | HO_FallMaj=100.0± 0.0% | AvgCandsEval= 1.9 (vs 2^(c-1)-1=255)
+  4x4_Eq_16cells_Clean  : Cert=30/30 | HO_FallMaj=100.0± 0.0% | AvgCandsEval= 1.0 (vs 2^(c-1)-1=32767)
+  4x4_Eq_16cells_Noisy  : Cert=30/30 | HO_FallMaj= 99.6± 0.3% | AvgCandsEval= 2.7 (vs 2^(c-1)-1=32767)
+  SimpleWorld (R2 indep R1, coupled noise): Direct-RawLookup Acc= 97.5%, Q=48, ObjMem=3428 B | SupportGraph Acc= 97.5%, Q=72, ObjMem=152929 B
+
+==============================================================================
+MODULE 4: CLOSED-LOOP INQUIRY, SINGLE-TRACK BELIEF CLOCK & LIFETIME BOUNDARIES
+==============================================================================
+
+[4A-1] Short-Budget Closed-Loop Inquiry Alarm Rates (B=4,6,10; proposal/alarm ONLY, 40 seeds; 2x2 Prior x Cap)
+  World: AlignedRareRift
+    B= 4 | B-Rand=11/40 | A-Pure=40/40 | A-Bal=38/40 | B-Cell=24/40 | A-Cell=38/40 | B-Cap=34/40 | A-Cap=39/40
+    B= 6 | B-Rand=18/40 | A-Pure=40/40 | A-Bal=40/40 | B-Cell=40/40 | A-Cell=40/40 | B-Cap=40/40 | A-Cap=39/40
+    B=10 | B-Rand=32/40 | A-Pure=40/40 | A-Bal=40/40 | B-Cell=40/40 | A-Cell=40/40 | B-Cap=40/40 | A-Cap=40/40
+  World: DisjointBlockRareRift
+    B= 4 | B-Rand=16/40 | A-Pure= 0/40 | A-Bal= 7/40 | B-Cell=27/40 | A-Cell=23/40 | B-Cap=34/40 | A-Cap=27/40
+    B= 6 | B-Rand=23/40 | A-Pure= 0/40 | A-Bal=16/40 | B-Cell=38/40 | A-Cell=40/40 | B-Cap=40/40 | A-Cap=40/40
+    B=10 | B-Rand=28/40 | A-Pure= 0/40 | A-Bal=23/40 | B-Cell=40/40 | A-Cell=40/40 | B-Cap=40/40 | A-Cap=40/40
+  World: NullNoRift_Control
+    B= 4 | B-Rand= 0/40 | A-Pure= 0/40 | A-Bal= 0/40 | B-Cell= 0/40 | A-Cell= 0/40 | B-Cap= 0/40 | A-Cap= 0/40
+    B= 6 | B-Rand= 0/40 | A-Pure= 0/40 | A-Bal= 0/40 | B-Cell= 0/40 | A-Cell= 0/40 | B-Cap= 0/40 | A-Cap= 1/40
+    B=10 | B-Rand= 0/40 | A-Pure= 1/40 | A-Bal= 0/40 | B-Cell= 0/40 | A-Cell= 0/40 | B-Cap= 1/40 | A-Cap= 0/40
+  ObsA real W2 AND learned & certified: 360/360
+
+[4A-2] Full Closed-Loop Inquiry -> Discovery -> Fresh Cert -> Locked HO (B_disc=12 + cert<=14p, 30 seeds, shared base_pred; S1=matched A1=40 vs S2=shared-lifetime A2=120)
+  World: AlignedRareRift
+    ObsB-Rand              [S1:A=40 ]: Prop=29/30 | Cert=28/30 | AvgFreshPairs=12.8 | Locked_HO= 98.3± 1.2%
+    ObsA-PureCross         [S1:A=40 ]: Prop=30/30 | Cert= 0/30 | AvgFreshPairs=20.0 | Locked_HO= 75.0± 0.0%
+    ObsA-Balanced          [S1:A=40 ]: Prop=30/30 | Cert=27/30 | AvgFreshPairs=12.0 | Locked_HO= 95.8± 1.7%
+    ObsB-CellConfirm       [S1:A=40 ]: Prop=30/30 | Cert= 7/30 | AvgFreshPairs=15.1 | Locked_HO= 80.8± 2.0%
+    ObsA-PriorCellConf     [S1:A=40 ]: Prop=30/30 | Cert= 3/30 | AvgFreshPairs=19.2 | Locked_HO= 76.7± 1.2%
+    ObsB-CapCell           [S1:A=40 ]: Prop=30/30 | Cert=30/30 | AvgFreshPairs=14.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCapCell      [S1:A=40 ]: Prop=30/30 | Cert=30/30 | AvgFreshPairs=14.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCapCell(S2)  [S2:A=120]: Prop=30/30 | Cert=30/30 | AvgFreshPairs=14.0 | Locked_HO=100.0± 0.0%
+  World: DisjointBlockRareRift
+    ObsB-Rand              [S1:A=40 ]: Prop=30/30 | Cert=28/30 | AvgFreshPairs=13.2 | Locked_HO= 98.3± 1.2%
+    ObsA-PureCross         [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO= 75.0± 0.0%
+    ObsA-Balanced          [S1:A=40 ]: Prop=24/30 | Cert=24/30 | AvgFreshPairs=10.8 | Locked_HO= 95.0± 1.9%
+    ObsB-CellConfirm       [S1:A=40 ]: Prop=30/30 | Cert= 7/30 | AvgFreshPairs=14.7 | Locked_HO= 80.8± 2.0%
+    ObsA-PriorCellConf     [S1:A=40 ]: Prop=30/30 | Cert= 8/30 | AvgFreshPairs= 6.5 | Locked_HO= 81.7± 2.1%
+    ObsB-CapCell           [S1:A=40 ]: Prop=29/30 | Cert=29/30 | AvgFreshPairs=13.5 | Locked_HO= 99.2± 0.8%
+    ObsA-PriorCapCell      [S1:A=40 ]: Prop=30/30 | Cert=30/30 | AvgFreshPairs=14.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCapCell(S2)  [S2:A=120]: Prop=30/30 | Cert=30/30 | AvgFreshPairs=14.0 | Locked_HO=100.0± 0.0%
+  World: NullNoRift_Control
+    ObsB-Rand              [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsA-PureCross         [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsA-Balanced          [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsB-CellConfirm       [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCellConf     [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsB-CapCell           [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCapCell      [S1:A=40 ]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+    ObsA-PriorCapCell(S2)  [S2:A=120]: Prop= 0/30 | Cert= 0/30 | AvgFreshPairs= 0.0 | Locked_HO=100.0± 0.0%
+
+[4B-1] Unified Single-Track BeliefTrack (Exact Joint HMM): Prefix-Length Recovery Lag (T_stat=4..10000)
+  Static-Grid(p_sw=0.0)      : Recovery lag -> T=4:3obs | T=255:2obs | T=1000:3obs | T=5000:8obs | T=10000:15obs | Stationary(260,5%err) P(0)=0.9739
+  Markov-ReEntry(p_sw=0.005) : Recovery lag -> T=4:3obs | T=255:2obs | T=1000:2obs | T=5000:2obs | T=10000:2obs | Stationary(260,5%err) P(0)=0.9080
+
+[4B-2] Lifetime Spending Reachability (m=18), 500-Seed Slot-1 Null Check, Temporal & Heterogeneous Boundaries
+  Threshold reachability check (m=18, independent epochs): Geometric=7 (dies@8) | Polynomial=39 (dies@40)
+  500-Seed Slot-1 Null Unstruct_50_50  (Poly A1=40, lvl=0.025): FP =   0/500 (  0.0% [  0.0%,   0.8%]) | FP|P1 = 0/146
+  500-Seed Slot-1 Null Unstruct_75_25  (Poly A1=40, lvl=0.025): FP =   0/500 (  0.0% [  0.0%,   0.8%]) | FP|P1 = 0/76
+  Temporal Y(t)=t mod 2 (60 seeds): Unrandomized=60/60 | RandomizedOrder=1/60 | CarryoverCE(Rand)=57/60
+  Heterogeneous noise (60 seeds): k=1 W0-FP=36/60 (exact=0.6257) | shared k=5 classifier: W0->Noisy=60/60, W1(eta=0)->Latent=60/60, W1(eta=0.02)->Latent=56/60
+
+[4B-3] Autonomous Drift Detection (NO external epoch signal, 30 seeds each; true n=30 unconditional + conditional HO)
+  Switch_Law1_to_Law2   : Init=29/30 | DriftDet=29/29 | Slot2Cert=22/29 | Uncond_HO(n=30)= 85.8% | Cond_HO= 98.9% (n=22)
+  Null_Stationary_Law1  : Init=27/30 | DriftDet= 0/27 | Slot2Cert= 0/27 | Uncond_HO(n=30)= 95.0% | Cond_HO=  n/a
+  Deterministic exhausted-pool rejection (including record_revealed=False has_obs guard): PASS (0 pairs, UNCERTIFIED)
+
+==============================================================================
+Study 52 COMPLETE in 158.70s (seed_offset=520000, mode=HELD-OUT)
+==============================================================================
