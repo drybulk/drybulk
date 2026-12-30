@@ -1,0 +1,151 @@
+==============================================================================
+Study 53: Discovering Support Relations (seed_offset=530000, mode=HELD-OUT)
+Provenance: sha256=a332f7ba91c4375b7ae02e86c09174e2e1331f5741b62e16f902a6dce8fb945a | python=3.12.16 | argv=['--held-out']
+==============================================================================
+==============================================================================
+MODULE 1: EXACT FOUNDATIONS, HALLWAY GIFTS I-III & A1-A9 REGRESSION AUDIT
+==============================================================================
+
+[1A] Theorem 53.1(a) Exact Forward Likelihood vs 1-Tick Brute-Force HMM & Time Alignment
+  1-tick HMM max rel error : M=2:4.65e-15 | M=3:7.05e-15 | M=4:5.87e-15 (PASS)
+  Static dt=0 max abs err  : 3.55e-15 | Long silence dt=5000 max|P-1/3|=3.12e-10 (PASS)
+  Endpoint alignment checks: snap={(0,): 0, (1,): 1} | missing_snap->None=True (PASS)
+
+[1B] Exact Fraction Proofs: Hallway Gifts I-III, Thm 53.3(a)-(b), & Noiseless Finite-Urn WOR
+  Gift I  : q3=0.022842, (1-q3)^N: N=24:0.5743 N=100:0.0992 N=1000:9.22e-11 | HiddenExc TV=1458/3125<=16/25 (PASS)
+  Gift II : Coarsened diffs=[Fraction(11, 25), Fraction(-1, 25)] | TV(D1)=0 -> TV(D1,D2)=11/500 (BayesAcc 50.0%->51.1%, PASS)
+  Gift III: J-interval LBs(p1=0.9)={10: 9, 100: 13, 1000: 17, 10000: 21, 1000000: 29} | N=1(eta=0.25) j=1000 n=135 exact_err=2.136e-10<=alpha_j=4.995e-08 (PASS)
+  Thm 53.3: DoubleCount(rho=4/5): q=16/17, ex1CoordBrier=144/7225 (0.019931), exKL=0.114740 nats (PASS)
+  Thm 53.3: SingleRead Cov(a=.85,eta=.10)=441/10000 (0.04410) vs SplitRead Cov=0 | Noiseless WOR Urn FP=  0/400 (  0.0% [  0.0%,   1.0%])
+
+[1C] Hallway 053 Regression Audit (A1-A9), Lifecycle Security & S_2/S_3 Posterior Equivariance
+  A1 (3rd-label K=3)   : det clean_cert=False missing_lbl_cert=False (PASS) | 30-seed noisy5% FP=0/30
+  A3 (Direct+Rel odds) : 1-wrong-read P(0)=0.6467 MAP=0 | 2-reads P(0)=0.3468 MAP=1 (PASS)
+  A4 (Silent clock)    : soft P(0) t=10:0.4702 -> t=20:0.5105 | stale_snaps_after_update=0 (PASS)
+  A5 (O(1) table mem)  : t=100..5000 instance=5964 B constant (shared const table=305688 B, PASS)
+  A6 (Timed discovery) : dt=500 re-observed discovery recovered {(0,): 0, (1,): 1}, errs=0 (PASS)
+  A7 (Equivariance)    : S_2xS_2=4/4 (err=0.0e+00) | S_3xS_3=36/36 (err=1.0e-17) | tie->None=True (PASS)
+  A8 (Scope fail-close): det(seed=1337) v0=(8, 16) v1=(16, 16) OOS=16/16 In=16/16 unmapped/inact=PASS | 30-seed stoch cert=30/30 abst=30/30
+  Sec (14x Lifecycle)  : 14/14 (PASS) [01_uncert_shadow=OK,02_cert_wrong_map=OK,03_shadow_cycle_tx=OK,04_downstream_and_owner_contrast_fail_closed=OK,05_supp_target_owner=OK,06_stale_supp_ver=OK,07_supp_and_scope_cycle=OK,08_retracted_react=OK,09_single_use_and_reasons=OK,10_reset_incl_shadow_hop=OK,11_inact_owner_scope_cyc=OK,12_protected_ledger_and_transfer=OK,13_upver_4cert_mut_and_split_contract=OK,14_trig_prec_and_routing=OK]
+  Sec13 (58x Details) : 58/58 (PASS) [stale_scope_parent_upstream_rejected=OK,stale_pred_parent_upstream_rejected=OK,support_contrast_transient_mut_refused=OK,predictive_transient_mut_refused=OK,retraction_excludes_scope_disc=OK,retraction_transient_mut_refused=OK,split_same_edge_rejected=OK,split_scoped_edge_rejected=OK,split_equiv_threshold_write_refused=OK,split_dep_threshold_write_refused=OK,split_loop_exit_mutation_refused=OK,split_confounded_diagnostic_only=OK,uncertain_parent_hard_vs_soft_gap=OK,split_diff_child_rejected=OK,fusion_gate_open_invalidates_downstream=OK,fusion_gate_close_invalidates_downstream=OK,fusion_gate_mid_callback_refused=OK,support_owner_fusion_invalidates_installed_and_pending=OK,nested_support_stream_partial_scope_invalidation=OK,recursive_observe_no_same_event_sibling_leakage=OK,discovery_full_footprint_excluded=OK,context_w_binding_and_isolation=OK,dependence_veto_survives_equivalence_pass=OK,unmapped_base_cell_fails_closed=OK,recert_2d_passing_path_deploys_certified_edge=OK,outer_selection_footprint_merged=OK,slot_ownership_guard_on_deactivation=OK,scope_selector_excluded_from_support_voting=OK,joint_eligible_mass_abstention_and_hard_soft_boundary=OK,cert_bound_discovery_footprint_propagates_downstream=OK,split_read_binary_guard_and_resolution_selection_control=OK,invalid_evidence_inputs_rejected=OK,split_read_alternating_sign_outside_fixed_direction_null=OK,scoped_predictive_cert_must_cover_selector_footprint=OK,active_refresh_clears_stale_excluded_unit_evidence=OK,cross_context_owned_support_isolation=OK,hmm_log_space_long_static_and_zero_drift_gap=OK,stream_4b_counter_and_batch_denial_semantics=OK,base_discovery_footprint_must_be_covered_by_cert=OK,observe_atomic_on_monitor_gap_overflow=OK,split_read_log_domain_no_overflow_delayed_equiv=OK,observe_stale_replay_before_snapshot_and_neg_ev_id=OK,set_edge_scope_validates_and_stages_cal_counts_atomically=OK,wor_finite_n_and_proposal_frozen_across_callbacks=OK,shadow_activation_replaces_altered_cert_metadata=OK,install_edge_freezes_mutable_list_parents=OK,wor_finite_n_size_mismatch_and_partial_reject_before_spend=OK,set_edge_scope_promotes_oracle_selector_role_and_contrast_callback_frozen=OK,owner_refresh_rejects_and_suspends_uncovered_contrast_selector=OK,binary_incompatible_config_and_atomic_relation_edge_transfer=OK,null_uninf_soft_dist_tie_and_certifier_pre_spend_guards=OK,upstream_calibration_invalidates_pending_and_installed_consumers=OK,malformed_cert_metadata_atomic_and_slot_type_guarded=OK,nested_support_contrast_invalidated_by_target_calibration=OK,deep_dag_iterative_eval_and_value_error_api_guards=OK,register_relation_rejects_external_ownership=OK,oracle_transition_retires_old_slot_and_clears_stale_cert=OK,support_stream_scope_change_drops_fusion_gates=OK]
+  A9 (1-cell drift)    : localized (1,1)->0, intact=3/3 from 4 units/cell (PASS)
+  A2 (Hidden boundary) : unqueried subgroup transcript identical (16q) -> HONEST TV=0 BOUNDARY
+
+==============================================================================
+MODULE 2: EXPERIENCE-BORN SCOPE DISCOVERY, LEVEL-3 REVISION & 2G/GIFT I
+==============================================================================
+
+[2A] Zero-Peeking Experience-Born Scope Discovery (d=6, 64 raw cells, K=3, empirical balanced-pool WOR; 30 seeds; ± = 1 seed SE)
+  Legend (per-seed counts /30): Sc=support-contrast cert passed; DepSc=scoped predictive rule deployed; True64=deployed scope matches true R_ctx on all 64 raw cells; Pr=any W2 predictive rule certified; InHO/OOS_Acc=HO acc (abst=0); OOS_Abst=OOS abstention rate; Cov=non-abstaining HO fraction; W2_Q=W2 target reads only (add W1_Q for transfer arms)
+  Regime: DetFail_Y0 (Real W1 3-of-6 XOR: Cert=29/30, ExactXOR_modSym=29/30, W1_Q=75.7q; empirical balanced-pool WOR, arm-wise W1->W2 ledger)
+    ExpBorn-Recursive    : Sc=28 DepSc=28(True64=28) Pr=28/30 | InHO= 93.3±4.6% OOS_Abst=100.0% OOS_Acc=  0.0% | NLL=0.762 Cov=47.0% W2_Q=109.6
+    NoPrior-RawOnly      : Sc= 1 DepSc= 0(True64= 0) Pr= 0/30 | InHO=  0.0±0.0% OOS_Abst=100.0% OOS_Acc=  0.0% | NLL=1.099 Cov= 0.0% W2_Q=147.3
+    Raw-RoundRobin       : Sc= 0 DepSc= 0(True64= 0) Pr= 0/30 | InHO=  0.0±0.0% OOS_Abst=100.0% OOS_Acc=  0.0% | NLL=1.099 Cov= 0.0% W2_Q=124.1
+    Raw-3WaySearch       : Sc=14 DepSc= 5(True64= 5) Pr= 5/30 | InHO= 16.7±6.9% OOS_Abst=100.0% OOS_Acc=  0.0% | NLL=1.040 Cov= 7.7% W2_Q=148.2
+    FrozenTransfer-NoRec : Sc= 0 DepSc= 0(True64= 0) Pr=29/30 | InHO= 96.7±3.3% OOS_Abst=  3.3% OOS_Acc= 96.7% | NLL=0.368 Cov=96.7% W2_Q= 99.2
+    OracleScope-Ref      : Sc=N/A DepSc=N/A(Supplied)   Pr=30/30 | InHO=100.0±0.0% OOS_Abst=100.0% OOS_Acc=  0.0% | NLL=0.704 Cov=50.1% W2_Q= 43.0
+  Regime: RandFail_UnifK3 (Real W1 3-of-6 XOR: Cert=28/30, ExactXOR_modSym=28/30, W1_Q=76.8q; empirical balanced-pool WOR, arm-wise W1->W2 ledger)
+    ExpBorn-Recursive    : Sc=23 DepSc=23(True64=23) Pr=23/30 | InHO= 76.7±7.9% OOS_Abst=100.0% OOS_Acc=   N/A | NLL=0.809 Cov=38.5% W2_Q=121.3
+    NoPrior-RawOnly      : Sc= 0 DepSc= 0(True64= 0) Pr= 0/30 | InHO=  0.0±0.0% OOS_Abst=100.0% OOS_Acc=   N/A | NLL=1.099 Cov= 0.0% W2_Q=132.0
+    Raw-RoundRobin       : Sc= 0 DepSc= 0(True64= 0) Pr= 2/30 | InHO=  6.7±4.6% OOS_Abst= 93.3% OOS_Acc=   N/A | NLL=1.089 Cov= 6.7% W2_Q=149.2
+    Raw-3WaySearch       : Sc=15 DepSc=13(True64=10) Pr=14/30 | InHO= 46.7±9.3% OOS_Abst= 95.3% OOS_Acc=   N/A | NLL=0.930 Cov=25.9% W2_Q=134.1
+    FrozenTransfer-NoRec : Sc= 0 DepSc= 0(True64= 0) Pr= 0/30 | InHO=  0.0±0.0% OOS_Abst=100.0% OOS_Acc=   N/A | NLL=1.099 Cov= 0.0% W2_Q=141.9
+    OracleScope-Ref      : Sc=N/A DepSc=N/A(Supplied)   Pr=30/30 | InHO=100.0±0.0% OOS_Abst=100.0% OOS_Acc=   N/A | NLL=0.704 Cov=50.3% W2_Q= 43.7
+  Regime: SameSide_96v60 (Real W1 3-of-6 XOR: Cert=29/30, ExactXOR_modSym=28/30, W1_Q=76.4q; empirical balanced-pool WOR, arm-wise W1->W2 ledger)
+    ExpBorn-Recursive    : Sc=15 DepSc=14(True64=14) Pr=21/30 | InHO= 70.0±8.5% OOS_Abst= 46.7% OOS_Acc= 53.3% | NLL=0.782 Cov=62.5% W2_Q=129.6
+    NoPrior-RawOnly      : Sc= 1 DepSc= 0(True64= 0) Pr=22/30 | InHO= 73.3±8.2% OOS_Abst= 26.7% OOS_Acc= 73.3% | NLL=0.789 Cov=73.3% W2_Q=117.0
+    Raw-RoundRobin       : Sc= 0 DepSc= 0(True64= 0) Pr=24/30 | InHO= 80.0±7.4% OOS_Abst= 20.0% OOS_Acc= 80.0% | NLL=0.775 Cov=80.0% W2_Q=110.7
+    Raw-3WaySearch       : Sc= 6 DepSc= 6(True64= 2) Pr=27/30 | InHO= 88.2±5.8% OOS_Abst= 23.8% OOS_Acc= 76.2% | NLL=0.732 Cov=82.3% W2_Q=119.9
+    FrozenTransfer-NoRec : Sc= 0 DepSc= 0(True64= 0) Pr=15/30 | InHO= 50.0±9.3% OOS_Abst= 50.0% OOS_Acc= 50.0% | NLL=0.883 Cov=50.0% W2_Q=124.5
+    OracleScope-Ref      : Sc=N/A DepSc=N/A(Supplied)   Pr=30/30 | InHO=100.0±0.0% OOS_Abst=  0.0% OOS_Acc=100.0% | NLL=0.607 Cov=100.0% W2_Q= 42.5
+
+[2B] Misaligned-Past Control (Identical b_d=24 & Paired Reads, empirical balanced-pool WOR: Irrelevant R_ctx in pool, 30 seeds)
+  ScopeIs_X4     : WrongPartCert(w/no)= 0/ 0 (R_ctx= 0) | TrueX4(w/no)=30/30 | Q(w/no)= 41.3/ 41.3 (diff=+0.0±0.0q)
+  GlobalNoScope  : WrongPartCert(w/no)= 0/ 0 (R_ctx= 0) | TrueX4(w/no)= 0/ 0 | Q(w/no)= 24.0/ 24.0 (diff=+0.0±0.0q)
+
+[2C] Level-3 Scope Revision via S_{R_scope} (Bound Predictive Re-Cert + Count-Matched Fixed Baseline, empirical balanced-pool WOR, 30 seeds)
+  Legend: ScopePolicySuccess = (correct label in true scope OR abstention outside true scope) / all 64 HO units (credits OOS abstention; NOT raw label accuracy); Fixed24 = supplied-R_ctx-partition baseline on the same first 24 monitoring units; FixedCountMatched = supplied-R_ctx-partition baseline on prefix [0..Q) matching total adaptive read count Q (not exact queried indices); ± = 1 seed SE
+  Flip_1minusRctx      : L3_Trig=30/30 | CertNewSc+Pred=26/30 (Q=64.8) | ScopePolicySuccess= 86.7±6.3% (Fixed24= 98.2%, FixedCountMatched=100.0±0.0%)
+  Switch_To_X4         : L3_Trig=28/30 | CertNewSc+Pred=27/30 (Q=62.6) | ScopePolicySuccess= 94.9±2.8% (Fixed24= 50.2%, FixedCountMatched= 50.0±1.1%)
+  Null_StationaryScope : L3_Trig= 0/30 | CertNewSc+Pred= 0/30 (Q=24.0) | ScopePolicySuccess=100.0±0.0% (Fixed24=100.0%, FixedCountMatched=100.0±0.0%)
+
+[2D] 2G Noisy 3-Node Fixture (i.i.d. superpop, fresh post-change val, eta=0.09) vs 0Tol-FlipStop / RelContrast-S52Surr (30 seeds)
+  NoisyCascade_3rChk  : S53 Act=30/30 Acc= 97.7% Abst=  0.0% Qy=12.0 | 0Tol-FlipStop       Act=19/30 Acc= 62.0% Abst= 36.7% Qy= 0.0
+  NoisyCascade_1rChk  : S53 Act=30/30 Acc= 97.6% Abst=  0.0% Qy=12.8 | 0Tol-FlipStop       Act= 5/30 Acc= 16.2% Abst= 83.3% Qy= 0.0
+  TrueDecouple_2A     : S53 Act= 0/30 Acc=  0.0% Abst=100.0% Qy=36.7 | RelContrast-S52Surr Act= 0/30 Acc=  0.0% Abst=100.0% Qy=32.6
+  ThirdLabel_A1_K3    : S53 Act= 0/30 Acc=  0.0% Abst=100.0% Qy=33.1 | RelContrast-S52Surr Act=30/30 Acc= 65.4% Abst=  0.0% Qy=18.1
+  Gift I Unindexed 1/48 (q=8, eta=.05, 1k): TPR=43.3% FPR=34.4% | emp_gap=8.9%, pop_TV_bound=15.0% (HONEST WALL)
+  A2 Hidden-Subgroup Exposure Sweep (empirical balanced-pool WOR): pH=0.00:noCert=2/30 | pH=0.25:noCert=24/30 | pH=0.50:noCert=30/30 | pH=1.00:noCert=30/30
+
+==============================================================================
+MODULE 3: CALIBRATED EVIDENCE FUSION (A3), SPLIT-READ DEPENDENCE & GIFT II
+==============================================================================
+
+[3A] Direct + Single Relation (A3) across Exception Prevalence Sweep (eta_dir=0.09, 30 seeds)
+  Direct reads per test unit k=1:
+    exc=   0%: ObsAgreeFusion Acc= 97.8% NLL=0.070 | Direct1st Acc= 91.4% NLL=0.310 | RelOnly=100.0% | diff= +6.5±0.8%p
+    exc=   5%: ObsAgreeFusion Acc= 93.2% NLL=0.136 | Direct1st Acc= 91.8% NLL=0.303 | RelOnly= 94.7% | diff= +1.4±0.5%p
+    exc=  15%: ObsAgreeFusion Acc= 90.2% NLL=0.227 | Direct1st Acc= 90.8% NLL=0.320 | RelOnly= 85.1% | diff= -0.7±0.4%p
+    exc=  30%: ObsAgreeFusion Acc= 91.2% NLL=0.286 | Direct1st Acc= 91.2% NLL=0.313 | RelOnly= 70.2% | diff= +0.0±0.0%p
+  Direct reads per test unit k=2:
+    exc=   0%: ObsAgreeFusion Acc= 99.3% NLL=0.037 | Direct1st Acc= 92.3% NLL=0.174 | RelOnly=100.0% | diff= +7.1±0.5%p
+    exc=   5%: ObsAgreeFusion Acc= 98.6% NLL=0.073 | Direct1st Acc= 90.7% NLL=0.177 | RelOnly= 94.9% | diff= +7.9±0.5%p
+    exc=  15%: ObsAgreeFusion Acc= 96.9% NLL=0.120 | Direct1st Acc= 91.8% NLL=0.171 | RelOnly= 85.2% | diff= +5.2±0.5%p
+    exc=  30%: ObsAgreeFusion Acc= 94.7% NLL=0.161 | Direct1st Acc= 90.9% NLL=0.178 | RelOnly= 70.1% | diff= +3.8±0.5%p
+
+[3B] Error-Dependence & Equivalence-Gated Fusion (Blinded IID Pairs, require_full_resolution=True, eps_eq=0.14, 30 seeds; ± = 1 seed SE)
+  Regime: IndependentErrors  | ProvVeto= 0/30 StatDep= 0/30 EquivCert=29/30 EffGateOpen=29/30 SkipPairs=0 (SplitQ=473.2)
+    Prov+EquivPool       : Acc= 79.5±0.7% | NLL=0.3951±0.0099 | Brier=0.2481
+    Naive-Product        : Acc= 79.5±0.7% | NLL=0.3952±0.0100 | Brier=0.2480
+    Conservative-Pool    : Acc= 79.5±0.7% | NLL=0.4618±0.0068 | Brier=0.2870
+    Known-Joint-Oracle   : Acc= 79.3±0.6% | NLL=0.3828±0.0115 | Brier=0.2408
+  Regime: SharedErrors_Echo  | ProvVeto= 0/30 StatDep=30/30 EquivCert= 0/30 EffGateOpen= 0/30 SkipPairs=0 (SplitQ=160.9)
+    Prov+EquivPool       : Acc= 79.6±0.7% | NLL=0.5175±0.0079 | Brier=0.3339
+    Naive-Product        : Acc= 79.6±0.7% | NLL=0.5474±0.0148 | Brier=0.3428
+    Conservative-Pool    : Acc= 79.6±0.7% | NLL=0.5175±0.0079 | Brier=0.3339
+    Known-Joint-Oracle   : Acc= 79.6±0.7% | NLL=0.5064±0.0102 | Brier=0.3252
+  Regime: ShortcutAncestry   | ProvVeto=30/30 StatDep= 0/30 EquivCert= 0/30 EffGateOpen= 0/30 SkipPairs=0 (SplitQ=  0.0)
+    Prov+EquivPool       : Acc= 79.9±0.8% | NLL=0.5110±0.0093 | Brier=0.3285
+    Naive-Product        : Acc= 79.9±0.8% | NLL=0.5481±0.0156 | Brier=0.3395
+    Conservative-Pool    : Acc= 79.9±0.8% | NLL=0.5110±0.0093 | Brier=0.3285
+    Known-Joint-Oracle   : Acc= 79.9±0.8% | NLL=0.5018±0.0110 | Brier=0.3212
+  Regime: WeakPartial_30pct  | ProvVeto= 0/30 StatDep= 6/30 EquivCert= 6/30 EffGateOpen= 6/30 SkipPairs=0 (SplitQ=632.8)
+    Prov+EquivPool       : Acc= 80.0±0.7% | NLL=0.4702±0.0098 | Brier=0.2945
+    Naive-Product        : Acc= 80.0±0.7% | NLL=0.4431±0.0130 | Brier=0.2755
+    Conservative-Pool    : Acc= 80.0±0.7% | NLL=0.4757±0.0088 | Brier=0.2988
+    Known-Joint-Oracle   : Acc= 79.6±0.8% | NLL=0.4339±0.0121 | Brier=0.2713
+  Thm 53.3(b) Confounding Stress (Indep a=0.88, eta=0.18, 120p): SingleRead_AlarmUnderLatentIndep=28/30 vs SplitRead_DepFP= 0/30 (SplitRead_EquivCert=14/30)
+
+[3C] Hallway Gift II Live Inquiry Experiment (5,000 live DynamicBeliefTrack trials: Full vs D1 vs D1+D2)
+  Full-Sufficient(live DynamicBeliefTrack): 3361/5000 ( 67.2% [ 65.9%,  68.5%]) (16/16 exact err=1.1e-16)
+  Coarsened-1Bit (D1 only)                : 2501/5000 ( 50.0% [ 48.6%,  51.4%]) (exact=50.0%, TV=0)
+  Coarsened + CommonProbe (D1,D2)         : 2531/5000 ( 50.6% [ 49.2%,  52.0%]) (exact=51.1%, TV=11/500; paired gain=+0.60±0.99%p)
+
+==============================================================================
+MODULE 4: INTEGER-TICK STREAM, 5 CLOCK INVARIANTS, STREAM RECOVERY & GIFT III
+==============================================================================
+
+[4A] Five Clock Invariants, Long-Silence Contact Stress & Tick-Domain Guards (eta=0.05; dt in [0, 2^31))
+  Inv 1 (Replay 0-delta): PASS | Inv 2 (Silence decay): 0.8540->0.5000 PASS
+  Inv 3 (Silence+2 confirm): gap=0:FA=0/30,dP=+0.0193 | gap=64:FA=0/30,dP=+0.1186 | gap=256:FA=1/30,dP=+0.1866 | gap=1024:FA=4/30,dP=+0.2294 | gap=5000:FA=4/30,dP=+0.2385
+  Inv 4 (Coupled 0-delta): PASS | Inv 5 (Stale ev_id reject=0-delta, P(1)=0.9970): PASS | TickGuards=PASS | t=500..10k mem=5964->5964 B (PASS)
+
+[4B] Persistent 220-Step (440-Tick) Exogenous Stream (supplied regimes, in-scope trigger policy, 0 harness resets, 0 fresh-pool recycling, empirical balanced-pool WOR, 30 seeds)
+  Legend (counts per-seed /30): Init=Stage-1 cert; S2_ActDet=1st ACTIVE-edge trig in Stage-2 window ([60,140) 3-stg / [60,220] 2-stg; NOT repair); S3_ActDet=1st ACTIVE-edge trig in Stage-3 [140,220]; NoS2ActDet=no Stage-2 active trig (3-stg may still fire S3_ActDet); ActFTrig/ActPreT=active-edge null/pre-chg trig; ReacqT=inactive-edge reacq trig; NullUninf=ACTIVE edge returned tied/uninformative soft vote (argmax_equivariant(..., rng_tie=None) is None, tol=1e-12) at monitored in-scope null contact OR abstained on final HO (not edge deactivation); BatchDen=a fresh-batch request did not fit remaining 496-pool; C2_Full/Sc & S3_F/S=per-seed flags (non-exclusive across triggers); UnqTarget_HO=acc on all 32 HO units (abst=0); Alloc=reserved fresh units; Qy=target reads; ±=1 seed SE
+  Null_Stationary     : Init=30/30 S2_ActDet= 0/30(d=   n/a) C2_Full/Sc= 0/ 0 | UnqTarget_HO=100.0±0.0% | ActFTrig= 7/30 FRet= 0/30 ReacqT= 0 NullAd(F/S)= 0/ 0 NullUninf= 0/30 BatchDen= 0 Alloc=12 Qy=268
+  Null_ParentDrift    : Init=30/30 S2_ActDet= 0/30(d=   n/a) C2_Full/Sc= 0/ 0 | UnqTarget_HO=100.0±0.0% | ActFTrig= 6/30 FRet= 0/30 ReacqT= 0 NullAd(F/S)= 0/ 0 NullUninf= 0/30 BatchDen= 0 Alloc=12 Qy=266
+  Local_1CellDrift_A9 : Init=30/30 S2_ActDet=30/30(d=14.4step) C2_Full/Sc=16/ 4 | UnqTarget_HO= 88.3±2.3% | ActPreT= 2 ReacqT= 0 NoS2ActDet= 0 BatchDen=10 Alloc=300 Qy=442 | Intact3=100.0% Cell11_Acc=53.3% Wrong=33.3% Abst=13.3%
+  HalfWorld_A_to_AXB  : Init=30/30 S2_ActDet=30/30(d=14.7step) C2_Full/Sc=28/ 2 | UnqTarget_HO= 96.7±2.3% | ActPreT= 3 ReacqT= 0 NoS2ActDet= 0 BatchDen= 0 Alloc=211 Qy=369
+  Global_Rebirth_3Stg : Init=30/30 S2_ActDet=30/30(d= 1.9step) C2_Full/Sc=30/ 0 | UnqTarget_HO= 91.7±3.5% | ActPreT= 2 ReacqT= 1 NoS2ActDet= 0 S3_ActDet=30/30(d=15.4step) S3_F/S=25/ 0 BatchDen= 5 Alloc=355 Qy=468
+
+[4C] Hallway Gift III: Standalone N=1 Single-Entity 20-Block Stream (100 seeds, eta=0.15, alpha=0.05)
+  Lifetime 2-Sided Null FWER (20 blocks, nominal<=5.0%):   5/100 (  5.0% [  2.2%,  11.2%])
+  Alternative (eta=0.15) O(log j) scaling: j=1:pow=100/100,avgQ=18.9(HoeffRef=31,cap=62) | j=5:pow=100/100,avgQ=29.2(HoeffRef=53,cap=106) | j=10:pow=100/100,avgQ=36.2(HoeffRef=63,cap=126) | j=20:pow=100/100,avgQ=42.1(HoeffRef=73,cap=146)
+
+[4D] SimpleWorld Resource & Pruning Ledger (Honest Overhead vs Direct-Lookup, 30 seeds; ApproxObjMem = recursive sys.getsizeof, distinct from process RSS)
+  Direct-Lookup       : Acc=100.0% | Q_Y=12.0 Q_tot= 56.0 | ApproxObjMem=    466 B
+  Study 53 Observer   : Acc= 90.0% | Q_Y=31.9 Q_tot=111.9 | ApproxObjMem=  90076 B (shared power table=305688 B)
+
+==============================================================================
+Study 53 COMPLETE in 558.27s (seed_offset=530000, mode=HELD-OUT)
+==============================================================================
