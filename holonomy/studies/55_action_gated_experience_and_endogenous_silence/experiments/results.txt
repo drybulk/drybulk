@@ -1,0 +1,236 @@
+STUDY 55 EXPERIMENTS | mode=HELD-OUT (FROZEN) | seed_offset=550000 | module=all
+Constants: D=4, K=4, |S_4xS_4|=576, eta_1=0.08, eta_y=0.08, eta_g=0.02, rho_y=0.002, rho_g=0.0002, tau_act=0.12, p_ref=0.1
+==============================================================================
+MODULE 1: Exact Fraction/DP Theorems, 5-Event Clock Invariants & O(log j) Audit
+==============================================================================
+
+--- [1A] Study 54 A54-01 Erratum, Gift I, and Theorem 55.1(b) Exact Proofs ---
+A54-01 exact |v|=3,|S|=4,r=3 cover counts (=n-3): n=4:1(err=3), n=6:3(err=9), n=8:5(err=15), n=9:6(err=18), n=10:7(err=21), n=12:9(err=27), n=16:13(err=39)
+Gift I exact (from 256-state Walsh oracle): single_matrix=0_6x4, pair_matrix=I_6, cap=1/6 (0.1667)
+Theorem 55.1(b) universal first-emit paid-probe bound (N(2-r)+r)/(2r):
+  d=2 (N= 4): r=1.000->5/2(2.5000) | r=0.380->343/38(9.0263) | r=0.392->853/98(8.7041)
+  d=3 (N= 9): r=1.000->5(5.0000) | r=0.380->374/19(19.6842) | r=0.392->929/49(18.9592)
+  d=4 (N=16): r=1.000->17/2(8.5000) | r=0.380->1315/38(34.6053) | r=0.392->3265/98(33.3163)
+  d=5 (N=25): r=1.000->13(13.0000) | r=0.380->1022/19(53.7895) | r=0.392->2537/49(51.7755)
+  d=2 i.i.d. forced probing: block_size=1 -> exact equality E[tau]=5/2=2.5000 (r=1) holds
+  d=3 uniform-i.i.d. witness E=((0,0)^8,(0,1)): |B*|=4, max_hit@(0,1)=2 (1/2), uncovered=2 -> strict excess >= 1.434e-10 * r^2 > 0 (all r in (0,1])
+  d=4 uniform-i.i.d. witness E=((0,0)^15,(0,1)): |B*|=36, max_hit@(0,1)=12 (1/3), uncovered=24 -> strict excess >= 2.259e-21 * r^2 > 0 (all r in (0,1])
+
+--- [1B] Theorem 55.2(a) Ray-Concavity, 5-Event Clock, WorldSpec TV & Rival Unit Test ---
+  RayTest peaked_3obs: raw=  20, fin=  20, sim=  20, match=True
+  RayTest peaked_2obs: raw=  18, fin=  18, sim=  18, match=True
+  RayTest asymmetric : raw=   3, fin=   3, sim=   3, match=True
+  RayTest imm_active : raw=   0, fin=   0, sim=   0, match=True
+  RayTest exact_eq_10: raw=  11, fin=  11, sim=  11, match=True
+  RayTest rho_zero   : raw=None, fin=None, sim=None, match=True
+  RayTest tau_ge_Fu  : raw=None, fin=None, sim=None, match=True
+  5-Event Clock & Mode-Gate Parity: err_y=1.11e-16, err_g=1.11e-16, err_cache=1.11e-16, static=0.0, wait=0.0, probeNone_y=0.0, dup=0.0, ip_4case_err=0.00e+00, ip1_g0d=0.0
+  Decoy-Gate Witness: uniform_R2_delta=0.00e+00 (exact 1:1), known_R2_mismatch_BF=0.1102 (g: 0.7000->0.2046)
+  Theorem 55.3(a) separate WorldSpec [non-anchor, p_ref=0.00, L=3 w/ WAIT]: paths=5248, TV=0.000000
+  Theorem 55.3(a) separate WorldSpec [anchor_pos_ctrl, p_ref=0.10, L=3 w/ WAIT]: paths=8000, TV=0.030488
+  PeriodicAgeBurstAgent 16-key cyclic search unit test (all 16 start keys): 16/16 complete, PASS
+
+--- [1C] Theorem 55.2(c) Slot-47 Deafness, Exact DP Null (j=100) & 300-Seed Session FWER ---
+  Study 54 A54-02 exact: M=29/16, Q=18 -> M^18=44566.063462 < T_47=45120.0 -> j_deaf=47
+  Study 55 O(log j) certifier: M=6.75, m=0.50, mu_1(p1=0.92)=1.7013 > mu_ref/c=0.50
+    slot j=    1: alpha_j=2.50e-02, Q_j= 8, Azuma-Hoeffding_LB=0.966918
+    slot j=   47: alpha_j=2.22e-05, Q_j=22, Azuma-Hoeffding_LB=0.999915
+    slot j=   50: alpha_j=1.96e-05, Q_j=22, Azuma-Hoeffding_LB=0.999915
+    slot j=  100: alpha_j=4.95e-06, Q_j=25, Azuma-Hoeffding_LB=0.999976
+    slot j= 1000: alpha_j=5.00e-08, Q_j=34, Azuma-Hoeffding_LB=0.999999
+    slot j=10000: alpha_j=5.00e-10, Q_j=43, Azuma-Hoeffding_LB=1.000000
+  Exact Fraction DP @ slot j=100 (Q_100=25, T_100=202000): P_0(cross)=1.991e-06 <= alpha_100=4.950e-06, P_1(cross)=1.000000
+  300-Seed Session Lifetime FWER (20 slots/seed, alpha=0.05): 5/300 (1.67%, Wilson 95% CI [0.71%, 3.84%])
+  Trigger-Flow Protocol Fixture: E_0[E_k]=1, trigger_excluded=True, fresh_cert_step=2, PASS
+
+==============================================================================
+MODULE 2: Past Relation Unlocks Next Experience ([2A]-[2C], 30 seeds, d=4, K=4)
+==============================================================================
+
+--- [2A] Audible Shutter (q=1.0, r=0.98) — Early T=24, Short T=60 & Long T=240 ---
+Executed W1 acquisition: mean_queries=15.13, exact_recovery=30/30
+
+[2A] Horizon T=24 (W1/Diag queries listed separately from W2 probes):
+Arm                           | HO_Acc% | W2Prb | W1/Dg |  TotQ | 1stPrb | 1stTk |   Hit
+--------------------------------------------------------------------------------------
+Transfer-R1 + Active-EIG      |   98.33 |  10.8 |  15.1 |  25.9 |   1.07 |   1.1 | 30/30
+Oracle-Key + Active-EIG       |   99.17 |  10.8 |   0.0 |  10.8 |   1.07 |   1.1 | 30/30
+Misaligned-R1' (SoftPrior)    |   81.67 |  20.4 |  16.7 |  37.1 |  11.23 |  11.2 | 30/30
+Overconf-WrongKey (Trapped)   |   22.50 |  24.0 |  16.7 |  40.7 |    N/A |   N/A |  0/30
+Irrelevant-W1                 |   80.00 |  20.6 |  16.2 |  36.8 |  12.07 |  12.1 | 29/30
+W2-Only-Factored              |   80.83 |  20.6 |   0.0 |  20.6 |  12.07 |  12.1 | 29/30
+W2-Only-ExtraTime (+W1Tks)    |   96.67 |  26.0 |   0.0 |  26.0 |  12.67 |  12.7 | 30/30
+Diagnostic-Purchase (W2)      |   85.83 |   6.8 |  15.1 |  21.9 |   1.00 |  16.1 | 30/30
+W2-Only-Tabular               |   47.50 |  23.8 |   0.0 |  23.8 |  12.65 |  12.7 | 23/30
+Blind-Random-Probe            |   47.50 |  24.0 |   0.0 |  24.0 |   9.59 |   9.6 | 29/30
+Passive-Wait                  |   24.17 |   0.0 |   0.0 |   0.0 |    N/A |   N/A |  0/30
+  Paired (Transfer - W2OnlyFact): dAcc=+17.50%p [+9.66,+25.34], dW2Prb=-9.9 [-11.2,-8.5]
+  Arithmetic K-reuse amortization/world (Transfer vs W2OnlyFact): K=1:25.9 vs 20.6, K=3:15.8 vs 20.6, K=5:13.8 vs 20.6
+
+[2A] Horizon T=60 (W1/Diag queries listed separately from W2 probes):
+Arm                           | HO_Acc% | W2Prb | W1/Dg |  TotQ | 1stPrb | 1stTk |   Hit
+--------------------------------------------------------------------------------------
+Transfer-R1 + Active-EIG      |  100.00 |  19.1 |  15.1 |  34.3 |   1.07 |   1.1 | 30/30
+Oracle-Key + Active-EIG       |  100.00 |  19.1 |   0.0 |  19.1 |   1.07 |   1.1 | 30/30
+Misaligned-R1' (SoftPrior)    |  100.00 |  30.2 |  16.7 |  46.9 |  11.23 |  11.2 | 30/30
+Overconf-WrongKey (Trapped)   |   22.50 |  60.0 |  16.7 |  76.7 |    N/A |   N/A |  0/30
+Irrelevant-W1                 |  100.00 |  30.9 |  16.2 |  47.1 |  12.67 |  12.7 | 30/30
+W2-Only-Factored              |  100.00 |  30.9 |   0.0 |  30.9 |  12.67 |  12.7 | 30/30
+W2-Only-ExtraTime (+W1Tks)    |  100.00 |  34.3 |   0.0 |  34.3 |  12.67 |  12.7 | 30/30
+Diagnostic-Purchase (W2)      |  100.00 |  16.1 |  15.1 |  31.2 |   1.00 |  16.1 | 30/30
+W2-Only-Tabular               |   70.83 |  55.5 |   0.0 |  55.5 |  17.38 |  17.4 | 29/30
+Blind-Random-Probe            |   70.83 |  60.0 |   0.0 |  60.0 |  10.20 |  10.2 | 30/30
+Passive-Wait                  |   24.17 |   0.0 |   0.0 |   0.0 |    N/A |   N/A |  0/30
+  Paired (Transfer - W2OnlyFact): dAcc=+0.00%p [+0.00,+0.00], dW2Prb=-11.7 [-14.1,-9.4]
+  Arithmetic K-reuse amortization/world (Transfer vs W2OnlyFact): K=1:34.3 vs 30.9, K=3:24.2 vs 30.9, K=5:22.2 vs 30.9
+
+[2A] Horizon T=240 (W1/Diag queries listed separately from W2 probes):
+Arm                           | HO_Acc% | W2Prb | W1/Dg |  TotQ | 1stPrb | 1stTk |   Hit
+--------------------------------------------------------------------------------------
+Transfer-R1 + Active-EIG      |   99.17 |  58.8 |  15.1 |  73.9 |   1.07 |   1.1 | 30/30
+Oracle-Key + Active-EIG       |   99.17 |  58.8 |   0.0 |  58.8 |   1.07 |   1.1 | 30/30
+Misaligned-R1' (SoftPrior)    |   99.17 |  69.8 |  16.7 |  86.5 |  11.23 |  11.2 | 30/30
+Overconf-WrongKey (Trapped)   |   22.50 | 240.0 |  16.7 | 256.7 |    N/A |   N/A |  0/30
+Irrelevant-W1                 |   99.17 |  70.3 |  16.2 |  86.5 |  12.67 |  12.7 | 30/30
+W2-Only-Factored              |   99.17 |  70.3 |   0.0 |  70.3 |  12.67 |  12.7 | 30/30
+W2-Only-ExtraTime (+W1Tks)    |  100.00 |  73.9 |   0.0 |  73.9 |  12.67 |  12.7 | 30/30
+Diagnostic-Purchase (W2)      |   99.17 |  55.8 |  15.1 |  70.9 |   1.00 |  16.1 | 30/30
+W2-Only-Tabular               |  100.00 | 133.1 |   0.0 | 133.1 |  19.30 |  19.3 | 30/30
+Blind-Random-Probe            |   98.33 | 240.0 |   0.0 | 240.0 |  10.20 |  10.2 | 30/30
+Passive-Wait                  |   24.17 |   0.0 |   0.0 |   0.0 |    N/A |   N/A |  0/30
+  Paired (Transfer - W2OnlyFact): dAcc=+0.00%p [+0.00,+0.00], dW2Prb=-11.5 [-13.8,-9.3]
+  Arithmetic K-reuse amortization/world (Transfer vs W2OnlyFact): K=1:73.9 vs 70.3, K=3:63.8 vs 70.3, K=5:61.8 vs 70.3
+
+--- [2B] Silent Non-Emission Regime (q=0.40, r=0.392, T=160; Thm 55.1(b) LB=33.32) ---
+Arm                           | HO_Acc% | W2Prb |  W1_Q |  TotQ | 1stPrb(+-SE) | 1stTk |   Hit
+--------------------------------------------------------------------------------------------
+Transfer-R1 + Active-EIG      |   98.33 |  40.5 |  15.5 |  56.0 |  2.43+- 0.39 |   2.4 | 30/30
+Oracle-Key + Active-EIG       |   98.33 |  40.5 |   0.0 |  40.5 |  2.43+- 0.39 |   2.4 | 30/30
+Misaligned-R1' (SoftPrior)    |   97.50 |  85.5 |  16.8 | 102.3 | 39.50+- 4.07 |  39.5 | 30/30
+W2-Only-Factored              |   95.00 |  81.9 |   0.0 |  81.9 | 30.76+- 5.27 |  30.8 | 29/30
+W2-Only-ExtraTime (+W1Tks)    |   96.67 |  86.2 |   0.0 |  86.2 | 30.76+- 5.27 |  30.8 | 29/30
+W2-Only-Tabular               |   74.17 | 115.6 |   0.0 | 115.6 | 36.83+- 6.32 |  36.8 | 29/30
+Blind-Random-Probe            |   70.00 | 160.0 |   0.0 | 160.0 | 25.43+- 3.97 |  25.4 | 30/30
+Passive-Wait                  |   26.67 |   0.0 |   0.0 |   0.0 |          N/A |   N/A |  0/30
+  Paired (Transfer - W2OnlyFact): dAcc=+3.33%p [-1.78,+8.44], dTotalQ=-25.9 [-35.8,-16.0]
+
+--- [2C] Honest Ungated SimpleWorld (all actions emit without gate, T=120, 30 seeds) ---
+Arm                           | HO_Acc% | W2Prb |  W1_Q |  TotQ
+----------------------------------------------------------------
+Passive-Wait                  |   99.17 |   0.0 |   0.0 |   0.0
+Active-EIG (W2-Only, exact)   |   99.17 |   0.1 |   0.0 |   0.1
+Transfer-R1 + Active-EIG      |   99.17 |   0.3 |  17.5 |  17.8
+Always-Probe (no W1)          |   99.17 | 120.0 |   0.0 | 120.0
+
+==============================================================================
+MODULE 3: Endogenous Silence, R2->R1' Back-Revision & Trichotomy of Intervention
+==============================================================================
+
+--- [3A]-(i) Lifecycle (T=400, 30 seeds): Scheduled 2-Shift, Stochastic Drift & Null ---
+Scheduled 2-Shift (R2@140, pi2-swap@270 — misspecified vs stationary hazard; common 16-ctx R1Rec):
+Arm                         | MeanAcc | FinAcc |  Acts |  Sil% | PreS1% |  R2Rec(hit) |  R1Rec(hit)
+--------------------------------------------------------------------------------------------------
+Active-EIG                  |   95.50 | 100.00 | 104.9 |  73.8 |   77.9 |  16.0(30/30) |  14.0(30/30)
+PeriodicAge-Burst (P=16)    |   95.34 | 100.00 | 128.4 |  67.9 |   74.0 |  15.6(30/30) | 121.7( 3/30)
+PeriodicAge-Burst (P=22)    |   94.14 |  99.17 | 105.1 |  73.7 |   80.5 |  19.9(30/30) | 120.7( 3/30)
+PerContext-Periodic (P=16)  |   90.18 |  95.83 | 105.6 |  73.6 |   77.5 |  11.0(30/30) |   N/A( 0/30)
+Always-Probe                |   97.10 | 100.00 | 400.0 |   0.0 |    0.0 |   8.0(30/30) |   6.6(30/30)
+Offline-DonorBudget         |   88.40 | 100.00 | 104.9 |  73.8 |   73.8 |  34.9(30/30) |  27.3(30/30)
+Passive-Wait                |   22.86 |  20.83 |   0.0 | 100.0 |  100.0 |   N/A( 0/30) |   N/A( 0/30)
+ClosedLoop-NoClockDecay     |   34.13 |   0.00 |   8.6 |  97.8 |  100.0 |   N/A( 0/30) |   N/A( 0/30)
+ClosedLoop-IgnoreNonEmit    |   94.77 |  99.17 | 123.3 |  69.2 |   76.6 |  16.8(30/30) |   N/A( 0/30)
+  Paired (Active-EIG - PeriodicAge-Burst (P=16), eq +-2.0%p): dMeanAcc=+0.16%p [-0.64,+0.96], dActs=-23.5 [-28.4,-18.7]
+  Paired (Active-EIG - PeriodicAge-Burst (P=22), eq +-2.0%p): dMeanAcc=+1.36%p [+0.49,+2.24], dActs=-0.2 [-5.5,+5.1]
+  Fixed-Transcript Replay: SameClock max_592cell_diff=0.00e+00 (0-delta), NoClockDecay MeanAcc=67.89%, IgnoreNonEmit MeanAcc=95.50%
+
+Hazard-Sampled Stochastic Drift (transition-matched rho_y=0.002, rho_g=0.0002) & Null Stationary:
+  [Stochastic-Matched]
+    Active-EIG                 : MeanAcc= 96.89%, FinAcc= 97.50%, Acts= 99.2 (Sil= 75.2%)
+    PeriodicAge-Burst (P=16)   : MeanAcc= 96.49%, FinAcc= 98.33%, Acts=112.3 (Sil= 71.9%)
+    PeriodicAge-Burst (P=22)   : MeanAcc= 96.10%, FinAcc= 98.33%, Acts= 91.3 (Sil= 77.2%)
+    Always-Probe               : MeanAcc= 97.94%, FinAcc= 98.33%, Acts=400.0 (Sil=  0.0%)
+    ClosedLoop-NoClockDecay    : MeanAcc= 76.19%, FinAcc= 62.50%, Acts=  9.5 (Sil= 97.6%)
+  [Null-Stationary]
+    Active-EIG                 : MeanAcc= 99.21%, FinAcc=100.00%, Acts= 94.0 (Sil= 76.5%)
+    PeriodicAge-Burst (P=16)   : MeanAcc= 98.42%, FinAcc= 98.33%, Acts=104.2 (Sil= 74.0%)
+    PeriodicAge-Burst (P=22)   : MeanAcc= 98.43%, FinAcc= 98.33%, Acts= 82.2 (Sil= 79.4%)
+    Always-Probe               : MeanAcc= 99.10%, FinAcc= 99.17%, Acts=400.0 (Sil=  0.0%)
+  Policy-Role Control (fixed gate=1.0, dt=1, ctx=(0,0)): R2_unknown -> probe_EIG=1.4429>0.12 (ACTIVE_PROBE), R2_known -> probe_EIG=0.0216<0.12 (DORMANT_WAIT)
+
+--- [3A]-(ii) Decoy-Gate Back-Revision (decoy regime supplied @ t=121; 30 seeds, T_post=240) ---
+  Decoy Shift [swap2]:
+    Arm                        | MAP_pi2 | P(pi2*) | R2_Acc% | PostAct | RecLat(hit)
+    -------------------------------------------------------------------------------
+    Active-EIG (With-R2)       | 30/30   |  0.9968 |  100.00 |    66.0 |  41.0(30/30)
+    Ablation-Reset-R2-Online   | 30/30   |  0.9969 |  100.00 |    81.3 |  45.1(30/30)
+    Ablation-Sever-R2-To-Gate  |  0/30   |  0.0020 |   95.83 |    81.1 |   N/A( 0/30)
+    Replay-Sever-R2-To-Gate    |  0/30   |  0.0020 |   99.17 |    66.0 |   N/A( 0/30)
+    Paired (With-R2 - Reset-R2-Online) PostAct=-15.3 [-18.6,-11.9]
+  Decoy Shift [derange4]:
+    Arm                        | MAP_pi2 | P(pi2*) | R2_Acc% | PostAct | RecLat(hit)
+    -------------------------------------------------------------------------------
+    Active-EIG (With-R2)       | 30/30   |  0.9985 |  100.00 |    78.1 |  32.2(30/30)
+    Ablation-Reset-R2-Online   | 29/30   |  0.9314 |   93.33 |   141.6 |  89.0(30/30)
+    Ablation-Sever-R2-To-Gate  |  0/30   |  0.0020 |   29.17 |   135.3 |   N/A( 0/30)
+    Replay-Sever-R2-To-Gate    |  0/30   |  0.0020 |   78.33 |    78.1 |   N/A( 0/30)
+    Paired (With-R2 - Reset-R2-Online) PostAct=-63.6 [-83.0,-44.1]
+
+--- [3A]-(iii) Minority-Context Drift (B54-04, static tie-order + no-shift flip/err/alarm controls, T_post=360) ---
+  Minority freq p_minor=0.10 (mean post arrivals=36.8):
+    Arm                      | PreLrn | PostRec | FinAcc | NSFlp/Pre | NSErr | Delay |    StatPrbUtil
+    -------------------------------------------------------------------------------------------------
+    Active-EIG               | 30/30  | 30/30   | 30/30  |  1/30     |  0/30 |  21.8 |  70/187 ( 37.4%)
+    PeriodicAge-Burst (P=16) | 30/30  | 30/30   | 30/30  |  1/30     |  0/30 |  23.1 |  76/187 ( 40.6%)
+    Global-Pool-CUSUM        | 30/30  | 18/30   | 18/30  |  0/30     |  0/30 | 125.3 | 187/187 (100.0%)
+    Always-Probe             | 30/30  | 30/30   | 30/30  |  1/30     |  0/30 |  18.6 | 187/187 (100.0%)
+    Global-Pool-CUSUM runs with >=1 post-t=120 alarm (c>=3, thresh=2000, empirical): shift=20/30, no-shift=0/30
+  Minority freq p_minor=0.05 (mean post arrivals=17.6):
+    Arm                      | PreLrn | PostRec | FinAcc | NSFlp/Pre | NSErr | Delay |    StatPrbUtil
+    -------------------------------------------------------------------------------------------------
+    Active-EIG               | 30/30  | 30/30   | 30/30  |  3/30     |  0/30 |  37.0 |  60/94  ( 63.8%)
+    PeriodicAge-Burst (P=16) | 28/30  | 30/30   | 30/30  |  0/28     |  0/30 |  40.0 |  59/94  ( 62.8%)
+    Global-Pool-CUSUM        | 29/30  |  9/30   |  9/30  |  0/29     |  1/30 | 187.4 |  94/94  (100.0%)
+    Always-Probe             | 29/30  | 30/30   | 30/30  |  3/29     |  0/30 |  33.6 |  94/94  (100.0%)
+    Global-Pool-CUSUM runs with >=1 post-t=120 alarm (c>=3, thresh=2000, empirical): shift=9/30, no-shift=1/30
+
+--- [3B] Trichotomy of Intervention (T=240, 30 seeds, random c_clamp, coupled draws) ---
+  [3B]-(i) Non-Anchor (p_ref=0.0) separate WorldSpec A vs B: diff_seeds=0/30 (TV_emp=0.0000), UnpHO_A=100.00% vs UnpHO_B=25.00%
+  [3B]-(ii) Sparse Passive Anchor (p_ref=0.10, random c_clamp; Ypst%/Emits/C-CL-LK-U: ticks 33..240; RefEm/Paid/W-P-C-L%/Modal: ticks 1..240; HO@60-invariant forced-tie fixture: PASS):
+    Arm                     |  HO@60 | HO@240 |  Ypst% | Emits | RefEm | ReadID | 3WayID |  Paid | W/P/C/L%              | Modal        | C/CL/LK/U
+    ---------------------------------------------------------------------------------------------------------------------------------------------
+    Active-EIG + Anchor     |  99.17 | 100.00 |  98.45 |  21.5 |  23.0 | 30/30  | 30/30  |  14.7 | 93.9/ 3.4/ 1.9/ 0.8   | W:30         | 30/0/0/0
+    Passive-Wait + Anchor   |  84.17 |  99.17 |  93.07 |  20.5 |  24.9 |   N/A  |   N/A  |   0.0 | 100.0/ 0.0/ 0.0/ 0.0  | W:30         | 30/0/0/0
+    WaitHeavy-Align (12pd)  |  86.67 |  99.17 |  91.32 |  20.5 |  23.3 | 27/30  | 27/30  |  12.0 | 95.0/ 1.7/ 1.7/ 1.7   | W:30         | 30/0/0/0
+    Uniform-Explore-Tabular |  90.83 |  95.00 |  96.68 | 107.7 |   6.4 | 28/30  | 28/30  | 180.0 | 25.0/25.0/25.0/25.0   | T:30         | 28/0/0/2
+    Naive-OnPolicy-AccMax   |  30.00 |  30.00 |  99.85 | 204.8 |   1.2 |   N/A  |   N/A  | 231.9 |  3.4/ 9.1/84.2/ 3.3   | P:2,C:28     | 2/28/0/0
+    ZeroSurprise-Bonus      |  29.17 |  29.17 |  22.22 |   0.3 |   1.5 |   N/A  |   N/A  | 230.6 |  3.9/ 3.3/ 3.3/89.4   | L:30         | 0/0/30/0
+  [3B]-(iii) Constant-Law Identical-Noise Boundary (R2===c_rand, p_ref=0.10): Exact swapped-role TV=0.000000 (paths=8000), UnpHO=100.00%, P(PROBE=READ)=0.795 vs P(CLAMP=READ)=0.795 (mean|diff|=0.0009), P(LOCK=LOCK)=0.999
+
+==============================================================================
+MODULE 4: Standalone O(log j) Certification, Real 10k-Tick O(1) Memory & Boundaries
+==============================================================================
+
+--- [4A] Standalone Lifetime Certifier @ Slot j=50 (30 seeds) & Real 10,000-Tick Memory ---
+  Slot j=50 Power (Study 54 M=29/16): Fixed-Q18=0/30 (deaf!) vs O(log j) Q_50=55 -> 30/30
+  Slot j=50 Power (Study 55 M=6.75):  Fixed-Q5 =0/30 (deaf!) vs O(log j) Q_50=22 -> 30/30 (Null false cert: 0/30)
+  10,000-Tick Real O(1) State (Filter + Certifier, exact IEEE-754 lossless JSON + restore parity):
+    t=100:elems=623,acts=4,obj=26686B,losslessJSON=3833B,rt_ok=True,dup_rej=True,act_slot_ok=True,nxt_err=0.0e+00
+    t=1000:elems=623,acts=4,obj=26818B,losslessJSON=3839B,rt_ok=True,dup_rej=True,act_slot_ok=True,nxt_err=0.0e+00
+    t=5000:elems=623,acts=4,obj=26818B,losslessJSON=3842B,rt_ok=True,dup_rej=True,act_slot_ok=True,nxt_err=0.0e+00
+    t=10000:elems=623,acts=4,obj=26818B,losslessJSON=3843B,rt_ok=True,dup_rej=True,act_slot_ok=True,nxt_err=0.0e+00
+
+--- [4B] Honest Boundaries: Hazard Misspecification, tau_act Sweep & High-Hazard World ---
+  Regime                            | MeanAcc% | FinAcc% |  Acts |  Sil%
+  ----------------------------------------------------------------------
+  Sched-2Shift (rho=1x, tau=0.12)   |    94.78 |  100.00 | 105.3 |  73.7
+  Sched-2Shift (rho=0.25x)          |    89.83 |  100.00 |  45.9 |  88.5
+  Sched-2Shift (rho=4.0x)           |    96.73 |  100.00 | 241.1 |  39.7
+  Sched-2Shift (tau=0.02)           |    96.78 |  100.00 | 292.0 |  27.0
+  Sched-2Shift (tau=0.45)           |    84.69 |   97.50 |  36.0 |  91.0
+  Stoch-Matched (rho=1x, true)      |    97.50 |   95.00 | 100.8 |  74.8
+  Stoch-Matched (rho=0.25x)         |    93.75 |   94.17 |  39.4 |  90.2
+  Stoch-Matched (rho=4.0x)          |    97.59 |   96.67 | 239.4 |  40.1
+  High-Haz (ry=0.12,rg=0.01) EIG    |    71.46 |   69.17 | 400.0 |   0.0
+  High-Haz (ry=0.12,rg=0.01) AllP   |    71.59 |   69.17 | 400.0 |   0.0
+
+COMPLETED | mode=HELD-OUT (FROZEN) | seed_offset=550000 | elapsed=83.89s
