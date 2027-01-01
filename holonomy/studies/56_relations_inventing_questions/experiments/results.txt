@@ -1,0 +1,321 @@
+STUDY 56 EXPERIMENTS | mode=HELD-OUT (FROZEN) | seed_offset=560000 | module=all
+Constants: M2(A=6,K=4,eta=0.08,r=1.0,tau=0.12) | M3(d=3,K=3,states=1971,r=0.8,eta=0.08,ry=0.002,rg=0.0005,rm=0.003,tau=0.12) | M4B(states=3375,r_p=0.9,rr=0.001)
+==============================================================================
+MODULE 1: Study 55 Errata (A55-01..03), Exact Theorems 56.1-56.3 & Oracle Checks
+==============================================================================
+
+--- [1A] Study 55 Errata (A55-01, A55-02, A55-03) Exact Fraction Audit ---
+  A55-01 WAIT-selective exact equality (r=49/125): d=2:paid=853/98,phys=1706/49 | d=3:paid=929/49,phys=8361/49 | d=4:paid=3265/98,phys=26120/49 | d=5:paid=2537/49,phys=63425/49
+  A55-02 d=3 repeated-key C_9=[(0, 28), (1, 4), (8, 4)]: P(C=0)=7/9 > P(C>=2)=1/9; tangent inequality: PASS
+  A55-03 actual_0.997_py=1/1000: BF=689/6250 (0.110240), g:0.7->0.204598
+  A55-03 prose_0.99_py=1/300: BF=667/5625 (0.118578), g:0.7->0.216719
+
+--- [1B] Theorems 56.1 & 56.2: Multi-Step Bounds, Wrong-Key Window, Gifts I-III & B55-01 ---
+  Thm 56.1(b) fixed A=6 (r_eff=1, exhaustive A^L enum=exact): L=1:N=6,EpLB=3.5,StreamLB=3.5,ChainDet=3.5 | L=2:N=36,EpLB=18.5,StreamLB=19.5,ChainDet=9.5 | L=3:N=216,EpLB=108.5,StreamLB=110.5,ChainDet=18.0
+  Thm 56.1(b) Open-state TargetOnly(0.0) vs Joint(0.5300) & Bellman==Flat-Prefix-Enum (265 states incl. early-stop, near-tie & ULP; L=1..3 counts): max|dV|=0.00e+00, PASS
+  Thm 56.1(c) L=2 reached-action boundary: F_max=1.4710, p_crit=0.0888 (eps_crit=0.9112); V_init(eps=0.85)=+0.0827>0, V_init(eps=0.95)=-0.0524<0
+  Thm 56.2(a) r=0.80, tau=0.12: p*=0.435664, f(p*)=0.618231, window=(0.024105, 0.944707); UNGATED+JSD parity err=1.11e-16
+  Thm 56.2(b) Gift I (r=4/5, gateTV(A,S)=1, gateTV(A,Fbij)=d/(d+1)): d=2:obsTV(A,S)=0.8000,obsTV(A,Fbij)=0.5333,obsTV(A,Find)=0.6000 | d=3:obsTV(A,S)=0.4000,obsTV(A,Fbij)=0.3000,obsTV(A,Find)=0.3111 | d=4:obsTV(A,S)=0.2667,obsTV(A,Fbij)=0.2133,obsTV(A,Find)=0.2167 | d=5:obsTV(A,S)=0.2000,obsTV(A,Fbij)=0.1667,obsTV(A,Find)=0.1680
+  Thm 56.2(b) Gift II (K=3, eta=0.08, r=0.80, dt=1 exact enum=closed form): rho=0.000->TV=0.330411 | rho=0.002->TV=0.329750 | rho=0.100->TV=0.297370 | rho=1.000->TV=0.000000
+  Thm 56.2(c) B55-01 K=4 exact=6364/8239 (0.772424) vs ADF=98777371/241147421 (0.409614)
+  Thm 56.2(c) K=3 prod filter: Exact P(A)=0.718215 (EIG A=0.2624>B=0.2457) vs ADF P(A)=0.428959 (EIG A=0.3191<B=0.3589)
+
+--- [1C] Theorem 56.3 Bounds & Independent Oracle Parity (1,971-state & 3,375-state) ---
+  Thm 56.3(b) one-sided witness (r=0.80, a=d=0.05): linLB=1.1250, logLB=1.4307 checks/window
+  Thm 56.3(b) PROBE<->LOCK counterexample (n=5, r=0.90): delta=0, alpha=1.0e-05, E_stat[N]=1.1111 < logLB=5.0 (linear bound holds)
+  Thm 56.3(a) Absorption vs Recovery: Mode P(gated) abs=0.0 vs rev=0.999625; Role P(LOCK) abs=0.0 vs rev=0.999889, PASS
+  Independent Brute-Force Oracle Parity: 1,971-state trans=6.51e-19, Bayes/EIG/restore=1.67e-14, 20t-lazy=6.66e-16, 5ev-irreg=2.78e-17, UNG500=finite
+  Independent Brute-Force Oracle Parity: 3,375-state trans=3.25e-19, Bayes/EIG=3.00e-15, 20t-lazy=7.77e-16; static=0.0, dup_rej=True, JSON_rt=True, PASS
+
+==============================================================================
+MODULE 2: Compositional Multi-Step Inquiry Units (Fixed A=6, K=4, 30 seeds)
+==============================================================================
+
+--- [2A] Depth L=2 (A=6, A^L=36, T_early=36, T=120) ---
+  Arm                         | HO@Erly |  HO@End |  W2Act | W1Act | Tot(M=1) |   1stAct(Hit) |  Sil%
+  ------------------------------------------------------------------------------------------------
+  Relational-Compose (W1a+b)  |   96.67 |   97.50 |   16.5 |   6.8 |     23.3 |    2.0(30/30) |  86.2
+  Flat-Prefix-Enum (W1a+b)    |   96.67 |   97.50 |   16.5 |   6.8 |     23.3 |    2.0(30/30) |  86.2
+  Myopic-1Step (W1a+b)        |   30.00 |   30.00 |    0.0 |   6.8 |      6.8 |    N/A( 0/30) | 100.0
+  Only-Rprep (W1a)            |   98.33 |   99.17 |   21.1 |   3.6 |     24.7 |    6.8(30/30) |  82.4
+  Only-Rread (W1b)            |   97.50 |   98.33 |   20.0 |   3.2 |     23.2 |    4.7(30/30) |  83.3
+  ColdStart-Chaining          |   97.50 |   98.33 |   24.7 |   0.0 |     24.7 |    9.5(30/30) |  79.4
+  Blind-Seq-Ref (no-z)        |   62.50 |   98.33 |   52.1 |   0.0 |     52.1 |   37.9(30/30) |  56.6
+  Passive-Wait                |   30.00 |   30.00 |    0.0 |   0.0 |      0.0 |    N/A( 0/30) | 100.0
+  Paired (Compose - ColdStart): dHO@Erly=-0.83%p [-5.22,+3.55], dW2Act=-8.2 [-11.4,-5.0], dTot(M=1)=-1.4 [-4.4,+1.5]
+  1stEmitHit 95% Wilson CIs (all 8 arms; arithmetic break-even M_reuse=0.83 worlds):
+    Relational-Compose (W1a+b) : 30/30[88.6,100.0]%
+    Flat-Prefix-Enum (W1a+b)   : 30/30[88.6,100.0]%
+    Myopic-1Step (W1a+b)       : 0/30[0.0,11.4]%
+    Only-Rprep (W1a)           : 30/30[88.6,100.0]%
+    Only-Rread (W1b)           : 30/30[88.6,100.0]%
+    ColdStart-Chaining         : 30/30[88.6,100.0]%
+    Blind-Seq-Ref (no-z)       : 30/30[88.6,100.0]%
+    Passive-Wait               : 0/30[0.0,11.4]% (structurally 0 paid acts)
+  Action-eval parity (same unit): t=0 Compose=30 vs FlatPrefix=30; ep mean Compose=3372.0 vs FlatPrefix=3372.0; trace diff_acts=0, max|dV|=0.00e+00
+
+--- [2A] Depth L=3 (A=6, A^L=216, T_early=60, T=180) ---
+  Arm                         | HO@Erly |  HO@End |  W2Act | W1Act | Tot(M=1) |   1stAct(Hit) |  Sil%
+  ------------------------------------------------------------------------------------------------
+  Relational-Compose (W1a+b)  |   95.00 |   95.00 |   19.8 |  12.3 |     32.1 |    3.0(30/30) |  89.0
+  Flat-Prefix-Enum (W1a+b)    |   95.00 |   95.00 |   19.8 |  12.3 |     32.1 |    3.0(30/30) |  89.0
+  Myopic-1Step (W1a+b)        |   25.00 |   25.00 |    0.0 |  12.3 |     12.3 |    N/A( 0/30) | 100.0
+  Only-Rprep (W1a)            |   95.83 |   95.83 |   25.7 |   9.0 |     34.7 |   10.4(30/30) |  85.7
+  Only-Rread (W1b)            |   93.33 |   93.33 |   29.4 |   3.3 |     32.8 |   10.4(30/30) |  83.6
+  ColdStart-Chaining          |   89.17 |   93.33 |   40.7 |   0.0 |     40.7 |   17.8(30/30) |  77.4
+  Blind-Seq-Ref (no-z)        |   33.33 |   42.50 |  151.2 |   0.0 |    151.2 |   52.1( 8/30) |  16.0
+  Passive-Wait                |   25.00 |   25.00 |    0.0 |   0.0 |      0.0 |    N/A( 0/30) | 100.0
+  Paired (Compose - ColdStart): dHO@Erly=+5.83%p [-1.09,+12.76], dW2Act=-20.9 [-25.6,-16.3], dTot(M=1)=-8.6 [-12.8,-4.4]
+  1stEmitHit 95% Wilson CIs (all 8 arms; arithmetic break-even M_reuse=0.59 worlds):
+    Relational-Compose (W1a+b) : 30/30[88.6,100.0]%
+    Flat-Prefix-Enum (W1a+b)   : 30/30[88.6,100.0]%
+    Myopic-1Step (W1a+b)       : 0/30[0.0,11.4]%
+    Only-Rprep (W1a)           : 30/30[88.6,100.0]%
+    Only-Rread (W1b)           : 30/30[88.6,100.0]%
+    ColdStart-Chaining         : 30/30[88.6,100.0]%
+    Blind-Seq-Ref (no-z)       : 8/30[14.2,44.4]%
+    Passive-Wait               : 0/30[0.0,11.4]% (structurally 0 paid acts)
+  Action-eval parity (same unit): t=0 Compose=36 vs FlatPrefix=102; ep mean Compose=6225.6 vs FlatPrefix=17172.8; trace diff_acts=0, max|dV|=0.00e+00
+
+--- [2B] Online Component Drift Localization Inside Composed Unit (L=2, A=6, T=260, drift@t=121) ---
+  Drift [R2-Only] (unchanged access chain; drift recovery N/A):
+    Arm                  | PreAcc% | PostAcc% | Rec@40 | Rec@140 | CensLat |  HitAct(hit) | PostAct | IntactRet
+    ---------------------------------------------------------------------------------------------------------
+    Relational-Localize  |   99.17 |   100.00 |    N/A |     N/A |     N/A |          N/A |    56.8 | 30/30
+    Full-Reset-Chaining  |   99.17 |   100.00 |    N/A |     N/A |     N/A |          N/A |    56.8 | 30/30
+    Frozen-Access-Unit   |   98.33 |   100.00 |    N/A |     N/A |     N/A |          N/A |    44.9 | 30/30
+    Paired (Localize - FullReset): dPostAct=+0.0 acts (0/30 nonzero; deterministic identity on unchanged access chain)
+    IntactRet 95% Wilson CIs: Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=30/30[88.6,100.0]%, Frozen-Access-Unit=30/30[88.6,100.0]%
+  Drift [Rprep+R2] (access-chain drift recovery; horizon=140 physical ticks):
+    Arm                  | PreAcc% | PostAcc% | Rec@40 | Rec@140 | CensLat |  HitAct(hit) | PostAct | IntactRet
+    ---------------------------------------------------------------------------------------------------------
+    Relational-Localize  |  100.00 |   100.00 |  30/30 |   30/30 |     6.6 |   3.9(30/30) |    58.4 | 30/30
+    Full-Reset-Chaining  |  100.00 |   100.00 |  30/30 |   30/30 |    13.1 |  10.4(30/30) |    62.6 |  0/30
+    Frozen-Access-Unit   |   99.17 |     1.67 |   0/30 |    0/30 |   140.0 |   N/A( 0/30) |   134.7 | 30/30
+    Paired (Localize - FullReset): dCensLat=-6.5 [-7.6,-5.4] ticks, dPostAct=-4.2 [-7.6,-0.7] acts
+    Rec@40 95% Wilson CIs:    Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=30/30[88.6,100.0]%, Frozen-Access-Unit=0/30[0.0,11.4]%
+    Rec@140 95% Wilson CIs:   Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=30/30[88.6,100.0]%, Frozen-Access-Unit=0/30[0.0,11.4]%
+    IntactRet 95% Wilson CIs: Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=0/30[0.0,11.4]%, Frozen-Access-Unit=30/30[88.6,100.0]%
+  Drift [Rread+R2] (access-chain drift recovery; horizon=140 physical ticks):
+    Arm                  | PreAcc% | PostAcc% | Rec@40 | Rec@140 | CensLat |  HitAct(hit) | PostAct | IntactRet
+    ---------------------------------------------------------------------------------------------------------
+    Relational-Localize  |  100.00 |   100.00 |  30/30 |   30/30 |    10.9 |   7.8(30/30) |    61.2 | 30/30
+    Full-Reset-Chaining  |  100.00 |   100.00 |  30/30 |   30/30 |    13.7 |  10.6(30/30) |    61.8 |  0/30
+    Frozen-Access-Unit   |   99.17 |     0.00 |   0/30 |    0/30 |   140.0 |   N/A( 0/30) |   130.8 | 30/30
+    Paired (Localize - FullReset): dCensLat=-2.8 [-3.4,-2.2] ticks, dPostAct=-0.6 [-3.2,+2.0] acts
+    Rec@40 95% Wilson CIs:    Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=30/30[88.6,100.0]%, Frozen-Access-Unit=0/30[0.0,11.4]%
+    Rec@140 95% Wilson CIs:   Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=30/30[88.6,100.0]%, Frozen-Access-Unit=0/30[0.0,11.4]%
+    IntactRet 95% Wilson CIs: Relational-Localize=30/30[88.6,100.0]%, Full-Reset-Chaining=0/30[0.0,11.4]%, Frozen-Access-Unit=30/30[88.6,100.0]%
+
+--- [2C] Honest Boundaries: Unobservable-z, High-Slip Abstention (eps=0.95) & Simple L=1 ---
+  (i)  Unobservable-z (L=2, A=6, T=80): ColdStart-Chaining HO=22.50%, Acts=80.0 (misspecified visible-z observer cannot bind z0->z1)
+  (ii) High-Slip Abstention (eps=0.95, L=2, known chain): HO=22.50%, Acts=0.0 (exact 0-act abstention)
+  (iii) Simple Direct L=1 (T=80): Compose == Myopic exact action diffs=0, HO=100.00%, Acts=9.6
+
+==============================================================================
+MODULE 3: Unknown Regime, Supplied Structural Family Selection & Gifts I-III
+==============================================================================
+
+--- [3A] Unknown-Regime CLOSED->DECOY Discovery & Back-Revision (d=3, K=3, 1,971 states, T=360) ---
+
+  Regime 1: Pure Silent CLOSED->DECOY @t=121 (g*, R2 unchanged — Gift III):
+    Arm                      |  D@60 | D@120 | D@End | CensL |   HitL(hit) | MapWK | TruWK | RegSh% |  Gate | PstR2% | FinR2% |  Acts
+    -----------------------------------------------------------------------------------------------------------------------------
+    ExactJoint-Target+Regime | 30/30 | 30/30 | 30/30 |  13.4 | 13.4(30/30) |  16.9 |  17.4 |   89.6 | 30/30 |  99.95 | 100.00 |  67.7
+    ExactJoint-TargetOnly    |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.0 |   0.2 |    N/A | 28/30 |  99.98 |  98.89 |  49.2
+    ADF-Target+Regime        | 30/30 | 30/30 | 30/30 |  13.0 | 13.0(30/30) |  17.3 |  18.0 |   90.0 | 30/30 |  99.95 | 100.00 |  68.5
+    SameFilter-PeriodicWK    | 30/30 | 30/30 | 30/30 |   4.9 |  4.9(30/30) |  30.1 |  32.0 |   93.5 | 30/30 |  99.98 |  98.89 |  80.9
+    SameFilter-ConfMAP       |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.0 |   0.1 |    N/A | 30/30 |  99.94 | 100.00 |  54.0
+    StaticClosed-Only        |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.4 |   8.2 |    0.0 | 20/30 |  98.09 |  96.67 |  67.4
+    Paired CensoredLat (Joint-EIG - PeriodicWK): +8.5 [+4.8,+12.2] ticks
+    D@60  95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=0/30[0.0,11.4]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=0/30[0.0,11.4]%, StaticClosed=0/30[0.0,11.4]%
+    D@120 95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=0/30[0.0,11.4]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=0/30[0.0,11.4]%, StaticClosed=0/30[0.0,11.4]%
+    D@End 95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=0/30[0.0,11.4]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=0/30[0.0,11.4]%, StaticClosed=0/30[0.0,11.4]%
+    Gate  95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=28/30[78.7,98.2]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=30/30[88.6,100.0]%, StaticClosed=20/30[48.8,80.8]%
+
+  Regime 2: CLOSED->DECOY + pi2-Derangement @t=121 (NO external decoy_mode switch!):
+    Arm                      |  D@60 | D@120 | D@End | CensL |   HitL(hit) | MapWK | TruWK | RegSh% |  Gate | PstR2% | FinR2% |  Acts
+    -----------------------------------------------------------------------------------------------------------------------------
+    ExactJoint-Target+Regime | 30/30 | 30/30 | 29/30 |  12.4 | 12.4(30/30) |  16.1 |  35.2 |   88.3 | 30/30 |  97.88 | 100.00 |  88.0
+    ExactJoint-TargetOnly    | 19/30 | 28/30 | 15/30 |  52.6 | 52.6(30/30) |   0.0 |  14.3 |    N/A |  9/30 |  97.10 |  97.78 |  36.6
+    ADF-Target+Regime        | 30/30 | 30/30 | 30/30 |  13.9 | 13.9(30/30) |  16.0 |  45.8 |   87.7 | 30/30 |  93.37 |  98.89 | 101.4
+    SameFilter-PeriodicWK    | 30/30 | 30/30 | 27/30 |   8.0 |  8.0(30/30) |  15.4 |  41.2 |   92.0 | 19/30 |  98.56 | 100.00 |  71.9
+    SameFilter-ConfMAP       | 28/30 | 30/30 |  3/30 |  31.0 | 31.0(30/30) |   0.0 |  19.4 |    N/A | 30/30 |  99.37 | 100.00 |  78.8
+    StaticClosed-Only        |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.3 |  95.0 |    0.0 |  0/30 |  46.04 |  38.89 | 120.7
+    Paired (ExactJoint - ADF) dGate=+0.0%p (0/30 nonzero; cons95% [-9.6,+9.6]%p), dFinR2=+1.11%p [-1.07,+3.29], dActs=-13.4 [-21.9,-4.9]
+    D@60  95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=19/30[45.5,78.1]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=28/30[78.7,98.2]%, StaticClosed=0/30[0.0,11.4]%
+    D@120 95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=28/30[78.7,98.2]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=30/30[88.6,100.0]%, StaticClosed=0/30[0.0,11.4]%
+    D@End 95% Wilson CIs: ExactJoint=29/30[83.3,99.4]%, TargetOnly=15/30[33.2,66.8]%, ADF=30/30[88.6,100.0]%, PeriodicWK=27/30[74.4,96.5]%, ConfMAP=3/30[3.5,25.6]%, StaticClosed=0/30[0.0,11.4]%
+    Gate  95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=9/30[16.7,47.9]%, ADF=30/30[88.6,100.0]%, PeriodicWK=19/30[45.5,78.1]%, ConfMAP=30/30[88.6,100.0]%, StaticClosed=0/30[0.0,11.4]%
+
+  Regime 3: Stationary CLOSED Control (Honest Vigilance Tax & False Alarms):
+    Arm                      |  D@60 | D@120 | D@End | CensL |   HitL(hit) | MapWK | TruWK | RegSh% |  Gate | PstR2% | FinR2% |  Acts
+    -----------------------------------------------------------------------------------------------------------------------------
+    ExactJoint-Target+Regime |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |  28.4 |  28.9 |   83.9 | 30/30 |  99.95 | 100.00 |  81.5
+    ExactJoint-TargetOnly    |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.0 |   0.0 |    N/A | 29/30 |  99.99 | 100.00 |  49.2
+    ADF-Target+Regime        |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |  28.2 |  28.7 |   84.3 | 30/30 |  99.95 | 100.00 |  82.0
+    SameFilter-PeriodicWK    |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |  31.2 |  32.0 |   92.6 | 30/30 |  99.90 | 100.00 |  82.6
+    SameFilter-ConfMAP       |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.0 |   0.1 |    N/A | 30/30 |  99.98 | 100.00 |  54.7
+    StaticClosed-Only        |  0/30 |  0/30 |  0/30 | 240.0 |  N/A( 0/30) |   0.7 |   1.3 |    0.0 | 30/30 |  99.96 | 100.00 |  61.7
+    Stationary FA (any t>=121, 95% Wilson CI): ExactJoint=0/30[0.0,11.4]%, TargetOnly=0/30[0.0,11.4]%, ADF=0/30[0.0,11.4]%, PeriodicWK=0/30[0.0,11.4]%, ConfMAP=0/30[0.0,11.4]%, StaticClosed=0/30[0.0,11.4]%
+    Gate  95% Wilson CIs: ExactJoint=30/30[88.6,100.0]%, TargetOnly=29/30[83.3,99.4]%, ADF=30/30[88.6,100.0]%, PeriodicWK=30/30[88.6,100.0]%, ConfMAP=30/30[88.6,100.0]%, StaticClosed=30/30[88.6,100.0]%
+    Vigilance Tax (Target+Regime - TargetOnly): +32.3 [+30.3,+34.3] acts; vs PeriodicWK: -1.1 [-2.9,+0.8] (TargetOnly base=49.2)
+
+--- [3B]-(i) Supplied Structural Family Selection {ALIGNED, SWAPPED, FLAT_IND} (CLOSED_SHUTTER, T=120) ---
+  World                     | Arm                 | FamID (95% Wilson)  | P(trueF) | HO@120% |  Acts
+  --------------------------------------------------------------------------------------------------
+  ALIGNED (full)            | Struct-Joint-EIG    | 30/30[88.6,100.0]%  |   0.9979 |   98.89 |  16.8
+  ALIGNED (full)            | SameFilter-ConfMAP  | 30/30[88.6,100.0]%  |   0.9969 |   97.78 |  16.2
+  ALIGNED (full)            | Fixed-Aligned-Only  | 30/30[88.6,100.0]%  |   1.0000 |   98.89 |  15.1
+  ALIGNED (full)            | Flat-Tabular-Only   | 0/30[0.0,11.4]%     |   0.0000 |  100.00 |  62.2
+  ALIGNED (diag-only TV=0)  | Struct-Joint-EIG    | 11/30[21.9,54.5]%   |   0.4880 |   98.89 |  17.4
+  ALIGNED (diag-only TV=0)  | SameFilter-ConfMAP  | 11/30[21.9,54.5]%   |   0.4880 |  100.00 |  16.6
+  ALIGNED (diag-only TV=0)  | Fixed-Aligned-Only  | 30/30[88.6,100.0]%  |   1.0000 |  100.00 |  16.4
+  ALIGNED (diag-only TV=0)  | Flat-Tabular-Only   | 0/30[0.0,11.4]%     |   0.0000 |  100.00 |  25.9
+  SWAPPED (full)            | Struct-Joint-EIG    | 30/30[88.6,100.0]%  |   0.9969 |  100.00 |  19.4
+  SWAPPED (full)            | SameFilter-ConfMAP  | 30/30[88.6,100.0]%  |   0.9967 |  100.00 |  18.6
+  SWAPPED (full)            | Fixed-Aligned-Only  | 0/30[0.0,11.4]%     |   0.0000 |  100.00 |  29.2
+  SWAPPED (full)            | Flat-Tabular-Only   | 0/30[0.0,11.4]%     |   0.0000 |  100.00 |  61.6
+  SWAPPED (diag-only TV=0)  | Struct-Joint-EIG    | 12/30[24.6,57.7]%   |   0.4880 |  100.00 |  15.9
+  SWAPPED (diag-only TV=0)  | SameFilter-ConfMAP  | 12/30[24.6,57.7]%   |   0.4880 |   98.89 |  15.6
+  SWAPPED (diag-only TV=0)  | Fixed-Aligned-Only  | 0/30[0.0,11.4]%     |   0.0000 |   98.89 |  16.6
+  SWAPPED (diag-only TV=0)  | Flat-Tabular-Only   | 0/30[0.0,11.4]%     |   0.0000 |   98.89 |  27.1
+  BIJECTIVE_FLAT (S9\fact)  | Struct-Joint-EIG    | 30/30[88.6,100.0]%  |   1.0000 |  100.00 |  58.9
+  BIJECTIVE_FLAT (S9\fact)  | SameFilter-ConfMAP  | 29/30[83.3,99.4]%   |   0.9680 |  100.00 |  57.5
+  BIJECTIVE_FLAT (S9\fact)  | Fixed-Aligned-Only  | 0/30[0.0,11.4]%     |   0.0000 |   83.33 |  52.7
+  BIJECTIVE_FLAT (S9\fact)  | Flat-Tabular-Only   | 30/30[88.6,100.0]%  |   1.0000 |  100.00 |  62.2
+
+--- [3B]-(ii) Gift II Temporal Repeated-Read Discovery (READ vs DECOY, single action, T=60) ---
+  Regime                            | Protocol             | ModeID (95% Wilson) | P(trueM) |  Acts | Note
+  ------------------------------------------------------------------------------------------------------------
+  Persistent (rho_y=0.002) READ     | Fixed-2Read (t=1,2)  | 25/30[66.4,92.7]%   |   0.6130 |   2.0 | 2-emit=18/30 (dt=1)
+  Persistent (rho_y=0.002) READ     | Fixed-60Read (all)   | 30/30[88.6,100.0]%  |   1.0000 |  60.0 | 
+  Persistent (rho_y=0.002) READ     | Joint-Mode+Y-EIG     | 27/30[74.4,96.5]%   |   0.8932 |   9.1 | 
+  Persistent (rho_y=0.002) DECOY    | Fixed-2Read (t=1,2)  | 23/30[59.1,88.2]%   |   0.6809 |   2.0 | 2-emit=24/30 (dt=1)
+  Persistent (rho_y=0.002) DECOY    | Fixed-60Read (all)   | 30/30[88.6,100.0]%  |   1.0000 |  60.0 | 
+  Persistent (rho_y=0.002) DECOY    | Joint-Mode+Y-EIG     | 30/30[88.6,100.0]%  |   0.9468 |   4.9 | 
+  IID-Redraw (rho_y=1.0, TV=0) READ | Fixed-2Read (t=1,2)  | 13/30[27.4,60.8]%   |   0.5000 |   2.0 | 2-emit=23/30 (dt=1)
+  IID-Redraw (rho_y=1.0, TV=0) READ | Fixed-60Read (all)   | 13/30[27.4,60.8]%   |   0.5000 |  60.0 | 
+  IID-Redraw (rho_y=1.0, TV=0) READ | Joint-Mode+Y-EIG     | 13/30[27.4,60.8]%   |   0.5000 |  60.0 | ephemeral-Y chase
+  IID-Redraw (rho_y=1.0, TV=0) DECOY | Fixed-2Read (t=1,2)  | 19/30[45.5,78.1]%   |   0.5000 |   2.0 | 2-emit=22/30 (dt=1)
+  IID-Redraw (rho_y=1.0, TV=0) DECOY | Fixed-60Read (all)   | 19/30[45.5,78.1]%   |   0.5000 |  60.0 | 
+  IID-Redraw (rho_y=1.0, TV=0) DECOY | Joint-Mode+Y-EIG     | 19/30[45.5,78.1]%   |   0.5000 |  60.0 | ephemeral-Y chase
+
+==============================================================================
+MODULE 4: Reversible Support (B55-03/04), Vigilance Grid & Stability Audits
+==============================================================================
+
+--- [4A] Dynamic Mode Reversal (B55-03: UNGATED t=1..120 -> CLOSED t=121..360, d=3, K=3) ---
+  Condition                    | Arm                    | PreHO% | PostHO% | ModeDet (95% Wilson) | P(Gated) | PostAct
+  --------------------------------------------------------------------------------------------------------------------
+  Pure Mode (UNG->CLS, R2 eq)  | ExactJoint-Reversible  | 100.00 |  100.00 | 30/30[88.6,100.0]%   |   0.9995 |    57.1
+  Pure Mode (UNG->CLS, R2 eq)  | StaticMode-Absorbing   | 100.00 |  100.00 | 0/30[0.0,11.4]%      |   0.0000 |     0.0
+  Combined (UNG->CLS + R2)     | ExactJoint-Reversible  | 100.00 |  100.00 | 30/30[88.6,100.0]%   |   0.9993 |    65.7
+  Combined (UNG->CLS + R2)     | StaticMode-Absorbing   | 100.00 |    0.00 | 0/30[0.0,11.4]%      |   0.0000 |     0.0
+  Stationary UNGATED Control   | ExactJoint-Reversible  | 100.00 |  100.00 | 30/30[88.6,100.0]%   |   0.0171 |     0.2
+  Stationary UNGATED Control   | StaticMode-Absorbing   | 100.00 |  100.00 | 30/30[88.6,100.0]%   |   0.0000 |     0.0
+
+--- [4B] Non-Stationary Causal Role Drift (K=3, 3,375-state HMM, T_pre=180, T_post=240) ---
+
+  Reg1: Stationary (rho_y=0, pref=0.10):
+    Arm                     | InitHO% | PstHO% | TgtOK |  RdID | RoleOK | PstPd | RefCov | CL/LK
+    -----------------------------------------------------------------------------------------------
+    Reversible-Joint-EIG    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |  31.2 | 100.0% |  0/ 0
+    TargetOnly-PostLearned  |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |   0.0 | 100.0% |  0/ 0
+    TargetOnly-ProdMarg     |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |   0.0 | 100.0% |  0/ 0
+    TargetOnly-HighH(R2)    |   36.67 | 100.00 | 30/30 | 30/30 |  30/30 |   7.4 | 100.0% |  0/ 0
+    TargetOnly-ColdPrior    |   98.89 | 100.00 | 30/30 | 12/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    Static-Absorbing-EIG    |  100.00 | 100.00 | 30/30 | 29/30 |  29/30 |   0.0 | 100.0% |  0/ 0
+    Reversible-ForcedBal    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 | 240.0 |   0.0% |  0/ 0
+    Absorbing-ForcedBal     |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 | 240.0 |   0.0% |  0/ 0
+    Shared t=180 fork (pre-reset HO=100.00%): H(R2) mean=0.03183, max=0.95158; H<tau(0.12): 29/30 | PostLearned[H<tau=0.0 (29), H>=tau=1.0 (1)]; ProdMarg[H<tau=0.0 (29), H>=tau=0.0 (1)]; HighH(R2)[H<tau=7.4 (29), H>=tau=7.0 (1)]
+    95% Wilson CIs (all arms & endpoints):
+      Reversible-Joint-EIG   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-PostLearned : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ProdMarg    : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-HighH(R2)   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ColdPrior   : Tgt=30/30[88.6,100.0]%, RdID=12/30[24.6,57.7]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Static-Absorbing-EIG   : Tgt=30/30[88.6,100.0]%, RdID=29/30[83.3,99.4]%, Role=29/30[83.3,99.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Reversible-ForcedBal   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Absorbing-ForcedBal    : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+
+  Reg2: B55-04 PROBE<->LOCK (rho_y=0, pref=0.10):
+    Arm                     | InitHO% | PstHO% | TgtOK |  RdID | RoleOK | PstPd | RefCov | CL/LK
+    -----------------------------------------------------------------------------------------------
+    Reversible-Joint-EIG    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |  37.7 | 100.0% |  0/ 0
+    TargetOnly-PostLearned  |  100.00 | 100.00 | 30/30 |  0/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    TargetOnly-ProdMarg     |  100.00 | 100.00 | 30/30 |  0/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    TargetOnly-HighH(R2)    |   28.89 | 100.00 | 30/30 |  0/30 |   0/30 |   3.3 | 100.0% |  0/ 0
+    TargetOnly-ColdPrior    |  100.00 | 100.00 | 30/30 | 10/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    Static-Absorbing-EIG    |  100.00 | 100.00 | 30/30 |  0/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    Reversible-ForcedBal    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 | 240.0 |   0.0% |  0/ 0
+    Absorbing-ForcedBal     |  100.00 | 100.00 | 30/30 | 30/30 |   0/30 | 240.0 |   0.0% |  0/ 0
+    Shared t=180 fork (pre-reset HO=100.00%): H(R2) mean=0.00005, max=0.00121; H<tau(0.12): 30/30 | PostLearned[H<tau=0.0 (30), H>=tau=N/A (0)]; ProdMarg[H<tau=0.0 (30), H>=tau=N/A (0)]; HighH(R2)[H<tau=3.3 (30), H>=tau=N/A (0)]
+    95% Wilson CIs (all arms & endpoints):
+      Reversible-Joint-EIG   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-PostLearned : Tgt=30/30[88.6,100.0]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ProdMarg    : Tgt=30/30[88.6,100.0]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-HighH(R2)   : Tgt=30/30[88.6,100.0]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ColdPrior   : Tgt=30/30[88.6,100.0]%, RdID=10/30[19.2,51.2]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Static-Absorbing-EIG   : Tgt=30/30[88.6,100.0]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Reversible-ForcedBal   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Absorbing-ForcedBal    : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+
+  Reg3a: Joint READ->CLAMP, LOCK->READ + R2 (pref=0.10):
+    Arm                     | InitHO% | PstHO% | TgtOK |  RdID | RoleOK | PstPd | RefCov | CL/LK
+    -----------------------------------------------------------------------------------------------
+    Reversible-Joint-EIG    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |  65.0 | 100.0% |  0/ 0
+    TargetOnly-ColdPrior    |  100.00 |  98.89 | 29/30 | 11/30 |   0/30 |   0.0 | 100.0% |  0/ 0
+    Static-Absorbing-EIG    |  100.00 |  74.44 | 18/30 |  0/30 |   0/30 |  34.3 | 100.0% |  0/ 0
+    Passive-Wait+Anchor     |  100.00 |  88.89 | 20/30 |   N/A |    N/A |   0.0 | 100.0% |  0/ 0
+    Naive-OnPolicy-AccMax   |   44.44 |  33.33 |  0/30 |   N/A |    N/A | 240.0 |   0.0% |  4/26
+    ZeroSurprise-Bonus      |   62.22 |  33.33 |  0/30 |   N/A |    N/A | 240.0 |   0.0% | 13/17
+    95% Wilson CIs (all arms & endpoints):
+      Reversible-Joint-EIG   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ColdPrior   : Tgt=29/30[83.3,99.4]%, RdID=11/30[21.9,54.5]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Static-Absorbing-EIG   : Tgt=18/30[42.3,75.4]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Passive-Wait+Anchor    : Tgt=20/30[48.8,80.8]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Naive-OnPolicy-AccMax  : Tgt=0/30[0.0,11.4]%, CL=4/30[5.3,29.7]%, LK=26/30[70.3,94.7]%
+      ZeroSurprise-Bonus     : Tgt=0/30[0.0,11.4]%, CL=13/30[27.4,60.8]%, LK=17/30[39.2,72.6]%
+
+  Reg3b: Stress Sparse Anchor (pref=0.02, Joint Drift):
+    Arm                     | InitHO% | PstHO% | TgtOK |  RdID | RoleOK | PstPd | RefCov | CL/LK
+    -----------------------------------------------------------------------------------------------
+    Reversible-Joint-EIG    |  100.00 | 100.00 | 30/30 | 30/30 |  30/30 |  74.1 |  62.2% |  0/ 0
+    TargetOnly-ColdPrior    |   75.56 |  71.11 |  8/30 |  6/30 |   0/30 |   0.0 |  76.7% |  0/ 0
+    Static-Absorbing-EIG    |   98.89 |  35.56 |  1/30 |  0/30 |   0/30 |  34.8 |  71.1% |  0/ 0
+    Passive-Wait+Anchor     |   75.56 |  61.11 |  3/30 |   N/A |    N/A |   0.0 |  76.7% |  0/ 0
+    Naive-OnPolicy-AccMax   |   37.78 |  32.22 |  0/30 |   N/A |    N/A | 240.0 |   0.0% |  2/28
+    ZeroSurprise-Bonus      |   62.22 |  33.33 |  0/30 |   N/A |    N/A | 240.0 |   0.0% | 12/18
+    95% Wilson CIs (all arms & endpoints):
+      Reversible-Joint-EIG   : Tgt=30/30[88.6,100.0]%, RdID=30/30[88.6,100.0]%, Role=30/30[88.6,100.0]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      TargetOnly-ColdPrior   : Tgt=8/30[14.2,44.4]%, RdID=6/30[9.5,37.3]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Static-Absorbing-EIG   : Tgt=1/30[0.6,16.7]%, RdID=0/30[0.0,11.4]%, Role=0/30[0.0,11.4]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Passive-Wait+Anchor    : Tgt=3/30[3.5,25.6]%, CL=0/30[0.0,11.4]%, LK=0/30[0.0,11.4]%
+      Naive-OnPolicy-AccMax  : Tgt=0/30[0.0,11.4]%, CL=2/30[1.8,21.3]%, LK=28/30[78.7,98.2]%
+      ZeroSurprise-Bonus     : Tgt=0/30[0.0,11.4]%, CL=12/30[24.6,57.7]%, LK=18/30[42.3,75.4]%
+
+--- [4C] Descriptive Vigilance-vs-Cost Parameter Grid (paired worlds) & Stability Audits ---
+  (rho_mode, tau_act)          | StatActs | StatFA (95% Wilson) | Det@60 | Det@120 | Det@End (95% Wilson) | CensLat
+  ------------------------------------------------------------------------------------------------------------------
+  rho=0 (zero-sup), tau=0.12   |     61.0 | 0/30[0.0,11.4]%     |   0/30 |    0/30 | 0/30[0.0,11.4]%      |   240.0
+  rho=0.0005, tau=0.65 (>f*)   |      9.9 | 0/30[0.0,11.4]%     |   0/30 |    0/30 | 0/30[0.0,11.4]%      |   240.0
+  rho=0.0005, tau=0.30         |     27.6 | 0/30[0.0,11.4]%     |   8/30 |   10/30 | 21/30[52.1,83.3]%    |   148.6
+  rho=0.0005, tau=0.12         |     65.4 | 0/30[0.0,11.4]%     |  20/30 |   27/30 | 30/30[88.6,100.0]%   |    55.8
+  rho=0.0030, tau=0.12         |     80.3 | 0/30[0.0,11.4]%     |  30/30 |   30/30 | 29/30[83.3,99.4]%    |    12.3
+  rho=0.0100, tau=0.12         |    118.6 | 0/30[0.0,11.4]%     |  30/30 |   30/30 | 30/30[88.6,100.0]%   |     5.9
+  rho=0.0400, tau=0.04         |    360.0 | 0/30[0.0,11.4]%     |  30/30 |   30/30 | 28/30[78.7,98.2]%    |     2.8
+
+  10,000-Tick Static Canonical O(1) State Audit (ExactJointModeGateFilter, zero hazards):
+    t=  100: elems=1990, acts=3, obj=113073B, losslessJSON=10415B, rt_ok=True, dup_rej=True, nxt_err=0.0e+00
+    t= 1000: elems=1990, acts=3, obj=113073B, losslessJSON=10417B, rt_ok=True, dup_rej=True, nxt_err=0.0e+00
+    t= 5000: elems=1990, acts=3, obj=113073B, losslessJSON=10417B, rt_ok=True, dup_rej=True, nxt_err=0.0e+00
+    t=10000: elems=1990, acts=3, obj=113073B, losslessJSON=10419B, rt_ok=True, dup_rej=True, nxt_err=0.0e+00
+
+  1,000-Tick Positive-Hazard Drift Stability & Pre-Snapshot Lazy Restore Audit (rho_y=0.002, rho_g=0.0005, rho_mode=0.003):
+    t=  100: elems=1990, acts=32, lazy_pre=True, sumP=1.000000000000, losslessJSON=46293B, rt_ok=True, nxt_err=1.55e-15
+    t=  500: elems=1990, acts=112, lazy_pre=True, sumP=1.000000000000, losslessJSON=46479B, rt_ok=True, nxt_err=6.66e-16
+    t= 1000: elems=1990, acts=185, lazy_pre=False, sumP=1.000000000000, losslessJSON=30420B, rt_ok=True, nxt_err=0.00e+00
+    det-lazy(t=1005->1006): lazy_pre=True, nxt_err=1.11e-16, PASS
+
+COMPLETED | mode=HELD-OUT (FROZEN) | seed_offset=560000 | elapsed=593.20s
